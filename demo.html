@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>YourBudget — DEMO Preview</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#66462C">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="YourBudget">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F9F6F0; --card: #FFFFFF; --ink: #1C0E07; --ink-soft: #5C4033;
+    --ink-faint: #A68A78; --line: #EFE9DE; --grad-1: #ecd2c1; --grad-2: #66462C;
+    --gold: #C2A68F; --gold-soft: #F2EBE1; --primary-tint: #F5EDE1;
+    --danger: #411711; --danger-tint: #FBECEB; --shadow: 0 4px 14px rgba(44,26,17,0.08);
+  }
+  body.dark {
+    --bg: #1C0E07; --card: #2C1A11; --ink: #F9F6F0; --ink-soft: #D1C2B0;
+    --ink-faint: #8C7361; --line: #3D281D; --grad-1: #361F13; --grad-2: #543725;
+    --gold: #A68A78; --gold-soft: #3D281D; --primary-tint: #2B180F;
+    --danger: #e29470e1; --danger-tint: #361613; --shadow: 0 4px 18px rgba(0,0,0,0.5);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body { background: #E6DCCE; font-family: 'Inter', sans-serif; color: var(--ink); transition: background 0.2s ease; }
+  body.dark { background: #110804; }
+  #app { max-width: 460px; margin: 0 auto; background: var(--bg); min-height: 100vh; position: relative; padding-bottom: 84px; box-shadow: 0 0 30px rgba(0,0,0,0.1); }
+
+  .watermark { text-align: center; font-size: 10px; color: var(--ink-faint); opacity: 0.5; margin-top: 14px; margin-bottom: 18px; font-weight: 600; letter-spacing: 0.3px; padding-top: 10px; border-top: 1px solid var(--line); }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 18px 18px 8px; }
+  .brand { display: flex; align-items: center; gap: 8px; }
+  .brand .mark { width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(135deg, var(--grad-1), var(--grad-2)); display:flex; align-items:center; justify-content:center; color:#F9F6F0; font-weight:700; font-size:13px; }
+  .brand span { font-weight: 600; font-size: 16px; letter-spacing: -0.3px; }
+  .topbar-actions { display: flex; gap: 8px; }
+  .icon-btn { min-width: 34px; height: 34px; padding: 0 8px; border-radius: 17px; border: 1px solid var(--line); background: var(--card); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--ink-soft); font-size: 13px; gap: 4px; }
+
+  .view { padding: 6px 18px 10px; display: none; }
+  .view.active { display: block; }
+
+  .balance-card { background: linear-gradient(135deg, var(--grad-1), var(--grad-2)); border-radius: 18px; padding: 20px 20px 18px; color: #F9F6F0; margin: 6px 0 14px; position: relative; overflow: hidden; box-shadow: 0 6px 16px rgba(44,26,17,0.25); }
+  .balance-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gold); opacity: 0.5; }
+  .balance-card .lbl { font-size: 12px; opacity: 0.8; letter-spacing: 0.5px; color: #E6DCCE; text-transform: uppercase; font-weight: 500; }
+  .balance-card .amt { font-family: 'IBM Plex Mono', monospace; font-size: 26px; font-weight: 600; margin: 4px 0 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini-row { display: flex; gap: 10px; }
+  .mini { flex: 1; background: rgba(255,255,255,0.08); border: 1px solid rgba(249,246,240,0.15); border-radius: 12px; padding: 9px 12px; }
+  .mini .t { font-size: 11px; opacity: 0.8; }
+  .mini .v { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+  .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .card-head h3 { font-size: 14px; margin: 0; font-weight: 600; color: var(--ink); }
+  .card-head .link { font-size: 12px; color: var(--grad-2); cursor: pointer; font-weight: 500; }
+
+  .bars { display: flex; align-items: flex-end; gap: 6px; height: 130px; padding-top: 20px; }
+  .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative; min-width: 0; }
+  .bar-track { width: 100%; height: 76px; display: flex; align-items: flex-end; justify-content: center; gap: 2px; }
+  .bar { width: 45%; border-radius: 3px 3px 0 0; min-height: 2px; position: relative; }
+  .bar.in { background: linear-gradient(180deg, var(--grad-2), var(--grad-1)); }
+  .bar.out { background: var(--danger); }
+  .bar-val-tip { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-family: 'IBM Plex Mono', monospace; font-size: 8px; font-weight: 600; white-space: nowrap; margin-bottom: 2px; display: none; background: var(--ink); color: var(--bg); padding: 1px 3px; border-radius: 3px; z-index: 5; }
+  .bar-col:hover .bar-val-tip { display: block; }
+  .bar-labels-inline { font-size: 7px; font-family: 'IBM Plex Mono', monospace; text-align: center; color: var(--ink-soft); line-height: 1; margin-bottom: 1px; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar-col .m { font-size: 9px; color: var(--ink-faint); font-weight: 500; margin-top: 2px; }
+
+  .donut-wrap { display: flex; align-items: center; gap: 16px; }
+  .donut { width: 96px; height: 96px; border-radius: 50%; flex-shrink: 0; }
+  .legend { flex: 1; display: flex; flex-direction: column; gap: 7px; }
+  .legend-row { display: flex; align-items: center; gap: 7px; font-size: 12px; }
+  .legend-row .sw { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .legend-row .name { flex: 1; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .legend-row .pct { color: var(--ink-faint); font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-align: right; }
+  .empty-note { text-align: center; color: var(--ink-faint); font-size: 12px; padding: 14px 0; }
+
+  .tx-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .tx-row:last-child { border-bottom: none; }
+  .tx-icon { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #ffffff; flex-shrink: 0; }
+  .tx-mid { flex: 1; min-width: 0; }
+  .tx-mid .cat { font-size: 13px; font-weight: 500; }
+  .tx-mid .meta { font-size: 11px; color: var(--ink-faint); }
+  .tx-amt { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .tx-amt.in { color: var(--grad-2); }
+  .tx-amt.out { color: var(--danger); }
+  .tx-del { background: none; border: none; color: var(--ink-faint); font-size: 14px; cursor: pointer; padding: 0 0 0 4px; }
+
+  .search-bar { display: flex; gap: 8px; margin-bottom: 10px; }
+  .search-bar input { flex: 1; }
+
+  input, select, textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; font-family: 'Inter', sans-serif; background: var(--card); color: var(--ink); }
+  label { font-size: 11px; color: var(--ink-soft); display: block; margin-bottom: 4px; font-weight: 500; }
+  .field { margin-bottom: 10px; }
+  .field-row { display: flex; gap: 8px; }
+  .field-row > * { flex: 1; }
+
+  .chip-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 4px; }
+  .chip { flex-shrink: 0; padding: 6px 12px; border-radius: 20px; border: 1px solid var(--line); font-size: 12px; cursor: pointer; color: var(--ink-soft); background: var(--card); }
+  .chip.active { background: var(--grad-1); border-color: var(--grad-1); color: #F9F6F0; }
+
+  .btn { display: block; width: 100%; text-align: center; padding: 11px 0; border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid var(--line); background: var(--card); color: var(--ink); margin-bottom: 10px; transition: all 0.2s; }
+  .btn.primary { background: linear-gradient(135deg, var(--grad-1), var(--grad-2)); border-color: var(--grad-1); color: #ffffff; box-shadow: 0 4px 10px rgba(74,46,27,0.15); }
+  .btn.danger-outline { border-color: var(--danger); color: var(--danger); }
+
+  .type-toggle { display: flex; gap: 8px; margin-bottom: 12px; }
+  .type-btn { flex: 1; text-align: center; padding: 9px 0; border-radius: 10px; border: 1px solid var(--line); font-size: 13px; font-weight: 500; color: var(--ink-soft); cursor: pointer; background: var(--card); }
+  .type-btn.on-in { background: var(--primary-tint); border-color: var(--grad-2); color: var(--grad-1); }
+  .type-btn.on-out { background: var(--danger-tint); border-color: var(--danger); color: var(--danger); }
+
+  .cat-pick-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+  .cat-pick { display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 20px; border: 1px solid var(--line); font-size: 12px; cursor: pointer; background: var(--card); color: var(--ink-soft); }
+  .cat-pick .dot { width: 7px; height: 7px; border-radius: 50%; }
+  .cat-pick.selected { border-color: var(--grad-2); color: var(--ink); font-weight: 600; background: var(--gold-soft); }
+
+  .fab { position: fixed; bottom: 78px; right: 18px; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, var(--grad-1), var(--grad-2)); color: #F9F6F0; border: none; font-size: 24px; box-shadow: 0 6px 18px rgba(44,26,17,0.35); cursor: pointer; z-index: 20; display: flex; align-items: center; justify-content: center; }
+  .fab span { display: block; transform: translateY(-1px); }
+
+  .bottomnav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 460px; background: var(--card); border-top: 1px solid var(--line); display: flex; z-index: 15; padding: 8px 0 max(8px, env(safe-area-inset-bottom)); }
+  .navbtn { flex: 1; text-align: center; background: none; border: none; cursor: pointer; color: var(--ink-faint); font-size: 10px; padding: 4px 0; }
+  .navbtn .ic { font-size: 18px; display: block; margin-bottom: 2px; }
+  .navbtn.active { color: var(--grad-2); font-weight: 600; }
+
+  .sheet-overlay { position: fixed; inset: 0; background: rgba(28,14,7,0.5); display: none; align-items: flex-end; justify-content: center; z-index: 30; backdrop-filter: blur(2px); }
+  .sheet-overlay.open { display: flex; }
+  .sheet { background: var(--bg); width: 100%; max-width: 460px; border-radius: 20px 20px 0 0; padding: 18px 18px 24px; max-height: 88vh; overflow-y: auto; }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .sheet-head h3 { margin: 0; font-size: 16px; }
+  .sheet-head .close { background: none; border: none; font-size: 18px; color: var(--ink-faint); cursor: pointer; }
+
+  .toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); font-size: 12px; padding: 9px 16px; border-radius: 20px; z-index: 40; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+
+  .settings-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .settings-row:last-child { border-bottom: none; }
+  .switch { width: 40px; height: 22px; border-radius: 20px; background: var(--line); position: relative; cursor: pointer; flex-shrink: 0; }
+  .switch.on { background: var(--grad-2); }
+  .switch .knob { width: 18px; height: 18px; border-radius: 50%; background: #fff; position: absolute; top: 2px; left: 2px; transition: left 0.15s; }
+  .switch.on .knob { left: 20px; }
+
+  .cat-manage-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .cat-manage-row .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .cat-manage-row .name { flex: 1; font-size: 13px; }
+
+  /* PALETTE — swatch grid, hanya tampil warna yang tersedia */
+  .swatch-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .swatch { width: 22px; height: 22px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: transform 0.1s; }
+  .swatch:hover { transform: scale(1.15); }
+  .swatch.selected { border-color: var(--ink); transform: scale(1.15); }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+  .budget-progress-wrap { width:100%; height:10px; border-radius:6px; background:var(--line); overflow:hidden; margin-top:8px; }
+  .budget-progress-bar { height:100%; border-radius:6px; transition: width .3s ease, background .3s ease; }
+  .budget-status-row { display:flex; justify-content:space-between; align-items:baseline; margin-top:6px; font-size:11px; color:var(--ink-faint); }
+  .budget-status-row .pct { font-family:'IBM Plex Mono', monospace; font-weight:600; }
+  .budget-status-row .pct.over { color:var(--danger); }
+  .cat-limit-input { width:90px; flex-shrink:0; padding:5px 6px; font-size:11px; text-align:right; }
+  .over-banner { background: var(--danger-tint); border: 1px solid var(--danger); color: var(--danger); border-radius: 12px; padding: 10px 12px; font-size: 12px; margin-bottom: 14px; display:flex; align-items:center; gap:8px; font-weight:600; }
+  .alert-overlay { position: fixed; inset: 0; background: rgba(28,14,7,0.55); display:none; align-items:center; justify-content:center; z-index: 60; padding: 24px; }
+  .alert-overlay.open { display:flex; }
+  .alert-box { background: var(--card); width:100%; max-width: 380px; border-radius: 18px; padding: 22px 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); text-align:center; }
+  .alert-box .emoji { font-size: 40px; margin-bottom: 6px; }
+  .alert-box h3 { margin: 0 0 8px; font-size: 16px; color: var(--danger); }
+  .alert-box ul { text-align:left; list-style:none; margin: 10px 0; padding: 0; font-size: 12px; max-height: 200px; overflow-y:auto; }
+  .alert-box li { padding: 7px 0; border-bottom: 1px solid var(--line); display:flex; justify-content:space-between; gap:8px; }
+  .alert-box li .over-amt { color: var(--danger); font-weight:700; font-family:'IBM Plex Mono', monospace; white-space:nowrap; }
+
+  .pdf-loading-overlay { position:fixed; inset:0; background:rgba(28,14,7,0.6); z-index:100; display:none; align-items:center; justify-content:center; backdrop-filter:blur(3px); }
+  .pdf-loading-overlay.open { display:flex; }
+  .pdf-loading-box { background:var(--card); border-radius:18px; padding:28px 32px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.3); }
+  .pdf-spinner { width:36px; height:36px; border:3px solid var(--line); border-top-color:var(--grad-2); border-radius:50%; animation:spin .8s linear infinite; margin:0 auto 12px; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .pdf-loading-box p { margin:0; font-size:13px; color:var(--ink-soft); }
+
+  /* CONVERTER */
+  .conv-card { background: linear-gradient(135deg, var(--grad-1), var(--grad-2)); border-radius: 18px; padding: 20px; margin-bottom: 14px; color: #F9F6F0; }
+  .conv-card .conv-title { font-size: 11px; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 14px; }
+  .conv-row { display: flex; gap: 10px; align-items: flex-end; margin-bottom: 4px; }
+  .conv-field { flex: 1; }
+  .conv-field label { font-size: 11px; opacity: 0.75; display: block; margin-bottom: 5px; }
+  .conv-input { width: 100%; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); border-radius: 12px; padding: 11px 12px; font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 600; color: #F9F6F0; outline: none; }
+  .conv-input::placeholder { opacity: 0.5; color: #F9F6F0; }
+  .conv-select { width: 100%; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 8px 10px; font-size: 13px; font-weight: 600; color: #F9F6F0; -webkit-appearance: none; appearance: none; text-align: center; }
+  .conv-select option { background: var(--grad-2); color: #F9F6F0; }
+  .conv-swap-btn { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: #F9F6F0; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.3s; margin-bottom: 2px; }
+  .conv-swap-btn:active { transform: rotate(180deg); }
+  .conv-result-box { background: rgba(255,255,255,0.1); border-radius: 12px; padding: 14px 16px; margin-top: 10px; }
+  .conv-result-label { font-size: 11px; opacity: 0.75; margin-bottom: 4px; }
+  .conv-result-val { font-family: 'IBM Plex Mono', monospace; font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
+  .conv-rate-note { font-size: 11px; opacity: 0.65; margin-top: 6px; }
+  .conv-quick-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .conv-quick { flex-shrink: 0; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 5px 12px; font-size: 12px; color: #F9F6F0; cursor: pointer; }
+
+  /* BILLS VIEW */
+  .bill-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow); }
+  .bill-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .bill-icon { width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; flex-shrink: 0; }
+  .bill-info { flex: 1; min-width: 0; }
+  .bill-info .name { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .bill-info .meta { font-size: 11px; color: var(--ink-faint); margin-top: 1px; }
+  .bill-progress-wrap { width: 100%; height: 8px; border-radius: 5px; background: var(--line); overflow: hidden; margin-bottom: 6px; }
+  .bill-progress-bar { height: 100%; border-radius: 5px; transition: width 0.3s; }
+  .bill-amounts { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-faint); }
+  .bill-amounts .paid { font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: var(--grad-2); }
+  .bill-amounts .total { font-family: 'IBM Plex Mono', monospace; }
+  .bill-amounts .over { color: var(--danger); font-weight: 600; }
+  .bill-actions { display: flex; gap: 6px; margin-top: 10px; }
+  .bill-btn { flex: 1; padding: 7px 0; border-radius: 9px; border: 1px solid var(--line); background: var(--card); font-size: 12px; font-weight: 600; color: var(--ink-soft); cursor: pointer; text-align: center; }
+  .bill-btn.primary { background: linear-gradient(135deg, var(--grad-1), var(--grad-2)); border-color: transparent; color: #fff; }
+  .bill-btn.danger { border-color: var(--danger); color: var(--danger); }
+
+  /* AUTO-DEDUCT BADGE on tx */
+  .bill-badge { display: inline-flex; align-items: center; gap: 3px; background: var(--primary-tint); color: var(--grad-2); font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 8px; margin-left: 4px; }
+
+  /* PIN LOCK */
+  #pinLockScreen { position: fixed; inset: 0; z-index: 200; background: var(--bg); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 30px 24px; }
+  #pinLockScreen.show { display: flex; }
+  .pin-lock-logo { width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(135deg, var(--grad-1), var(--grad-2)); display: flex; align-items: center; justify-content: center; color: #F9F6F0; font-size: 24px; font-weight: 700; margin-bottom: 18px; }
+  .pin-lock-title { font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .pin-lock-sub { font-size: 13px; color: var(--ink-faint); margin-bottom: 28px; text-align: center; }
+  .pin-dots { display: flex; gap: 16px; margin-bottom: 28px; }
+  .pin-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--line); transition: background 0.15s; }
+  .pin-dot.filled { background: var(--grad-2); }
+  .pin-dot.error { background: var(--danger); }
+  .pin-numpad { display: grid; grid-template-columns: repeat(3, 72px); gap: 12px; }
+  .pin-key { width: 72px; height: 72px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); font-size: 22px; font-weight: 600; color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow); user-select: none; transition: background 0.1s; }
+  .pin-key:active { background: var(--gold-soft); }
+  .pin-key.del { font-size: 18px; color: var(--ink-soft); }
+  .pin-error-msg { font-size: 12px; color: var(--danger); margin-top: 12px; min-height: 18px; text-align: center; }
+  .pin-forgot { font-size: 12px; color: var(--grad-2); margin-top: 16px; cursor: pointer; text-decoration: underline; }
+
+  /* RATES */
+  .rates-grid { display: flex; flex-direction: column; gap: 0; max-height: 55vh; overflow-y: auto; }
+  .rate-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .rate-row:last-child { border-bottom: none; }
+  .rate-row .code { font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: var(--grad-2); width: 50px; }
+  .rate-row .name { flex: 1; color: var(--ink-soft); font-size: 11px; padding: 0 8px; }
+  .rate-row .val { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--ink); }
+</style>
+</head>
+<body>
+<div id="app">
+  <a href="https://imasfu.gumroad.com/l/YourBudgetApp?wanted=true" target="_blank" style="display:block;text-decoration:none;background:linear-gradient(135deg,#66462C,#ecd2c1);color:#F9F6F0;text-align:center;padding:10px 12px;font-size:12px;font-weight:600;letter-spacing:0.2px;">
+    This is a DEMO version (sample data) — Tap to buy the full version →
+  </a>  <h2 class="sr-only">YourBudget</h2>
+
+  <div class="topbar">
+    <div class="brand"><div class="mark">YB</div><span>YourBudget</span></div>
+    <div class="topbar-actions">
+      <select id="langSelect" class="icon-btn" style="border-radius:17px;padding:0 8px;-webkit-appearance:none;appearance:none;">
+        <option value="auto">🌐 Auto</option>
+        <option value="en">English</option>
+        <option value="id">Indonesia</option>
+        <option value="ru">Русский</option>
+        <option value="de">Deutsch</option>
+        <option value="fr">Français</option>
+        <option value="ar">العربية</option>
+      </select>
+      <div class="icon-btn" id="darkToggle">◐</div>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <div class="view active" id="view-home">
+    <div class="balance-card">
+      <div class="lbl" data-i18n="total_balance">Total balance</div>
+      <div class="amt" id="homeBalance">Rp 0</div>
+      <div class="mini-row">
+        <div class="mini"><div class="t" data-i18n="income">Income</div><div class="v" id="homeIncome">Rp 0</div></div>
+        <div class="mini"><div class="t" data-i18n="expenses">Expenses</div><div class="v" id="homeExpense">Rp 0</div></div>
+      </div>
+    </div>
+    <div id="overBudgetBanner"></div>
+    <div class="card" id="budgetCard" style="display:none;">
+      <div class="card-head"><h3 data-i18n="budget_this_month">Monthly budget</h3><span class="link" id="budgetSettingsLink" data-i18n="manage">Manage</span></div>
+      <div id="budgetArea"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3 data-i18n="last_6_months">Last 6 months</h3></div>
+      <div class="bars" id="barsChart"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3 data-i18n="this_month_category">This month by category</h3></div>
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <select id="donutMonthFilter" style="font-size:12px;padding:7px 8px;flex:1;"></select>
+        <select id="donutYearFilter" style="font-size:12px;padding:7px 8px;width:90px;flex-shrink:0;"></select>
+      </div>
+      <div id="donutArea"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3 data-i18n="recent">Recent</h3><span class="link" id="seeAllLink" data-i18n="see_all">See all</span></div>
+      <div id="recentList"></div>
+    </div>
+    <div class="watermark">Powered by IMFOO OFFICIAL</div>
+  </div>
+
+  <!-- TRANSACTIONS -->
+  <div class="view" id="view-tx">
+    <div class="card" style="margin-top:6px;">
+      <div class="search-bar"><input type="text" id="txSearch" placeholder="Search notes or category" data-i18n-placeholder="search_placeholder"></div>
+      <div class="chip-row" id="typeFilterChips">
+        <div class="chip active" data-val="all" data-i18n="all">All</div>
+        <div class="chip" data-val="income" data-i18n="income">Income</div>
+        <div class="chip" data-val="expense" data-i18n="expenses">Expenses</div>
+      </div>
+      <div class="chip-row" id="catFilterChips"></div>
+    </div>
+    <div class="card"><div id="txFullList"></div></div>
+    <div class="watermark">Powered by IMFOO OFFICIAL</div>
+  </div>
+
+  <!-- BILLS (TAGIHAN) -->
+  <div class="view" id="view-bills">
+    <div style="margin-top:6px;">
+      <div class="card">
+        <div class="card-head">
+          <h3 data-i18n="bills_title">Tagihan</h3>
+          <span class="link" id="addBillBtn" data-i18n="add_bill">+ Tambah</span>
+        </div>
+        <div id="billsSummaryRow" style="display:flex;gap:8px;margin-bottom:4px;">
+          <div class="mini" style="background:var(--primary-tint);border-color:var(--grad-1);">
+            <div class="t" style="color:var(--grad-2);" data-i18n="total_bills">Total Tagihan</div>
+            <div class="v" id="billsTotalAmt" style="color:var(--grad-2);">Rp 0</div>
+          </div>
+          <div class="mini" style="background:var(--danger-tint);border-color:var(--danger);">
+            <div class="t" style="color:var(--danger);" data-i18n="paid_bills">Sudah Dibayar</div>
+            <div class="v" id="billsPaidAmt" style="color:var(--danger);">Rp 0</div>
+          </div>
+        </div>
+      </div>
+      <div id="billsList"></div>
+      <div id="billsEmpty" class="empty-note" style="display:none;padding:28px 0;" data-i18n-html="bills_empty_html">Belum ada tagihan.<br>Tap <b>+ Tambah</b> untuk mulai.</div>
+    </div>
+    <div class="watermark">Powered by IMFOO OFFICIAL</div>
+  </div>
+
+  <!-- REPORTS -->
+  <div class="view" id="view-reports">
+    <div class="card" style="margin-top:6px;">
+      <div class="card-head"><h3 data-i18n="export_data">Export data</h3></div>
+      <div style="font-size:11px;color:var(--ink-soft);font-weight:500;margin-bottom:6px;" data-i18n="select_export_data">Pilih data yang mau diekspor:</div>
+      <div class="chip-row" id="exportTypeChips" style="margin-bottom:12px;"></div>
+      <div style="display:flex;gap:8px;margin-bottom:12px;align-items:flex-end;">
+        <div style="flex:1;">
+          <label style="font-size:11px;color:var(--ink-soft);font-weight:500;display:block;margin-bottom:4px;" data-i18n="month">Bulan</label>
+          <select id="exportMonthFilter" style="font-size:13px;"><option value="" data-i18n="all_months">Semua bulan</option></select>
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:11px;color:var(--ink-soft);font-weight:500;display:block;margin-bottom:4px;" data-i18n="year">Tahun</label>
+          <select id="exportYearFilter" style="font-size:13px;"><option value="" data-i18n="all_years">Semua tahun</option></select>
+        </div>
+        <button id="btnResetExportFilter" style="padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);font-size:12px;cursor:pointer;flex-shrink:0;">✕</button>
+      </div>
+      <div id="exportFilterSummary" style="font-size:11px;color:var(--ink-faint);margin-bottom:10px;text-align:center;"></div>
+      <button class="btn" id="btnXlsx" data-i18n="export_xlsx">Export as Excel</button>
+      <button class="btn primary" id="btnPdf" data-i18n="export_pdf">Export as PDF</button>
+    </div>
+    <div class="watermark">Powered by IMFOO OFFICIAL</div>
+  </div>
+
+
+  <!-- SETTINGS -->
+  <div class="view" id="view-settings">
+    <!-- CONVERTER (semua kurs dunia, live update) -->
+    <div class="conv-card" style="margin-top:6px;">
+      <div class="conv-title" data-i18n="currency_converter">Konversi Mata Uang</div>
+      <div class="conv-row">
+        <div class="conv-field"><label data-i18n="from">Dari</label><select class="conv-select" id="convFromCur"></select></div>
+        <button class="conv-swap-btn" id="convSwapBtn">⇄</button>
+        <div class="conv-field"><label data-i18n="to">Ke</label><select class="conv-select" id="convToCur"></select></div>
+      </div>
+      <div style="margin-top:12px;">
+        <label style="font-size:11px;opacity:0.75;display:block;margin-bottom:5px;" data-i18n="enter_amount">Masukkan nominal</label>
+        <input type="text" inputmode="decimal" class="conv-input" id="convInput" placeholder="0">
+      </div>
+      <div class="conv-result-box" id="convResultBox">
+        <div class="conv-result-label" data-i18n="conversion_result">Hasil konversi</div>
+        <div class="conv-result-val" id="convResultVal">—</div>
+        <div class="conv-rate-note" id="convRateNote"></div>
+        <div id="convLiveNote" style="font-size:10px;opacity:0.55;margin-top:6px;" data-i18n="loading_live_rates">🔄 Memuat kurs terkini…</div>
+      </div>
+      <div class="conv-quick-row" id="convQuickAmounts"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.15);">
+        <span id="ratesStatus" style="font-size:11px;opacity:0.8;">Memperbarui kurs…</span>
+        <span id="ratesRefreshBtn" style="font-size:11px;font-weight:600;cursor:pointer;text-decoration:underline;">Refresh</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3 data-i18n="budget_constraint">Budget Constraint</h3></div>
+      <div class="field">
+        
+        <input type="text" inputmode="decimal" id="monthlyLimitInput" placeholder="0">
+      </div>
+      <div class="settings-row">
+        <span data-i18n="notification">Notification</span>
+        <div class="switch" id="notifSwitch"><div class="knob"></div></div>
+      </div>
+      <div style="font-size:11px;color:var(--ink-faint);margin-top:4px;" id="notifStatusNote"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3 data-i18n="preferences">Preferences</h3></div>
+      <div class="settings-row">
+        <span data-i18n="currency">Currency</span>
+        <select id="currencySelect" style="max-width:120px;">
+          <option value="USD">USD $</option><option value="IDR">IDR Rp</option>
+          <option value="EUR">EUR €</option><option value="GBP">GBP £</option>
+          <option value="JPY">JPY ¥</option><option value="SGD">SGD S$</option>
+          <option value="MYR">MYR RM</option><option value="AUD">AUD A$</option>
+          <option value="CNY">CNY ¥</option><option value="THB">THB ฿</option>
+        </select>
+      </div>
+      <div class="settings-row">
+        <span data-i18n="language">Language</span>
+        <span id="langDisplay" style="color:var(--ink-soft);font-size:12px;">Auto</span>
+      </div>
+      <div class="settings-row"><span data-i18n="dark_mode">Dark mode</span><div class="switch" id="darkSwitch"><div class="knob"></div></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3 data-i18n="security">Keamanan</h3></div>
+      <div class="settings-row">
+        <span data-i18n="app_lock">Kunci Aplikasi</span>
+        <div class="switch" id="lockSwitch"><div class="knob"></div></div>
+      </div>
+      <div id="lockMethodArea" style="display:none;padding-top:6px;">
+        <div id="lockStatusNote" style="font-size:11px;color:var(--ink-faint);margin-top:4px;margin-bottom:8px;"></div>
+        <button class="btn primary" id="lockOptPin" style="font-size:12px;padding:9px;margin-bottom:6px;" data-i18n="change_pin">Ubah PIN</button>
+        <button class="btn danger-outline" id="btnRemoveLock" style="font-size:12px;padding:8px;" data-i18n="remove_lock">Hapus Kunci</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3 data-i18n="categories">Kategori</h3></div>
+      <div id="catManageList"></div>
+      <div class="field" style="margin-top:10px;">
+        <label data-i18n="new_category_name">Nama kategori baru</label>
+        <input type="text" id="newCatName" placeholder="mis. Langganan" data-i18n-placeholder="new_category_placeholder">
+      </div>
+      <!-- Palet: hanya tampil warna yang belum dipakai -->
+      <div style="font-size:11px;color:var(--ink-soft);margin-bottom:6px;font-weight:500;" data-i18n="choose_color_available">Pilih warna (tersedia):</div>
+      <div class="swatch-row" id="newCatSwatches"></div>
+      <div id="noColorWarning" style="font-size:11px;color:var(--danger);display:none;margin-bottom:8px;" data-i18n="no_color_available">Semua warna sudah terpakai. Hapus kategori dulu untuk membebaskan warna.</div>
+      <button class="btn primary" id="btnAddCat" data-i18n="add_category">+ Tambah kategori</button>
+    </div>
+
+    <div class="watermark">Powered by IMFOO OFFICIAL</div>
+  </div>
+
+  <button class="fab" id="fabAdd"><span>+</span></button>
+
+
+  <div class="bottomnav">
+    <button class="navbtn active" data-view="home"><span class="ic">⌂</span><span data-i18n="nav_home">Home</span></button>
+    <button class="navbtn" data-view="tx"><span class="ic">≡</span><span data-i18n="nav_tx">Transaksi</span></button>
+    <button class="navbtn" data-view="bills"><span class="ic">🧾</span><span data-i18n="nav_bills">Tagihan</span></button>
+    <button class="navbtn" data-view="reports"><span class="ic">⇩</span><span data-i18n="nav_reports">Laporan</span></button>
+    <button class="navbtn" data-view="settings"><span class="ic">⚙</span><span data-i18n="nav_settings">Setelan</span></button>
+  </div>
+</div>
+
+<!-- ADD TRANSACTION SHEET -->
+<div class="sheet-overlay" id="addOverlay">
+  <div class="sheet">
+    <div class="sheet-head"><h3 data-i18n="add_transaction">Tambah transaksi</h3><button class="close" id="closeSheet">✕</button></div>
+    <div class="type-toggle">
+      <div class="type-btn" id="typeIn" data-i18n="type_income">Pemasukan</div>
+      <div class="type-btn" id="typeOut" data-i18n="type_expense">Pengeluaran</div>
+    </div>
+    <div class="field"><label data-i18n="amount">Jumlah</label><input type="text" inputmode="decimal" id="txAmount" placeholder="0"></div>
+    <div class="field"><label data-i18n="category">Kategori</label><div class="cat-pick-grid" id="catPickGrid"></div></div>
+    <!-- Bill link: tampil saat expense dan ada tagihan -->
+    <div id="billLinkRow" style="display:none;margin-bottom:10px;">
+      <label data-i18n="link_to_bill_optional">Masukkan ke tagihan (opsional)</label>
+      <select id="billLinkSelect">
+        <option value="" data-i18n="no_bill_link">— Tidak ke tagihan —</option>
+      </select>
+    </div>
+    <div class="field-row">
+      <div class="field"><label data-i18n="date">Tanggal</label><input type="date" id="txDate"></div>
+      <div class="field"><label data-i18n="time">Jam</label><input type="time" id="txTime"></div>
+    </div>
+    <div class="field"><label data-i18n="note">Catatan (opsional)</label><input type="text" id="txNote" placeholder="Tambahkan catatan singkat" data-i18n-placeholder="note_placeholder"></div>
+    <button class="btn primary" id="btnSaveTx" data-i18n="save_transaction">Simpan transaksi</button>
+  </div>
+</div>
+
+<!-- ADD BILL SHEET -->
+<div class="sheet-overlay" id="addBillOverlay">
+  <div class="sheet">
+    <div class="sheet-head"><h3 id="billSheetTitle" data-i18n="add_bill_sheet">Tambah Tagihan</h3><button class="close" id="closeBillSheet">✕</button></div>
+    <div class="field">
+      <label data-i18n="bill_name">Nama tagihan</label>
+      <input type="text" id="billName" placeholder="mis. Akulaku, Cicilan Motor…" data-i18n-placeholder="bill_name_placeholder">
+    </div>
+    <div class="field">
+      <label data-i18n="bill_target">Total tagihan (target)</label>
+      <input type="text" inputmode="decimal" id="billTarget" placeholder="0">
+    </div>
+    <div class="field">
+      <label data-i18n="bill_desc">Deskripsi (opsional)</label>
+      <input type="text" id="billDesc" placeholder="mis. Cicilan 12 bulan" data-i18n-placeholder="bill_desc_placeholder">
+    </div>
+    <div class="field">
+      <label data-i18n="color">Warna</label>
+      <div class="swatch-row" id="billColorSwatches"></div>
+    </div>
+    <button class="btn primary" id="btnSaveBill" data-i18n="save_bill">Simpan Tagihan</button>
+  </div>
+</div>
+
+<!-- OVERBUDGET ALERT -->
+<div class="alert-overlay" id="budgetAlertOverlay">
+  <div class="alert-box">
+    <div class="emoji">⚠️</div>
+    <h3 data-i18n="overbudget_title">Kamu sudah overbudget!</h3>
+    <ul id="budgetAlertList"></ul>
+    <button class="btn primary" id="btnCloseBudgetAlert" data-i18n="ok_got_it">OK, mengerti</button>
+  </div>
+</div>
+
+<!-- PDF LOADING -->
+<div class="pdf-loading-overlay" id="pdfLoadingOverlay">
+  <div class="pdf-loading-box">
+    <div class="pdf-spinner"></div>
+    <p id="pdfLoadingText" data-i18n="pdf_loading">Membuat PDF…</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+<script>
+// =============================================================================
+// PALETTE — 50 warna spektrum coklat hangat. 1 kategori = 1 warna unik.
+// Warna yang sudah dipakai TIDAK muncul di palet pilihan.
+// =============================================================================
+const PALETTE = [
+  '#1A0A04','#2C1206','#3B1F0E','#4A2710','#5C3317',
+  '#6B3A1A','#7A4520','#8B4513','#9B5E2C','#A0522D',
+  '#B87333','#C4892A','#D4A053','#C17F3A','#B28248',
+  '#C9A55A','#D4B483','#8C5A3C','#A67C52','#BFA37A',
+  '#6B3A2A','#7D4E1C','#6E3F1A','#5A3010','#503020',
+  '#704010','#906030','#A07850','#B08050','#8A6040',
+  '#7B5235','#9C6B3A','#C2956A','#D4AA80','#E8C9A0',
+  '#4A2C0A','#3A2008','#2A1506','#5D3B1C','#7A5028',
+  '#956840','#B08058','#C89870','#D9B48C','#E8CBA8',
+  '#3D2B1F','#5C3D2E','#7A5040','#986050','#B07060',
+];
+
+// CURRENCY_COUNTRY: [Nama Inggris, Nama Indonesia] per kode mata uang ISO 4217.
+// Dipakai untuk format "KODE – Nama Negara" di dropdown konverter, mengikuti bahasa aktif.
+const CURRENCY_COUNTRY = {
+  AED:['United Arab Emirates','Uni Emirat Arab'],AFN:['Afghanistan','Afghanistan'],ALL:['Albania','Albania'],
+  AMD:['Armenia','Armenia'],ANG:['Netherlands Antilles','Antillen Belanda'],AOA:['Angola','Angola'],
+  ARS:['Argentina','Argentina'],AUD:['Australia','Australia'],AWG:['Aruba','Aruba'],
+  AZN:['Azerbaijan','Azerbaijan'],BAM:['Bosnia and Herzegovina','Bosnia dan Herzegovina'],BBD:['Barbados','Barbados'],
+  BDT:['Bangladesh','Bangladesh'],BGN:['Bulgaria','Bulgaria'],BHD:['Bahrain','Bahrain'],
+  BIF:['Burundi','Burundi'],BMD:['Bermuda','Bermuda'],BND:['Brunei','Brunei Darussalam'],
+  BOB:['Bolivia','Bolivia'],BRL:['Brazil','Brasil'],BSD:['Bahamas','Bahama'],
+  BTN:['Bhutan','Bhutan'],BWP:['Botswana','Botswana'],BYN:['Belarus','Belarus'],
+  BZD:['Belize','Belize'],CAD:['Canada','Kanada'],CDF:['DR Congo','Kongo (RDK)'],
+  CHF:['Switzerland','Swiss'],CLP:['Chile','Chili'],CNY:['China','Tiongkok'],
+  COP:['Colombia','Kolombia'],CRC:['Costa Rica','Kosta Rika'],CUP:['Cuba','Kuba'],
+  CVE:['Cabo Verde','Tanjung Verde'],CZK:['Czech Republic','Ceko'],DJF:['Djibouti','Djibouti'],
+  DKK:['Denmark','Denmark'],DOP:['Dominican Republic','Republik Dominika'],DZD:['Algeria','Aljazair'],
+  EGP:['Egypt','Mesir'],ERN:['Eritrea','Eritrea'],ETB:['Ethiopia','Ethiopia'],
+  EUR:['Eurozone','Zona Euro'],FJD:['Fiji','Fiji'],FKP:['Falkland Islands','Kepulauan Falkland'],
+  GBP:['United Kingdom','Inggris'],GEL:['Georgia','Georgia'],GHS:['Ghana','Ghana'],
+  GIP:['Gibraltar','Gibraltar'],GMD:['Gambia','Gambia'],GNF:['Guinea','Guinea'],
+  GTQ:['Guatemala','Guatemala'],GYD:['Guyana','Guyana'],HKD:['Hong Kong','Hong Kong'],
+  HNL:['Honduras','Honduras'],HRK:['Croatia','Kroasia'],HTG:['Haiti','Haiti'],
+  HUF:['Hungary','Hungaria'],IDR:['Indonesia','Indonesia'],ILS:['Israel','Israel'],
+  INR:['India','India'],IQD:['Iraq','Irak'],IRR:['Iran','Iran'],
+  ISK:['Iceland','Islandia'],JMD:['Jamaica','Jamaika'],JOD:['Jordan','Yordania'],
+  JPY:['Japan','Jepang'],KES:['Kenya','Kenya'],KGS:['Kyrgyzstan','Kirgizstan'],
+  KHR:['Cambodia','Kamboja'],KMF:['Comoros','Komoro'],KPW:['North Korea','Korea Utara'],
+  KRW:['South Korea','Korea Selatan'],KWD:['Kuwait','Kuwait'],KYD:['Cayman Islands','Kepulauan Cayman'],
+  KZT:['Kazakhstan','Kazakhstan'],LAK:['Laos','Laos'],LBP:['Lebanon','Lebanon'],
+  LKR:['Sri Lanka','Sri Lanka'],LRD:['Liberia','Liberia'],LSL:['Lesotho','Lesotho'],
+  LYD:['Libya','Libya'],MAD:['Morocco','Maroko'],MDL:['Moldova','Moldova'],
+  MGA:['Madagascar','Madagaskar'],MKD:['North Macedonia','Makedonia Utara'],MMK:['Myanmar','Myanmar'],
+  MNT:['Mongolia','Mongolia'],MOP:['Macau','Makau'],MRU:['Mauritania','Mauritania'],
+  MUR:['Mauritius','Mauritius'],MVR:['Maldives','Maladewa'],MWK:['Malawi','Malawi'],
+  MXN:['Mexico','Meksiko'],MYR:['Malaysia','Malaysia'],MZN:['Mozambique','Mozambik'],
+  NAD:['Namibia','Namibia'],NGN:['Nigeria','Nigeria'],NIO:['Nicaragua','Nikaragua'],
+  NOK:['Norway','Norwegia'],NPR:['Nepal','Nepal'],NZD:['New Zealand','Selandia Baru'],
+  OMR:['Oman','Oman'],PAB:['Panama','Panama'],PEN:['Peru','Peru'],
+  PGK:['Papua New Guinea','Papua Nugini'],PHP:['Philippines','Filipina'],PKR:['Pakistan','Pakistan'],
+  PLN:['Poland','Polandia'],PYG:['Paraguay','Paraguay'],QAR:['Qatar','Qatar'],
+  RON:['Romania','Rumania'],RSD:['Serbia','Serbia'],RUB:['Russia','Rusia'],
+  RWF:['Rwanda','Rwanda'],SAR:['Saudi Arabia','Arab Saudi'],SBD:['Solomon Islands','Kepulauan Solomon'],
+  SCR:['Seychelles','Seychelles'],SDG:['Sudan','Sudan'],SEK:['Sweden','Swedia'],
+  SGD:['Singapore','Singapura'],SHP:['Saint Helena','Saint Helena'],SLE:['Sierra Leone','Sierra Leone'],
+  SLL:['Sierra Leone','Sierra Leone'],SOS:['Somalia','Somalia'],SRD:['Suriname','Suriname'],
+  SSP:['South Sudan','Sudan Selatan'],STN:['Sao Tome and Principe','Sao Tome dan Principe'],SYP:['Syria','Suriah'],
+  SZL:['Eswatini','Eswatini'],THB:['Thailand','Thailand'],TJS:['Tajikistan','Tajikistan'],
+  TMT:['Turkmenistan','Turkmenistan'],TND:['Tunisia','Tunisia'],TOP:['Tonga','Tonga'],
+  TRY:['Turkey','Turki'],TTD:['Trinidad and Tobago','Trinidad dan Tobago'],TWD:['Taiwan','Taiwan'],
+  TZS:['Tanzania','Tanzania'],UAH:['Ukraine','Ukraina'],UGX:['Uganda','Uganda'],
+  USD:['United States','Amerika Serikat'],UYU:['Uruguay','Uruguay'],UZS:['Uzbekistan','Uzbekistan'],
+  VES:['Venezuela','Venezuela'],VND:['Vietnam','Vietnam'],VUV:['Vanuatu','Vanuatu'],
+  WST:['Samoa','Samoa'],XAF:['Central Africa (CFA)','Afrika Tengah (CFA)'],XCD:['East Caribbean','Karibia Timur'],
+  XOF:['West Africa (CFA)','Afrika Barat (CFA)'],XPF:['French Polynesia (CFP)','Polinesia Prancis (CFP)'],YER:['Yemen','Yaman'],
+  ZAR:['South Africa','Afrika Selatan'],ZMW:['Zambia','Zambia'],ZWL:['Zimbabwe','Zimbabwe'],
+};
+function currencyCountryLabel(code){
+  const entry=CURRENCY_COUNTRY[code];
+  const sym=CUR_SYMBOL[code];
+  const symPart=sym?' ('+sym.trim()+')':'';
+  if(!entry) return code+symPart;
+  const name=(activeLang==='id')?entry[1]:entry[0];
+  return code+symPart+' – '+name;
+}
+
+const $ = id => document.getElementById(id);
+const LOCALE_MAP = { en:'en-US', id:'id-ID', ru:'ru-RU', de:'de-DE', fr:'fr-FR', ar:'ar-AE' };
+const CURRENCY_LOCALE_MAP = {
+  'IDR':'id-ID','USD':'en-US','EUR':'de-DE','GBP':'en-GB','JPY':'ja-JP',
+  'CNY':'zh-CN','THB':'th-TH','SGD':'en-SG','MYR':'ms-MY','AUD':'en-AU',
+  'CAD':'en-CA','CHF':'de-CH',
+};
+
+let EXCHANGE_RATES = {
+  USD:1, IDR:16847, EUR:0.92, GBP:0.79, JPY:149, SGD:1.34,
+  MYR:4.7, AUD:1.53, CNY:7.24, THB:35.8, SAR:3.75, AED:3.67,
+  KRW:1380, HKD:7.78, INR:83.5, CAD:1.36, CHF:0.89, NZD:1.63, BRL:5.12, TRY:32.5
+};
+const CUR_SYMBOL = {
+  USD:'$', EUR:'€', GBP:'£', IDR:'Rp ', JPY:'¥', SGD:'S$',
+  MYR:'RM', AUD:'A$', CNY:'¥', THB:'฿',
+  INR:'₹', KRW:'₩', VND:'₫', PHP:'₱', RUB:'₽', TRY:'₺', BRL:'R$',
+  ZAR:'R', ILS:'₪', PLN:'zł', CZK:'Kč', HUF:'Ft', SEK:'kr', NOK:'kr',
+  DKK:'kr', CHF:'Fr', AED:'د.إ', SAR:'﷼', EGP:'£', NGN:'₦', PKR:'₨',
+  BDT:'৳', LKR:'₨', NPR:'₨', KHR:'៛', LAK:'₭', MMK:'K', MNT:'₮',
+  KZT:'₸', UAH:'₴', AZN:'₼', GEL:'₾', AMD:'֏', BYN:'Br', MDL:'L',
+  RON:'lei', BGN:'лв', ISK:'kr', ARS:'$', CLP:'$', COP:'$', MXN:'$',
+  PEN:'S/', UYU:'$', PYG:'₲', BOB:'Bs', VES:'Bs', GTQ:'Q', HNL:'L',
+  NIO:'C$', CRC:'₡', PAB:'B/.', DOP:'RD$', JMD:'J$', TTD:'TT$',
+  BBD:'Bds$', BSD:'B$', BZD:'BZ$', XCD:'EC$', FJD:'FJ$', PGK:'K',
+  WST:'WS$', TOP:'T$', VUV:'VT', SBD:'SI$', NZD:'NZ$', HKD:'HK$',
+  TWD:'NT$', MOP:'MOP$', BND:'B$', KWD:'د.ك', BHD:'.د.ب', OMR:'﷼',
+  QAR:'﷼', JOD:'د.ا', LBP:'ل.ل', IQD:'ع.د', IRR:'﷼', YER:'﷼',
+  SYP:'£', MAD:'د.م.', DZD:'د.ج', TND:'د.ت', LYD:'ل.د', ETB:'Br',
+  KES:'KSh', TZS:'TSh', UGX:'USh', RWF:'FRw', GHS:'₵', XOF:'CFA',
+  XAF:'FCFA', ZMW:'ZK', MWK:'MK', NAD:'$', BWP:'P', SZL:'L',
+  LSL:'L', MZN:'MT', AOA:'Kz', CDF:'FC', XPF:'₣',
+};
+const CURRENCY_SEP = {
+  USD:{thousand:',',decimal:'.'}, GBP:{thousand:',',decimal:'.'},
+  EUR:{thousand:'.',decimal:','}, IDR:{thousand:'.',decimal:','},
+  JPY:{thousand:',',decimal:'.'}, SGD:{thousand:',',decimal:'.'},
+  MYR:{thousand:',',decimal:'.'}, AUD:{thousand:',',decimal:'.'},
+  CNY:{thousand:',',decimal:'.'}, THB:{thousand:',',decimal:'.'},
+};
+function getCurrencySep(cur){ return CURRENCY_SEP[cur]||{thousand:',',decimal:'.'}; }
+
+function formatAmountTyping(raw, cur) {
+  const sep = getCurrencySep(cur);
+  let stripped = String(raw).split(sep.thousand).join('');
+  let cleaned = ''; let decimalUsed = false;
+  for(const ch of stripped){
+    if(/[0-9]/.test(ch)) cleaned += ch;
+    else if(!decimalUsed && (ch==='.'||ch===',')){cleaned+='#'; decimalUsed=true;}
+  }
+  let [intPart, decPart] = cleaned.split('#');
+  intPart = (intPart||'').replace(/^0+(?=\d)/,'');
+  const grouped = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, sep.thousand);
+  let result = grouped||(decimalUsed?'0':'');
+  if(decimalUsed) result += sep.decimal + (decPart||'').slice(0,2);
+  return result;
+}
+function parseAmountInput(str, cur) {
+  const sep = getCurrencySep(cur);
+  if(!str) return 0;
+  let s = String(str).split(sep.thousand).join('');
+  s = s.split(sep.decimal).join('.');
+  const val = parseFloat(s);
+  return isNaN(val)?0:val;
+}
+
+function convertToDisplay(amount, fromCurrency) {
+  const fromRate = EXCHANGE_RATES[fromCurrency]||1;
+  const toRate = EXCHANGE_RATES[state.settings.currency]||1;
+  if(fromCurrency===state.settings.currency) return amount;
+  return (amount/fromRate)*toRate;
+}
+function txDisplayAmount(tx) {
+  return convertToDisplay(tx.amount, tx.amountCurrency||state.settings.currency);
+}
+
+function fmt(displayAmt) {
+  const sym = CUR_SYMBOL[state.settings.currency]||state.settings.currency+' ';
+  const val = Math.abs(displayAmt);
+  const locale = CURRENCY_LOCALE_MAP[state.settings.currency]||'en-US';
+  if(state.settings.currency==='IDR'||state.settings.currency==='JPY')
+    return sym + Math.round(val).toLocaleString(locale,{minimumFractionDigits:0,maximumFractionDigits:0});
+  return sym + val.toLocaleString(locale,{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function fmtTx(tx) { return fmt(txDisplayAmount(tx)); }
+function fmtShort(v) {
+  if(state.settings.currency==='IDR'){
+    if(v>=1000000000) return (v/1000000000).toFixed(1)+'M';
+    if(v>=1000000) return (v/1000000).toFixed(1)+'jt';
+    if(v>=1000) return (v/1000).toFixed(0)+'rb';
+    return Math.round(v).toString();
+  }
+  if(v>=1000000) return (v/1000000).toFixed(1)+'M';
+  if(v>=1000) return (v/1000).toFixed(1)+'K';
+  return v.toFixed(0);
+}
+
+// =============================================================================
+// I18N (singkat)
+// =============================================================================
+const I18N = {
+  en:{ total_balance:"Total balance",income:"Income",expenses:"Expenses",last_6_months:"Last 6 months",
+    this_month_category:"This month by category",recent:"Recent",see_all:"See all",
+    no_transactions:"No transactions yet. Tap + to add one.",add_transaction:"Add transaction",
+    amount:"Amount",category:"Category",date:"Date",time:"Time",note:"Note (optional)",
+    save_transaction:"Save transaction",all:"All",all_categories:"All categories",
+    export_data:"Export data",export_xlsx:"Export as Excel",preferences:"Preferences",
+    dark_mode:"Dark mode",currency:"Currency",language:"Language",categories:"Categories",
+    add_category:"+ Add category",toast_saved:"Transaction saved",toast_deleted:"Transaction deleted",
+    toast_enter_valid:"Enter a valid amount and date",toast_enter_name:"Enter a category name",
+    toast_exists:"Category already exists",toast_cat_added:"Category added",
+    no_expenses_month:"No expenses recorded this month.",no_match_filters:"No transactions match filters.",
+    cat_salary:"Salary",cat_groceries:"Groceries",cat_rent:"Rent",cat_transport:"Transport",
+    cat_entertainment:"Entertainment",cat_utilities:"Utilities",cat_other:"Other",
+    rates_updating:"Updating rates…",rates_updated:"Rates updated",rates_error:"Couldn't refresh rates",
+    currency_converter:"Currency Converter",from:"From",to:"To",enter_amount:"Enter amount",conversion_result:"Conversion result",loading_live_rates:"🔄 Loading live rates…",rates_refresh:"Refresh",pdf_report_title:"Financial Report",pdf_generated:"Generated on",
+    pdf_summary:"Summary",pdf_income_breakdown:"Income",pdf_category_breakdown:"Expenses",
+    pdf_transactions:"Transaction history",xlsx_type:"Type",xlsx_no:"No",
+    budget_this_month:"Monthly budget",manage:"Manage",monthly_limit_label:"Monthly spending limit",
+    overbudget_title:"You're over budget!",ok_got_it:"OK, got it",budget_used:"used",
+    of_limit:"of limit",over_by:"Over by",pdf_loading:"Generating PDF…",pdf_page:"Page",pdf_of:"of",
+    nav_home:"Home",nav_tx:"Transactions",nav_bills:"Bills",nav_reports:"Reports",nav_settings:"Settings",
+    bills_title:"Bills",add_bill:"+ Add",add_bill_sheet:"Add Bill",edit_bill:"Edit Bill",total_bills:"Total Bills",paid_bills:"Paid",
+    bills_empty_html:"No bills yet.<br>Tap <b>+ Add</b> to start.",bill_default_desc:"Bill",
+    target_label:"Target",paid_label:"Paid",remaining_label:"Remaining",over_label:"Over by",
+    record_payment:"+ Record",edit:"✎ Edit",
+    type_income:"Income",type_expense:"Expense",link_to_bill_optional:"Add to a bill (optional)",
+    no_bill_link:"— No bill —",bill_name:"Bill name",bill_name_placeholder:"e.g. Loan, Installment…",
+    bill_target:"Total amount (target)",bill_desc:"Description (optional)",
+    bill_desc_placeholder:"e.g. 12-month installment",color:"Color",save_bill:"Save bill",
+    security:"Security",app_lock:"App lock",change_pin:"Change PIN",remove_lock:"Remove lock",
+    budget_constraint:"Budget limit",notification:"Notification",new_category_name:"New category name",
+    new_category_placeholder:"e.g. Subscriptions",choose_color_available:"Choose a color (available):",
+    no_color_available:"All colors are in use. Remove a category first to free up a color.",
+    month:"Month",year:"Year",all_months:"All months",all_years:"All years",export_pdf:"Export as PDF",
+    select_export_data:"Choose data to export:",transactions_count:"transactions",note_placeholder:"Add a short note",amount_placeholder:"0",
+    search_placeholder:"Search notes or category",over_budget_banner_text:"This month's spending has exceeded your budget limit!",
+    toast_enter_bill_name:"Enter a bill name",toast_enter_bill_amount:"Enter a bill amount",
+    toast_no_color:"No color available",toast_bill_exists:"Bill name already exists",
+    toast_bill_updated:"Bill updated",toast_bill_added:"Bill added",toast_bill_deleted:"Bill deleted",
+    confirm_delete_bill:"Delete this bill? Related transactions will not be deleted.",
+    toast_pin_set:"PIN set successfully ✓",toast_lock_disabled:"App lock disabled.",toast_lock_removed:"Lock removed.",
+    toast_pdf_failed:"Failed to generate PDF",
+    pin_enter_title:"Enter PIN",pin_set_title:"Create PIN (4–6 digits)",pin_confirm_title:"Confirm PIN",
+    pin_enter_sub:"Enter your PIN to continue",pin_set_sub:"Type 4–6 digits then press ✓",pin_confirm_sub:"Type your new PIN again",
+    pin_min_digits:"Minimum 4 digits",pin_wrong:"Wrong PIN. {n} attempts left.",
+    pin_too_many:"Too many attempts. Reset the lock in Settings.",pin_mismatch:"PINs don't match. Try again.",
+  },
+  id:{ total_balance:"Saldo total",income:"Pemasukan",expenses:"Pengeluaran",
+    last_6_months:"6 bulan terakhir",this_month_category:"Bulan ini per kategori",
+    recent:"Terbaru",see_all:"Lihat semua",no_transactions:"Belum ada transaksi. Ketuk + untuk menambah.",
+    add_transaction:"Tambah transaksi",amount:"Jumlah",category:"Kategori",date:"Tanggal",
+    time:"Jam",note:"Catatan (opsional)",save_transaction:"Simpan transaksi",all:"Semua",
+    all_categories:"Semua kategori",export_data:"Ekspor data",export_xlsx:"Ekspor sebagai Excel",
+    preferences:"Preferensi",dark_mode:"Mode gelap",currency:"Mata uang",language:"Bahasa",
+    categories:"Kategori",add_category:"+ Tambah kategori",toast_saved:"Transaksi disimpan",
+    toast_deleted:"Transaksi dihapus",toast_enter_valid:"Isi jumlah dan tanggal dengan benar",
+    toast_enter_name:"Isi nama kategori",toast_exists:"Kategori sudah ada",toast_cat_added:"Kategori ditambahkan",
+    no_expenses_month:"Belum ada pengeluaran bulan ini.",no_match_filters:"Tidak ada transaksi yang cocok.",
+    cat_salary:"Gaji",cat_groceries:"Belanja harian",cat_rent:"Sewa",cat_transport:"Transportasi",
+    cat_entertainment:"Hiburan",cat_utilities:"Tagihan",cat_other:"Lainnya",
+    rates_updating:"Memperbarui kurs…",rates_updated:"Kurs diperbarui",rates_error:"Gagal memperbarui kurs",
+    currency_converter:"Konversi Mata Uang",from:"Dari",to:"Ke",enter_amount:"Masukkan nominal",conversion_result:"Hasil konversi",loading_live_rates:"🔄 Memuat kurs terkini…",rates_refresh:"Refresh",pdf_report_title:"Laporan Keuangan",pdf_generated:"Dibuat pada",
+    pdf_summary:"Ringkasan",pdf_income_breakdown:"Pemasukan",pdf_category_breakdown:"Pengeluaran",
+    pdf_transactions:"Riwayat transaksi",xlsx_type:"Tipe",xlsx_no:"No",
+    budget_this_month:"Anggaran bulanan",manage:"Atur",
+    overbudget_title:"Kamu sudah overbudget!",ok_got_it:"OK, mengerti",budget_used:"terpakai",
+    of_limit:"dari batas",over_by:"Kelebihan",pdf_loading:"Membuat PDF…",pdf_page:"Halaman",pdf_of:"dari",
+    nav_home:"Home",nav_tx:"Transaksi",nav_bills:"Tagihan",nav_reports:"Laporan",nav_settings:"Setelan",
+    bills_title:"Tagihan",add_bill:"+ Tambah",add_bill_sheet:"Tambah Tagihan",edit_bill:"Edit Tagihan",total_bills:"Total Tagihan",paid_bills:"Sudah Dibayar",
+    bills_empty_html:"Belum ada tagihan.<br>Tap <b>+ Tambah</b> untuk mulai.",bill_default_desc:"Tagihan",
+    target_label:"Target",paid_label:"Dibayar",remaining_label:"Sisa",over_label:"Lebih",
+    record_payment:"+ Catat Bayar",edit:"✎ Edit",
+    type_income:"Pemasukan",type_expense:"Pengeluaran",link_to_bill_optional:"Masukkan ke tagihan (opsional)",
+    no_bill_link:"— Tidak ke tagihan —",bill_name:"Nama tagihan",bill_name_placeholder:"mis. Akulaku, Cicilan Motor…",
+    bill_target:"Total tagihan (target)",bill_desc:"Deskripsi (opsional)",
+    bill_desc_placeholder:"mis. Cicilan 12 bulan",color:"Warna",save_bill:"Simpan Tagihan",
+    security:"Keamanan",app_lock:"Kunci Aplikasi",change_pin:"Ubah PIN",remove_lock:"Hapus Kunci",
+    budget_constraint:"Batas anggaran",notification:"Notifikasi",new_category_name:"Nama kategori baru",
+    new_category_placeholder:"mis. Langganan",choose_color_available:"Pilih warna (tersedia):",
+    no_color_available:"Semua warna sudah terpakai. Hapus kategori dulu untuk membebaskan warna.",
+    month:"Bulan",year:"Tahun",all_months:"Semua bulan",all_years:"Semua tahun",export_pdf:"Ekspor sebagai PDF",
+    select_export_data:"Pilih data yang mau diekspor:",transactions_count:"transaksi",note_placeholder:"Tambahkan catatan singkat",amount_placeholder:"0",
+    search_placeholder:"Cari catatan atau kategori",over_budget_banner_text:"Pengeluaran bulan ini sudah melebihi batas anggaran!",
+    toast_enter_bill_name:"Masukkan nama tagihan",toast_enter_bill_amount:"Masukkan jumlah tagihan",
+    toast_no_color:"Tidak ada warna tersedia",toast_bill_exists:"Nama tagihan sudah ada",
+    toast_bill_updated:"Tagihan diperbarui",toast_bill_added:"Tagihan ditambahkan",toast_bill_deleted:"Tagihan dihapus",
+    confirm_delete_bill:"Hapus tagihan ini? Transaksi terkait tidak akan dihapus.",
+    toast_pin_set:"PIN berhasil diatur ✓",toast_lock_disabled:"Kunci aplikasi dinonaktifkan.",toast_lock_removed:"Kunci dihapus.",
+    toast_pdf_failed:"Gagal membuat PDF",
+    pin_enter_title:"Masukkan PIN",pin_set_title:"Buat PIN (4–6 digit)",pin_confirm_title:"Konfirmasi PIN",
+    pin_enter_sub:"Masukkan PIN untuk melanjutkan",pin_set_sub:"Ketik 4–6 angka lalu tekan ✓",pin_confirm_sub:"Ketik ulang PIN baru kamu",
+    pin_min_digits:"Minimal 4 digit",pin_wrong:"PIN salah. Sisa {n} percobaan.",
+    pin_too_many:"Terlalu banyak percobaan. Reset lock di Settings.",pin_mismatch:"PIN tidak cocok. Coba lagi.",
+  },
+  ru:{ total_balance:"Общий баланс",income:"Доход",expenses:"Расходы",last_6_months:"Последние 6 месяцев",
+    this_month_category:"В этом месяце по категориям",recent:"Недавние",see_all:"Смотреть все",
+    no_transactions:"Пока нет транзакций. Нажмите +, чтобы добавить.",add_transaction:"Добавить транзакцию",
+    amount:"Сумма",category:"Категория",date:"Дата",time:"Время",note:"Заметка (необязательно)",
+    save_transaction:"Сохранить транзакцию",all:"Все",all_categories:"Все категории",
+    export_data:"Экспорт данных",export_xlsx:"Экспорт в Excel",preferences:"Настройки",
+    dark_mode:"Тёмная тема",currency:"Валюта",language:"Язык",categories:"Категории",
+    add_category:"+ Добавить категорию",toast_saved:"Транзакция сохранена",toast_deleted:"Транзакция удалена",
+    toast_enter_valid:"Введите корректную сумму и дату",toast_enter_name:"Введите название категории",
+    toast_exists:"Категория уже существует",toast_cat_added:"Категория добавлена",
+    no_expenses_month:"В этом месяце расходов нет.",no_match_filters:"Нет транзакций по фильтрам.",
+    cat_salary:"Зарплата",cat_groceries:"Продукты",cat_rent:"Аренда",cat_transport:"Транспорт",
+    cat_entertainment:"Развлечения",cat_utilities:"Коммунальные услуги",cat_other:"Другое",
+    rates_updating:"Обновление курсов…",rates_updated:"Курсы обновлены",rates_error:"Не удалось обновить курсы",
+    currency_converter:"Конвертер валют",from:"Из",to:"В",enter_amount:"Введите сумму",conversion_result:"Результат конвертации",loading_live_rates:"🔄 Загрузка актуальных курсов…",rates_refresh:"Обновить",pdf_report_title:"Финансовый отчёт",pdf_generated:"Сформировано",
+    pdf_summary:"Сводка",pdf_income_breakdown:"Доходы",pdf_category_breakdown:"Расходы",
+    pdf_transactions:"История транзакций",xlsx_type:"Тип",xlsx_no:"№",
+    budget_this_month:"Месячный бюджет",manage:"Настроить",
+    overbudget_title:"Вы превысили бюджет!",ok_got_it:"Понятно",budget_used:"использовано",
+    of_limit:"из лимита",over_by:"Превышение",pdf_loading:"Создание PDF…",pdf_page:"Стр.",pdf_of:"из",
+    nav_home:"Главная",nav_tx:"Транзакции",nav_bills:"Счета",nav_reports:"Отчёты",nav_settings:"Настройки",
+    bills_title:"Счета",add_bill:"+ Добавить",add_bill_sheet:"Добавить счёт",edit_bill:"Изменить счёт",total_bills:"Всего счетов",paid_bills:"Оплачено",
+    bills_empty_html:"Пока нет счетов.<br>Нажмите <b>+ Добавить</b>, чтобы начать.",bill_default_desc:"Счёт",
+    target_label:"Цель",paid_label:"Оплачено",remaining_label:"Осталось",over_label:"Превышение",
+    record_payment:"+ Записать платёж",edit:"✎ Изменить",
+    type_income:"Доход",type_expense:"Расход",link_to_bill_optional:"Привязать к счёту (необязательно)",
+    no_bill_link:"— Без привязки —",bill_name:"Название счёта",bill_name_placeholder:"напр. Кредит, Рассрочка…",
+    bill_target:"Сумма (цель)",bill_desc:"Описание (необязательно)",
+    bill_desc_placeholder:"напр. Рассрочка на 12 месяцев",color:"Цвет",save_bill:"Сохранить счёт",
+    security:"Безопасность",app_lock:"Блокировка приложения",change_pin:"Изменить PIN",remove_lock:"Убрать блокировку",
+    budget_constraint:"Лимит бюджета",notification:"Уведомления",new_category_name:"Название новой категории",
+    new_category_placeholder:"напр. Подписки",choose_color_available:"Выберите цвет (доступные):",
+    no_color_available:"Все цвета заняты. Удалите категорию, чтобы освободить цвет.",
+    month:"Месяц",year:"Год",all_months:"Все месяцы",all_years:"Все годы",export_pdf:"Экспорт в PDF",
+    select_export_data:"Выберите данные для экспорта:",transactions_count:"транзакций",note_placeholder:"Добавьте короткую заметку",amount_placeholder:"0",
+    search_placeholder:"Поиск по заметке или категории",over_budget_banner_text:"Расходы в этом месяце превысили лимит бюджета!",
+    toast_enter_bill_name:"Введите название счёта",toast_enter_bill_amount:"Введите сумму счёта",
+    toast_no_color:"Нет доступного цвета",toast_bill_exists:"Такое имя счёта уже существует",
+    toast_bill_updated:"Счёт обновлён",toast_bill_added:"Счёт добавлен",toast_bill_deleted:"Счёт удалён",
+    confirm_delete_bill:"Удалить этот счёт? Связанные транзакции не будут удалены.",
+    toast_pin_set:"PIN успешно установлен ✓",toast_lock_disabled:"Блокировка приложения отключена.",toast_lock_removed:"Блокировка удалена.",
+    toast_pdf_failed:"Не удалось создать PDF",
+    pin_enter_title:"Введите PIN",pin_set_title:"Создать PIN (4–6 цифр)",pin_confirm_title:"Подтвердите PIN",
+    pin_enter_sub:"Введите PIN, чтобы продолжить",pin_set_sub:"Введите 4–6 цифр и нажмите ✓",pin_confirm_sub:"Введите новый PIN ещё раз",
+    pin_min_digits:"Минимум 4 цифры",pin_wrong:"Неверный PIN. Осталось попыток: {n}.",
+    pin_too_many:"Слишком много попыток. Сбросьте блокировку в настройках.",pin_mismatch:"PIN не совпадает. Попробуйте снова.",
+  },
+  de:{ total_balance:"Gesamtsaldo",income:"Einnahmen",expenses:"Ausgaben",last_6_months:"Letzte 6 Monate",
+    this_month_category:"Diesen Monat nach Kategorie",recent:"Kürzlich",see_all:"Alle ansehen",
+    no_transactions:"Noch keine Transaktionen. Tippe auf +, um eine hinzuzufügen.",add_transaction:"Transaktion hinzufügen",
+    amount:"Betrag",category:"Kategorie",date:"Datum",time:"Uhrzeit",note:"Notiz (optional)",
+    save_transaction:"Transaktion speichern",all:"Alle",all_categories:"Alle Kategorien",
+    export_data:"Daten exportieren",export_xlsx:"Als Excel exportieren",preferences:"Einstellungen",
+    dark_mode:"Dunkelmodus",currency:"Währung",language:"Sprache",categories:"Kategorien",
+    add_category:"+ Kategorie hinzufügen",toast_saved:"Transaktion gespeichert",toast_deleted:"Transaktion gelöscht",
+    toast_enter_valid:"Gültigen Betrag und Datum eingeben",toast_enter_name:"Kategorienamen eingeben",
+    toast_exists:"Kategorie existiert bereits",toast_cat_added:"Kategorie hinzugefügt",
+    no_expenses_month:"Diesen Monat keine Ausgaben erfasst.",no_match_filters:"Keine Transaktionen entsprechen den Filtern.",
+    cat_salary:"Gehalt",cat_groceries:"Lebensmittel",cat_rent:"Miete",cat_transport:"Transport",
+    cat_entertainment:"Unterhaltung",cat_utilities:"Nebenkosten",cat_other:"Sonstiges",
+    rates_updating:"Kurse werden aktualisiert…",rates_updated:"Kurse aktualisiert",rates_error:"Kurse konnten nicht aktualisiert werden",
+    currency_converter:"Währungsrechner",from:"Von",to:"Nach",enter_amount:"Betrag eingeben",conversion_result:"Umrechnungsergebnis",loading_live_rates:"🔄 Aktuelle Kurse werden geladen…",rates_refresh:"Aktualisieren",pdf_report_title:"Finanzbericht",pdf_generated:"Erstellt am",
+    pdf_summary:"Zusammenfassung",pdf_income_breakdown:"Einnahmen",pdf_category_breakdown:"Ausgaben",
+    pdf_transactions:"Transaktionsverlauf",xlsx_type:"Typ",xlsx_no:"Nr.",
+    budget_this_month:"Monatsbudget",manage:"Verwalten",
+    overbudget_title:"Du hast dein Budget überschritten!",ok_got_it:"OK, verstanden",budget_used:"verwendet",
+    of_limit:"vom Limit",over_by:"Überschritten um",pdf_loading:"PDF wird erstellt…",pdf_page:"Seite",pdf_of:"von",
+    nav_home:"Start",nav_tx:"Transaktionen",nav_bills:"Rechnungen",nav_reports:"Berichte",nav_settings:"Einstellungen",
+    bills_title:"Rechnungen",add_bill:"+ Hinzufügen",add_bill_sheet:"Rechnung hinzufügen",edit_bill:"Rechnung bearbeiten",total_bills:"Gesamtrechnungen",paid_bills:"Bezahlt",
+    bills_empty_html:"Noch keine Rechnungen.<br>Tippe auf <b>+ Hinzufügen</b>, um zu starten.",bill_default_desc:"Rechnung",
+    target_label:"Ziel",paid_label:"Bezahlt",remaining_label:"Verbleibend",over_label:"Überschritten um",
+    record_payment:"+ Zahlung erfassen",edit:"✎ Bearbeiten",
+    type_income:"Einnahme",type_expense:"Ausgabe",link_to_bill_optional:"Einer Rechnung zuordnen (optional)",
+    no_bill_link:"— Keine Rechnung —",bill_name:"Rechnungsname",bill_name_placeholder:"z. B. Kredit, Ratenzahlung…",
+    bill_target:"Gesamtbetrag (Ziel)",bill_desc:"Beschreibung (optional)",
+    bill_desc_placeholder:"z. B. 12-Monats-Rate",color:"Farbe",save_bill:"Rechnung speichern",
+    security:"Sicherheit",app_lock:"App-Sperre",change_pin:"PIN ändern",remove_lock:"Sperre entfernen",
+    budget_constraint:"Budgetlimit",notification:"Benachrichtigung",new_category_name:"Neuer Kategoriename",
+    new_category_placeholder:"z. B. Abos",choose_color_available:"Farbe wählen (verfügbar):",
+    no_color_available:"Alle Farben sind vergeben. Entferne zuerst eine Kategorie, um eine Farbe freizugeben.",
+    month:"Monat",year:"Jahr",all_months:"Alle Monate",all_years:"Alle Jahre",export_pdf:"Als PDF exportieren",
+    select_export_data:"Zu exportierende Daten auswählen:",transactions_count:"Transaktionen",note_placeholder:"Kurze Notiz hinzufügen",amount_placeholder:"0",
+    search_placeholder:"Notizen oder Kategorie suchen",over_budget_banner_text:"Die Ausgaben dieses Monats haben dein Budgetlimit überschritten!",
+    toast_enter_bill_name:"Rechnungsnamen eingeben",toast_enter_bill_amount:"Rechnungsbetrag eingeben",
+    toast_no_color:"Keine Farbe verfügbar",toast_bill_exists:"Rechnungsname existiert bereits",
+    toast_bill_updated:"Rechnung aktualisiert",toast_bill_added:"Rechnung hinzugefügt",toast_bill_deleted:"Rechnung gelöscht",
+    confirm_delete_bill:"Diese Rechnung löschen? Zugehörige Transaktionen werden nicht gelöscht.",
+    toast_pin_set:"PIN erfolgreich festgelegt ✓",toast_lock_disabled:"App-Sperre deaktiviert.",toast_lock_removed:"Sperre entfernt.",
+    toast_pdf_failed:"PDF konnte nicht erstellt werden",
+    pin_enter_title:"PIN eingeben",pin_set_title:"PIN erstellen (4–6 Ziffern)",pin_confirm_title:"PIN bestätigen",
+    pin_enter_sub:"Gib deinen PIN ein, um fortzufahren",pin_set_sub:"Gib 4–6 Ziffern ein und drücke ✓",pin_confirm_sub:"Gib deinen neuen PIN erneut ein",
+    pin_min_digits:"Mindestens 4 Ziffern",pin_wrong:"Falscher PIN. Noch {n} Versuche.",
+    pin_too_many:"Zu viele Versuche. Sperre in den Einstellungen zurücksetzen.",pin_mismatch:"PINs stimmen nicht überein. Versuche es erneut.",
+  },
+  fr:{ total_balance:"Solde total",income:"Revenus",expenses:"Dépenses",last_6_months:"6 derniers mois",
+    this_month_category:"Ce mois-ci par catégorie",recent:"Récent",see_all:"Voir tout",
+    no_transactions:"Aucune transaction pour l'instant. Appuyez sur + pour en ajouter.",add_transaction:"Ajouter une transaction",
+    amount:"Montant",category:"Catégorie",date:"Date",time:"Heure",note:"Note (facultatif)",
+    save_transaction:"Enregistrer la transaction",all:"Tout",all_categories:"Toutes les catégories",
+    export_data:"Exporter les données",export_xlsx:"Exporter en Excel",preferences:"Préférences",
+    dark_mode:"Mode sombre",currency:"Devise",language:"Langue",categories:"Catégories",
+    add_category:"+ Ajouter une catégorie",toast_saved:"Transaction enregistrée",toast_deleted:"Transaction supprimée",
+    toast_enter_valid:"Saisissez un montant et une date valides",toast_enter_name:"Saisissez un nom de catégorie",
+    toast_exists:"Cette catégorie existe déjà",toast_cat_added:"Catégorie ajoutée",
+    no_expenses_month:"Aucune dépense enregistrée ce mois-ci.",no_match_filters:"Aucune transaction ne correspond aux filtres.",
+    cat_salary:"Salaire",cat_groceries:"Courses",cat_rent:"Loyer",cat_transport:"Transport",
+    cat_entertainment:"Divertissement",cat_utilities:"Factures",cat_other:"Autre",
+    rates_updating:"Mise à jour des taux…",rates_updated:"Taux mis à jour",rates_error:"Impossible d'actualiser les taux",
+    currency_converter:"Convertisseur de devises",from:"De",to:"Vers",enter_amount:"Saisir le montant",conversion_result:"Résultat de la conversion",loading_live_rates:"🔄 Chargement des taux en direct…",rates_refresh:"Actualiser",pdf_report_title:"Rapport financier",pdf_generated:"Généré le",
+    pdf_summary:"Résumé",pdf_income_breakdown:"Revenus",pdf_category_breakdown:"Dépenses",
+    pdf_transactions:"Historique des transactions",xlsx_type:"Type",xlsx_no:"N°",
+    budget_this_month:"Budget mensuel",manage:"Gérer",
+    overbudget_title:"Vous avez dépassé votre budget !",ok_got_it:"OK, compris",budget_used:"utilisé",
+    of_limit:"de la limite",over_by:"Dépassement de",pdf_loading:"Génération du PDF…",pdf_page:"Page",pdf_of:"sur",
+    nav_home:"Accueil",nav_tx:"Transactions",nav_bills:"Factures",nav_reports:"Rapports",nav_settings:"Réglages",
+    bills_title:"Factures",add_bill:"+ Ajouter",add_bill_sheet:"Ajouter une facture",edit_bill:"Modifier la facture",total_bills:"Total factures",paid_bills:"Payé",
+    bills_empty_html:"Aucune facture pour l'instant.<br>Appuyez sur <b>+ Ajouter</b> pour commencer.",bill_default_desc:"Facture",
+    target_label:"Objectif",paid_label:"Payé",remaining_label:"Restant",over_label:"Dépassement de",
+    record_payment:"+ Enregistrer un paiement",edit:"✎ Modifier",
+    type_income:"Revenu",type_expense:"Dépense",link_to_bill_optional:"Associer à une facture (facultatif)",
+    no_bill_link:"— Aucune facture —",bill_name:"Nom de la facture",bill_name_placeholder:"ex. Crédit, Mensualités…",
+    bill_target:"Montant total (objectif)",bill_desc:"Description (facultatif)",
+    bill_desc_placeholder:"ex. Paiement en 12 mensualités",color:"Couleur",save_bill:"Enregistrer la facture",
+    security:"Sécurité",app_lock:"Verrouillage de l'application",change_pin:"Changer le code PIN",remove_lock:"Supprimer le verrouillage",
+    budget_constraint:"Limite de budget",notification:"Notification",new_category_name:"Nom de la nouvelle catégorie",
+    new_category_placeholder:"ex. Abonnements",choose_color_available:"Choisir une couleur (disponibles) :",
+    no_color_available:"Toutes les couleurs sont utilisées. Supprimez une catégorie pour libérer une couleur.",
+    month:"Mois",year:"Année",all_months:"Tous les mois",all_years:"Toutes les années",export_pdf:"Exporter en PDF",
+    select_export_data:"Choisissez les données à exporter :",transactions_count:"transactions",note_placeholder:"Ajouter une courte note",amount_placeholder:"0",
+    search_placeholder:"Rechercher une note ou une catégorie",over_budget_banner_text:"Les dépenses de ce mois ont dépassé votre limite de budget !",
+    toast_enter_bill_name:"Saisissez un nom de facture",toast_enter_bill_amount:"Saisissez un montant de facture",
+    toast_no_color:"Aucune couleur disponible",toast_bill_exists:"Ce nom de facture existe déjà",
+    toast_bill_updated:"Facture mise à jour",toast_bill_added:"Facture ajoutée",toast_bill_deleted:"Facture supprimée",
+    confirm_delete_bill:"Supprimer cette facture ? Les transactions liées ne seront pas supprimées.",
+    toast_pin_set:"Code PIN défini avec succès ✓",toast_lock_disabled:"Verrouillage de l'application désactivé.",toast_lock_removed:"Verrouillage supprimé.",
+    toast_pdf_failed:"Échec de la génération du PDF",
+    pin_enter_title:"Entrez le code PIN",pin_set_title:"Créer un code PIN (4 à 6 chiffres)",pin_confirm_title:"Confirmez le code PIN",
+    pin_enter_sub:"Entrez votre code PIN pour continuer",pin_set_sub:"Tapez 4 à 6 chiffres puis appuyez sur ✓",pin_confirm_sub:"Retapez votre nouveau code PIN",
+    pin_min_digits:"Minimum 4 chiffres",pin_wrong:"Code PIN incorrect. {n} tentatives restantes.",
+    pin_too_many:"Trop de tentatives. Réinitialisez le verrouillage dans les réglages.",pin_mismatch:"Les codes PIN ne correspondent pas. Réessayez.",
+  },
+  ar:{ total_balance:"الرصيد الإجمالي",income:"الدخل",expenses:"المصروفات",last_6_months:"آخر 6 أشهر",
+    this_month_category:"هذا الشهر حسب الفئة",recent:"الأحدث",see_all:"عرض الكل",
+    no_transactions:"لا توجد معاملات بعد. اضغط على + للإضافة.",add_transaction:"إضافة معاملة",
+    amount:"المبلغ",category:"الفئة",date:"التاريخ",time:"الوقت",note:"ملاحظة (اختياري)",
+    save_transaction:"حفظ المعاملة",all:"الكل",all_categories:"كل الفئات",
+    export_data:"تصدير البيانات",export_xlsx:"تصدير كملف Excel",preferences:"التفضيلات",
+    dark_mode:"الوضع الداكن",currency:"العملة",language:"اللغة",categories:"الفئات",
+    add_category:"+ إضافة فئة",toast_saved:"تم حفظ المعاملة",toast_deleted:"تم حذف المعاملة",
+    toast_enter_valid:"أدخل مبلغًا وتاريخًا صحيحين",toast_enter_name:"أدخل اسم الفئة",
+    toast_exists:"الفئة موجودة بالفعل",toast_cat_added:"تمت إضافة الفئة",
+    no_expenses_month:"لا توجد مصروفات مسجلة هذا الشهر.",no_match_filters:"لا توجد معاملات مطابقة للفلاتر.",
+    cat_salary:"الراتب",cat_groceries:"البقالة",cat_rent:"الإيجار",cat_transport:"المواصلات",
+    cat_entertainment:"الترفيه",cat_utilities:"الفواتير",cat_other:"أخرى",
+    rates_updating:"جارٍ تحديث أسعار الصرف…",rates_updated:"تم تحديث أسعار الصرف",rates_error:"تعذّر تحديث أسعار الصرف",
+    currency_converter:"محول العملات",from:"من",to:"إلى",enter_amount:"أدخل المبلغ",conversion_result:"نتيجة التحويل",loading_live_rates:"🔄 جارٍ تحميل أسعار الصرف الحية…",rates_refresh:"تحديث",pdf_report_title:"التقرير المالي",pdf_generated:"تم الإنشاء في",
+    pdf_summary:"الملخص",pdf_income_breakdown:"الدخل",pdf_category_breakdown:"المصروفات",
+    pdf_transactions:"سجل المعاملات",xlsx_type:"النوع",xlsx_no:"الرقم",
+    budget_this_month:"الميزانية الشهرية",manage:"إدارة",
+    overbudget_title:"لقد تجاوزت ميزانيتك!",ok_got_it:"حسنًا، فهمت",budget_used:"مستخدَم",
+    of_limit:"من الحد",over_by:"تجاوز بمقدار",pdf_loading:"جارٍ إنشاء PDF…",pdf_page:"صفحة",pdf_of:"من",
+    nav_home:"الرئيسية",nav_tx:"المعاملات",nav_bills:"الفواتير",nav_reports:"التقارير",nav_settings:"الإعدادات",
+    bills_title:"الفواتير",add_bill:"+ إضافة",add_bill_sheet:"إضافة فاتورة",edit_bill:"تعديل الفاتورة",total_bills:"إجمالي الفواتير",paid_bills:"المدفوع",
+    bills_empty_html:"لا توجد فواتير بعد.<br>اضغط على <b>+ إضافة</b> للبدء.",bill_default_desc:"فاتورة",
+    target_label:"الهدف",paid_label:"المدفوع",remaining_label:"المتبقي",over_label:"زيادة بمقدار",
+    record_payment:"+ تسجيل دفعة",edit:"✎ تعديل",
+    type_income:"دخل",type_expense:"مصروف",link_to_bill_optional:"ربط بفاتورة (اختياري)",
+    no_bill_link:"— بدون ربط —",bill_name:"اسم الفاتورة",bill_name_placeholder:"مثال: قرض، تقسيط…",
+    bill_target:"المبلغ الإجمالي (الهدف)",bill_desc:"الوصف (اختياري)",
+    bill_desc_placeholder:"مثال: تقسيط على 12 شهرًا",color:"اللون",save_bill:"حفظ الفاتورة",
+    security:"الأمان",app_lock:"قفل التطبيق",change_pin:"تغيير الرمز السري",remove_lock:"إزالة القفل",
+    budget_constraint:"حد الميزانية",notification:"الإشعارات",new_category_name:"اسم الفئة الجديدة",
+    new_category_placeholder:"مثال: الاشتراكات",choose_color_available:"اختر لونًا (المتاح):",
+    no_color_available:"جميع الألوان مستخدمة. احذف فئة أولاً لتحرير لون.",
+    month:"الشهر",year:"السنة",all_months:"كل الأشهر",all_years:"كل السنوات",export_pdf:"تصدير كملف PDF",
+    select_export_data:"اختر البيانات المراد تصديرها:",transactions_count:"معاملات",note_placeholder:"أضف ملاحظة قصيرة",amount_placeholder:"0",
+    search_placeholder:"ابحث في الملاحظات أو الفئة",over_budget_banner_text:"تجاوزت مصروفات هذا الشهر حد ميزانيتك!",
+    toast_enter_bill_name:"أدخل اسم الفاتورة",toast_enter_bill_amount:"أدخل مبلغ الفاتورة",
+    toast_no_color:"لا يوجد لون متاح",toast_bill_exists:"اسم الفاتورة موجود بالفعل",
+    toast_bill_updated:"تم تحديث الفاتورة",toast_bill_added:"تمت إضافة الفاتورة",toast_bill_deleted:"تم حذف الفاتورة",
+    confirm_delete_bill:"هل تريد حذف هذه الفاتورة؟ لن يتم حذف المعاملات المرتبطة بها.",
+    toast_pin_set:"تم تعيين الرمز السري بنجاح ✓",toast_lock_disabled:"تم إيقاف قفل التطبيق.",toast_lock_removed:"تمت إزالة القفل.",
+    toast_pdf_failed:"فشل إنشاء PDF",
+    pin_enter_title:"أدخل الرمز السري",pin_set_title:"إنشاء رمز سري (4-6 أرقام)",pin_confirm_title:"تأكيد الرمز السري",
+    pin_enter_sub:"أدخل الرمز السري للمتابعة",pin_set_sub:"اكتب 4-6 أرقام ثم اضغط على ✓",pin_confirm_sub:"أعد كتابة الرمز السري الجديد",
+    pin_min_digits:"4 أرقام على الأقل",pin_wrong:"رمز سري خاطئ. تبقّى {n} محاولات.",
+    pin_too_many:"محاولات كثيرة جدًا. أعد ضبط القفل من الإعدادات.",pin_mismatch:"الرمزان غير متطابقين. حاول مرة أخرى.",
+  },
+};
+
+const DEFAULT_CATS = [
+  {id:'salary',    key:'salary',     color:PALETTE[0],  budgetLimit:0},
+  {id:'groceries', key:'groceries',  color:PALETTE[1],  budgetLimit:0},
+  {id:'rent',      key:'rent',       color:PALETTE[2],  budgetLimit:0},
+  {id:'transport', key:'transport',  color:PALETTE[3],  budgetLimit:0},
+  {id:'entertainment',key:'entertainment',color:PALETTE[4],budgetLimit:0},
+  {id:'utilities', key:'utilities',  color:PALETTE[5],  budgetLimit:0},
+  {id:'other',     key:'other',      color:PALETTE[6],  budgetLimit:0},
+];
+
+// =============================================================================
+// STATE
+// bills: [{id, name, desc, targetAmount, targetCurrency, color, createdAt}]
+// targetAmount disimpan dalam USD (base)
+// =============================================================================
+function demoDates(){
+  const d=new Date(); const y=d.getFullYear(); const m=d.getMonth();
+  const pad=n=>String(n).padStart(2,'0');
+  return{
+    thisM:(dd)=>`${y}-${pad(m+1)}-${pad(dd)}`,
+    lastM:(dd)=>{ const dt=new Date(y,m-1,dd); return `${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dd)}`; },
+  };
+}
+const _dd=demoDates();
+let state = {
+  transactions: [
+    {id:'demo1',type:'income',amount:8500000,amountCurrency:'IDR',category:'salary',note:'Gaji bulanan',date:_dd.thisM(1),time:'09:00',billId:null},
+    {id:'demo2',type:'expense',amount:1200000,amountCurrency:'IDR',category:'groceries',note:'Belanja mingguan',date:_dd.thisM(3),time:'17:30',billId:null},
+    {id:'demo3',type:'expense',amount:2500000,amountCurrency:'IDR',category:'rent',note:'Sewa kos',date:_dd.thisM(5),time:'08:00',billId:null},
+    {id:'demo4',type:'expense',amount:350000,amountCurrency:'IDR',category:'transport',note:'Bensin & parkir',date:_dd.thisM(7),time:'12:15',billId:null},
+    {id:'demo5',type:'expense',amount:150000,amountCurrency:'IDR',category:'entertainment',note:'Nonton bioskop',date:_dd.thisM(9),time:'19:45',billId:null},
+    {id:'demo6',type:'expense',amount:500000,amountCurrency:'IDR',category:'utilities',note:'Listrik & internet',date:_dd.thisM(10),time:'10:00',billId:null},
+    {id:'demo7',type:'expense',amount:750000,amountCurrency:'IDR',category:'other',note:'Cicilan motor bulan ini',date:_dd.thisM(12),time:'14:20',billId:'demobill1'},
+    {id:'demo8',type:'income',amount:8500000,amountCurrency:'IDR',category:'salary',note:'Gaji bulan lalu',date:_dd.lastM(1),time:'09:00',billId:null},
+    {id:'demo9',type:'expense',amount:1100000,amountCurrency:'IDR',category:'groceries',note:'Belanja bulan lalu',date:_dd.lastM(4),time:'16:00',billId:null},
+  ],
+  categories: JSON.parse(JSON.stringify(DEFAULT_CATS)),
+  bills: [
+    {id:'demobill1',name:'Cicilan Motor',desc:'Cicilan 12 bulan',targetUSD:1200,color:PALETTE[7],names:{id:'Cicilan Motor',en:'Motorbike Installment'},sourceLang:'id',createdAt:new Date().toISOString()},
+  ],
+  settings: {currency:'IDR', darkMode:false, language:'auto', monthlyBudgetLimit:5000000/16847, notifyEnabled:false},
+  budgetAlerts: {monthKey:'', totalNotified:false, catNotified:{}}
+};
+
+let activeLang = 'id';
+let addType = 'income';
+let selectedCatId = null;
+let txFilter = {type:'all', category:null, search:''};
+
+// =============================================================================
+// PALETTE HELPERS — 1 kategori = 1 warna, warna terpakai tidak muncul
+// =============================================================================
+function getUsedColors() {
+  // Warna terpakai = dari kategori DAN dari tagihan
+  const catColors = state.categories.map(c => c.color);
+  const billColors = state.bills.map(b => b.color);
+  return new Set([...catColors, ...billColors]);
+}
+
+function getAvailableColors() {
+  const used = getUsedColors();
+  return PALETTE.filter(c => !used.has(c));
+}
+
+function getNextAvailableColor() {
+  const avail = getAvailableColors();
+  return avail.length > 0 ? avail[0] : null;
+}
+
+// =============================================================================
+// I18N
+// =============================================================================
+function t(key){ return (I18N[activeLang]&&I18N[activeLang][key])||I18N.en[key]||key; }
+function tf(key,vars){ let s=t(key); if(vars) Object.keys(vars).forEach(k=>{ s=s.split('{'+k+'}').join(vars[k]); }); return s; }
+function detectLang(){ const code=(navigator.language||'id').slice(0,2).toLowerCase(); return I18N[code]?code:'en'; }
+function resolveActiveLang(){ activeLang=state.settings.language==='auto'?detectLang():state.settings.language; }
+function catLabel(cat){
+  if(!cat) return '';
+  if(cat.key) return t('cat_'+cat.key);
+  if(cat.names&&cat.names[activeLang]) return toTitleCase(cat.names[activeLang]);
+  return toTitleCase(cat.name)||'';
+}
+function catById(id){ return state.categories.find(c=>c.id===id); }
+function showToast(msg){ const el=$('toast'); el.textContent=msg; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),1700); }
+function billById(id){ return state.bills.find(b=>b.id===id); }
+function billLabel(bill){
+  if(!bill) return '';
+  if(bill.names&&bill.names[activeLang]) return toTitleCase(bill.names[activeLang]);
+  return toTitleCase(bill.name)||'';
+}
+function toTitleCase(str){
+  if(!str) return str;
+  return str.replace(/\S+/g,w=>w.charAt(0).toUpperCase()+w.slice(1).toLowerCase());
+}
+
+// =============================================================================
+// AUTO-TRANSLATE — nama tagihan & kategori buatan user diterjemahkan otomatis
+// ke semua bahasa yang didukung, seperti kurs mata uang yang auto-update.
+// Pakai MyMemory Translation API (gratis, tanpa API key).
+// =============================================================================
+const TRANSLATE_LANGS=['en','id','ru','de','fr','ar'];
+async function translateText(text,targetLang,sourceLang){
+  if(!text) return text;
+  if(!targetLang||!sourceLang||targetLang===sourceLang) return text;
+  try{
+    const url=`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${sourceLang}|${targetLang}`;
+    const res=await fetchWithTimeout(url,7000);
+    if(!res.ok) return text;
+    const data=await res.json();
+    const translated=data&&data.responseData&&data.responseData.translatedText;
+    if(!translated) return text;
+    // MyMemory kadang mengembalikan pesan peringatan sebagai teks jika kuota habis
+    if(/MYMEMORY WARNING|INVALID LANGPAIR|QUERY LENGTH LIMIT/i.test(translated)) return text;
+    return translated;
+  } catch(e){ return text; }
+}
+async function translateAllLangs(text,sourceLang){
+  const result={}; result[sourceLang]=text;
+  const targets=TRANSLATE_LANGS.filter(l=>l!==sourceLang);
+  await Promise.all(targets.map(async lang=>{ result[lang]=await translateText(text,lang,sourceLang); }));
+  return result;
+}
+let translateInFlight=false;
+async function ensureTranslationsForLang(lang){
+  if(translateInFlight) return;
+  translateInFlight=true;
+  let changed=false;
+  try{
+    for(const cat of state.categories){
+      if(cat.key) continue; // kategori bawaan sudah punya terjemahan penuh via I18N
+      if(!cat.names) cat.names={};
+      if(!cat.names[lang]){
+        const src=cat.sourceLang||Object.keys(cat.names)[0]||'id';
+        const original=cat.names[src]||cat.name;
+        if(original){ cat.names[lang]=await translateText(original,lang,src); changed=true; }
+      }
+    }
+    for(const bill of state.bills){
+      if(!bill.names) bill.names={};
+      if(!bill.names[lang]){
+        const src=bill.sourceLang||Object.keys(bill.names)[0]||'id';
+        const original=bill.names[src]||bill.name;
+        if(original){ bill.names[lang]=await translateText(original,lang,src); changed=true; }
+      }
+    }
+  } finally { translateInFlight=false; }
+  if(changed){ saveData(); renderAll(); if(document.getElementById('view-bills')) renderBillsView(); }
+}
+
+function applyLanguage(){
+  resolveActiveLang();
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent=t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{ el.innerHTML=t(el.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{ el.placeholder=t(el.dataset.i18nPlaceholder); });
+  $('langSelect').value=state.settings.language;
+  $('langDisplay').textContent=state.settings.language==='auto'?'Auto ('+activeLang.toUpperCase()+')':activeLang.toUpperCase();
+  document.documentElement.lang=activeLang;
+  document.documentElement.dir=(activeLang==='ar')?'rtl':'ltr';
+  // Re-render bagian yang dibangun secara dinamis via innerHTML supaya ikut translate
+  if(document.getElementById('view-bills')) renderBillsView();
+  if(typeof renderAll==='function') renderAll();
+  if(typeof buildConvOptions==='function'&&$('convFromCur')){ buildConvOptions(); if(typeof doConvert==='function') doConvert(); }
+  ensureTranslationsForLang(activeLang);
+}
+
+// =============================================================================
+// STORAGE
+// =============================================================================
+const STORAGE_KEY='yourbudget_state_v3';
+function saveData(){
+  try{ localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); } catch(e){}
+}
+function loadData(){
+  let saved=null;
+  try{ const raw=localStorage.getItem(STORAGE_KEY); if(raw) saved=JSON.parse(raw); } catch(e){}
+  // migrate from v2
+  if(!saved){
+    try{ const raw=localStorage.getItem('yourbudget_state_v2'); if(raw) saved=JSON.parse(raw); } catch(e){}
+  }
+  if(saved&&Array.isArray(saved.transactions)&&Array.isArray(saved.categories)){
+    state=saved;
+    if(!state.settings) state.settings={};
+    if(typeof state.settings.monthlyBudgetLimit!=='number') state.settings.monthlyBudgetLimit=0;
+    if(typeof state.settings.notifyEnabled!=='boolean') state.settings.notifyEnabled=false;
+    if(!state.settings.currency) state.settings.currency='IDR';
+    if(!Array.isArray(state.bills)) state.bills=[];
+    state.transactions.forEach(tx=>{
+      if(!tx.amountCurrency) tx.amountCurrency=state.settings.currency;
+    });
+    state.categories.forEach(c=>{
+      if(typeof c.budgetLimit!=='number') c.budgetLimit=0;
+      if(!c.key){ const dm=DEFAULT_CATS.find(d=>d.id===c.id); if(dm) c.key=dm.key; }
+    });
+    if(!state.budgetAlerts) state.budgetAlerts={monthKey:'',totalNotified:false,catNotified:{}};
+    // Fix duplicate colors
+    const seen=new Set();
+    state.categories.forEach(c=>{
+      if(seen.has(c.color)){
+        for(const p of PALETTE){ if(!seen.has(p)){ c.color=p; break; } }
+      }
+      seen.add(c.color);
+    });
+  }
+  applyDarkMode();
+  $('currencySelect').value=state.settings.currency;
+  renderNotifSwitch();
+  applyLanguage();
+  fetchCurrentRates();
+}
+
+// =============================================================================
+// EXCHANGE RATES
+// =============================================================================
+let lastRatesUpdate=null;
+let ratesFetchInFlight=false;
+function renderRatesStatus(status){
+  const el=$('ratesStatus'); if(!el) return;
+  if(status==='updating'){ el.textContent=t('rates_updating'); return; }
+  if(status==='error'){ el.textContent=t('rates_error'); return; }
+  const timeStr=lastRatesUpdate?lastRatesUpdate.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):'--:--';
+  el.textContent=t('rates_updated')+' '+timeStr;
+}
+const RATE_SOURCES=[
+  {url:'https://open.er-api.com/v6/latest/USD',parse:d=>d&&d.result==='success'&&d.rates?d.rates:null},
+  {url:'https://api.exchangerate-api.com/v4/latest/USD',parse:d=>d&&d.rates?d.rates:null},
+  {url:'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json',parse:d=>{
+    if(!d||!d.usd) return null;
+    const out={USD:1}; Object.entries(d.usd).forEach(([k,v])=>{out[k.toUpperCase()]=v;}); return out;
+  }},
+];
+async function fetchWithTimeout(url,ms){
+  const ctrl=new AbortController(); const timer=setTimeout(()=>ctrl.abort(),ms);
+  try{ return await fetch(url,{signal:ctrl.signal}); } finally{ clearTimeout(timer); }
+}
+async function fetchCurrentRates(){
+  if(ratesFetchInFlight) return;
+  ratesFetchInFlight=true; renderRatesStatus('updating');
+  let success=false;
+  for(const src of RATE_SOURCES){
+    try{
+      const res=await fetchWithTimeout(src.url,8000); if(!res.ok) continue;
+      const data=await res.json(); const rates=src.parse(data);
+      if(!rates||!rates.IDR) continue;
+      Object.keys(rates).forEach(k=>{ EXCHANGE_RATES[k]=rates[k]; });
+      success=true; break;
+    } catch(e){}
+  }
+  if(success){ lastRatesUpdate=new Date(); renderRatesStatus('ok'); renderAll(); if($('convFromCur')){ buildConvOptions(); doConvert(); } }
+  else renderRatesStatus('error');
+  ratesFetchInFlight=false;
+}
+setInterval(fetchCurrentRates,5*60*1000);
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') fetchCurrentRates(); });
+
+// =============================================================================
+// DARK MODE & NAV
+// =============================================================================
+function applyDarkMode(){
+  document.body.classList.toggle('dark',state.settings.darkMode);
+  $('darkSwitch').classList.toggle('on',state.settings.darkMode);
+}
+document.querySelectorAll('.navbtn').forEach(btn=>{
+  btn.addEventListener('click',()=>switchView(btn.dataset.view));
+});
+$('seeAllLink').addEventListener('click',()=>switchView('tx'));
+const LAST_VIEW_KEY='yourbudget_lastview_v1';
+function saveLastView(name){ try{ localStorage.setItem(LAST_VIEW_KEY,name); }catch(e){} }
+function switchView(name){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  $('view-'+name).classList.add('active');
+  document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
+  if(name==='bills') renderBillsView();
+  saveLastView(name);
+}
+function restoreLastView(){
+  let name='home';
+  try{ const saved=localStorage.getItem(LAST_VIEW_KEY); if(saved) name=saved; }catch(e){}
+  const validViews=['home','tx','bills','reports','settings'];
+  if(!validViews.includes(name)||!$('view-'+name)) name='home';
+  switchView(name);
+}
+$('darkToggle').addEventListener('click',toggleDark);
+$('darkSwitch').addEventListener('click',toggleDark);
+function toggleDark(){ state.settings.darkMode=!state.settings.darkMode; applyDarkMode(); renderAll(); }
+$('currencySelect').addEventListener('change',e=>{ state.settings.currency=e.target.value; syncBudgetSettingsInputs(); renderAll(); });
+$('ratesRefreshBtn').addEventListener('click',fetchCurrentRates);
+$('langSelect').addEventListener('change',e=>{ state.settings.language=e.target.value; applyLanguage(); });
+
+// =============================================================================
+// DATE HELPERS
+// =============================================================================
+function localDateStr(date){
+  const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,'0'),d=String(date.getDate()).padStart(2,'0');
+  return `${y}-${m}-${d}`;
+}
+function parseLocalDate(str){
+  if(!str) return new Date();
+  const [y,m,d]=str.split('-').map(Number);
+  return new Date(y,m-1,d);
+}
+
+// =============================================================================
+// BUDGET & CALCULATIONS
+// =============================================================================
+function currentMonthKey(){ const d=new Date(); return d.getFullYear()+'-'+d.getMonth(); }
+function getMonthExpenseDisplay(catId){
+  const d=new Date(); const y=d.getFullYear(); const m=d.getMonth(); let sum=0;
+  state.transactions.forEach(tx=>{
+    if(tx.type!=='expense') return;
+    if(catId&&tx.category!==catId) return;
+    const td=parseLocalDate(tx.date);
+    if(td.getFullYear()===y&&td.getMonth()===m) sum+=txDisplayAmount(tx);
+  });
+  return sum;
+}
+function budgetLimitDisplay(limitInUSD){ return convertToDisplay(limitInUSD,'USD'); }
+
+function ensureBudgetAlertsFresh(){
+  const mk=currentMonthKey();
+  if(!state.budgetAlerts||state.budgetAlerts.monthKey!==mk)
+    state.budgetAlerts={monthKey:mk,totalNotified:false,catNotified:{}};
+}
+function renderBudgetCard(){
+  const card=$('budgetCard'); const area=$('budgetArea');
+  const limitUSD=state.settings.monthlyBudgetLimit||0;
+  if(limitUSD<=0){ card.style.display='none'; return; }
+  card.style.display='';
+  const limitDisp=budgetLimitDisplay(limitUSD);
+  const spentDisp=getMonthExpenseDisplay(null);
+  const pct=Math.min(999,Math.round((spentDisp/limitDisp)*100));
+  const over=spentDisp>limitDisp;
+  const barColor=over?'var(--danger)':(pct>80?'#D98E3E':'var(--grad-2)');
+  area.innerHTML=`<div class="budget-progress-wrap"><div class="budget-progress-bar" style="width:${Math.min(100,pct)}%;background:${barColor};"></div></div>
+    <div class="budget-status-row"><span>${fmt(spentDisp)} ${t('budget_used')} ${t('of_limit')} ${fmt(limitDisp)}</span>
+    <span class="pct${over?' over':''}">${pct}%</span></div>
+    ${over?`<div style="margin-top:6px;font-size:11px;color:var(--danger);font-weight:600;">${t('over_by')}: ${fmt(spentDisp-limitDisp)}</div>`:''}`;
+}
+function renderOverBudgetBanner(){
+  const el=$('overBudgetBanner'); const limitUSD=state.settings.monthlyBudgetLimit||0;
+  const limitDisp=budgetLimitDisplay(limitUSD); const spentDisp=getMonthExpenseDisplay(null);
+  let html='';
+  if(limitUSD>0&&spentDisp>limitDisp) html+=`<div class="over-banner"><span>⚠️</span><span>${t('over_budget_banner_text')}</span></div>`;
+  el.innerHTML=html;
+}
+function checkBudgetAlerts(){
+  ensureBudgetAlertsFresh();
+  const alertItems=[];
+  const limitUSD=state.settings.monthlyBudgetLimit||0;
+  if(limitUSD>0){
+    const limitDisp=budgetLimitDisplay(limitUSD); const spentDisp=getMonthExpenseDisplay(null);
+    if(spentDisp>limitDisp&&!state.budgetAlerts.totalNotified){
+      alertItems.push({label:'Total '+t('expenses'),overAmt:spentDisp-limitDisp});
+      state.budgetAlerts.totalNotified=true;
+    } else if(spentDisp<=limitDisp) state.budgetAlerts.totalNotified=false;
+  }
+  if(alertItems.length) showBudgetAlertPopup(alertItems);
+}
+function showBudgetAlertPopup(items){
+  if(!items.length) return;
+  $('budgetAlertList').innerHTML=items.map(i=>`<li><span>${i.label}</span><span class="over-amt">+${fmt(i.overAmt)}</span></li>`).join('');
+  $('budgetAlertOverlay').classList.add('open');
+}
+$('btnCloseBudgetAlert').addEventListener('click',()=>$('budgetAlertOverlay').classList.remove('open'));
+
+function renderNotifSwitch(){ $('notifSwitch').classList.toggle('on',!!state.settings.notifyEnabled); }
+$('notifSwitch').addEventListener('click',()=>{
+  state.settings.notifyEnabled=!state.settings.notifyEnabled;
+  renderNotifSwitch();
+  if(state.settings.notifyEnabled&&'Notification' in window) Notification.requestPermission();
+  saveData();
+});
+
+$('monthlyLimitInput').addEventListener('input',e=>{ e.target.value=formatAmountTyping(e.target.value,state.settings.currency); });
+$('monthlyLimitInput').addEventListener('change',()=>{
+  const displayVal=parseAmountInput($('monthlyLimitInput').value,state.settings.currency);
+  const rate=EXCHANGE_RATES[state.settings.currency]||1;
+  state.settings.monthlyBudgetLimit=Math.max(0,displayVal)/rate;
+  renderAll();
+});
+document.addEventListener('click',e=>{ if(e.target&&e.target.id==='budgetSettingsLink') switchView('settings'); });
+
+// =============================================================================
+// ADD TRANSACTION
+// =============================================================================
+$('fabAdd').addEventListener('click',openAddSheet);
+$('closeSheet').addEventListener('click',closeAddSheet);
+
+function openAddSheet(){
+  const now=new Date();
+  $('txDate').value=localDateStr(now);
+  $('txTime').value=now.toTimeString().slice(0,5);
+  $('txAmount').value=''; $('txNote').value='';
+  setAddType('income'); renderCatPickGrid();
+  updateBillLinkRow();
+  $('addOverlay').classList.add('open');
+}
+function closeAddSheet(){ $('addOverlay').classList.remove('open'); }
+
+$('txAmount').addEventListener('input',e=>{ e.target.value=formatAmountTyping(e.target.value,state.settings.currency); });
+$('typeIn').addEventListener('click',()=>setAddType('income'));
+$('typeOut').addEventListener('click',()=>setAddType('expense'));
+
+function setAddType(tp){
+  addType=tp;
+  $('typeIn').className='type-btn'+(tp==='income'?' on-in':'');
+  $('typeOut').className='type-btn'+(tp==='expense'?' on-out':'');
+  updateBillLinkRow();
+}
+
+function updateBillLinkRow(){
+  const row=$('billLinkRow'); if(!row) return;
+  if(addType==='expense'&&state.bills.length>0){
+    row.style.display='';
+    const sel=$('billLinkSelect');
+    const prevVal=sel.value;
+    sel.innerHTML=`<option value="">${t('no_bill_link')}</option>`+
+      state.bills.map(b=>`<option value="${b.id}">${billLabel(b)}</option>`).join('');
+    if(prevVal&&state.bills.some(b=>b.id===prevVal)) sel.value=prevVal;
+  } else {
+    row.style.display='none';
+  }
+}
+
+function renderCatPickGrid(){
+  const grid=$('catPickGrid'); grid.innerHTML='';
+  if(!selectedCatId||!catById(selectedCatId)) selectedCatId=state.categories[0].id;
+  state.categories.forEach(c=>{
+    const el=document.createElement('div');
+    el.className='cat-pick'+(c.id===selectedCatId?' selected':'');
+    el.innerHTML=`<span class="dot" style="background:${c.color}"></span>${catLabel(c)}`;
+    el.addEventListener('click',()=>{ selectedCatId=c.id; renderCatPickGrid(); });
+    grid.appendChild(el);
+  });
+}
+
+$('btnSaveTx').addEventListener('click',()=>{
+  const inputAmount=parseAmountInput($('txAmount').value,state.settings.currency);
+  const date=$('txDate').value; const time=$('txTime').value||'00:00';
+  if(!inputAmount||inputAmount<=0||!date){ showToast(t('toast_enter_valid')); return; }
+
+  const billId = (addType==='expense')?$('billLinkSelect').value:'';
+
+  const tx = {
+    id: Date.now().toString(36),
+    type: addType,
+    amount: inputAmount,
+    amountCurrency: state.settings.currency,
+    category: selectedCatId,
+    note: $('txNote').value.trim(),
+    date, time,
+    billId: billId||null,   // ← referensi ke tagihan
+  };
+  state.transactions.push(tx);
+
+  // AUTO-POTONG INCOME: jika expense ditautkan ke tagihan,
+  // buat counter-transaction income khusus (internal) yang tandai income → tagihan
+  // Logika: income tidak dikurangi secara paksa, tapi kita catat sebagai "alokasi"
+  // Implementasi: tampilkan di home bahwa sekian dari income dialokasikan ke tagihan
+  // (Pendekatan: tidak buat tx baru otomatis, tapi di home show summary tagihan
+  //  dan di balance deduct nilai terpenuhi tagihan dari net balance)
+
+  renderAll();
+  if(billId) renderBillsView();
+  closeAddSheet();
+  showToast(t('toast_saved'));
+  checkBudgetAlerts();
+});
+
+// =============================================================================
+// BILLS — FITUR TAGIHAN
+// =============================================================================
+// state.bills[i] = { id, name, desc, targetUSD (dalam USD), color, createdAt }
+// "Terpenuhi" = sum expense tx yang punya billId === bill.id, dalam currency aktif
+
+let editingBillId = null;
+let selectedBillColor = null;
+
+$('addBillBtn').addEventListener('click',()=>{
+  editingBillId=null; selectedBillColor=null;
+  $('billName').value=''; $('billTarget').value=''; $('billDesc').value='';
+  $('billSheetTitle').textContent=t('add_bill_sheet');
+  renderBillColorSwatches();
+  $('addBillOverlay').classList.add('open');
+});
+$('closeBillSheet').addEventListener('click',()=>$('addBillOverlay').classList.remove('open'));
+
+$('billTarget').addEventListener('input',e=>{ e.target.value=formatAmountTyping(e.target.value,state.settings.currency); });
+
+function renderBillColorSwatches(){
+  const avail = getAvailableColors();
+  const wrap = $('billColorSwatches');
+  if(!selectedBillColor||!avail.includes(selectedBillColor)) selectedBillColor=avail[0]||null;
+  if(avail.length===0){
+    wrap.innerHTML=`<div style="font-size:11px;color:var(--danger);">${t('no_color_available')}</div>`;
+    return;
+  }
+  wrap.innerHTML=avail.map(c=>
+    `<div class="swatch${c===selectedBillColor?' selected':''}" style="background:${c};" data-c="${c}"></div>`
+  ).join('');
+  wrap.querySelectorAll('.swatch').forEach(sw=>{
+    sw.addEventListener('click',()=>{ selectedBillColor=sw.dataset.c; renderBillColorSwatches(); });
+  });
+}
+
+$('btnSaveBill').addEventListener('click',()=>{
+  const name=$('billName').value.trim();
+  if(!name){ showToast(t('toast_enter_bill_name')); return; }
+  const targetDisplay=parseAmountInput($('billTarget').value,state.settings.currency);
+  if(!targetDisplay||targetDisplay<=0){ showToast(t('toast_enter_bill_amount')); return; }
+  const rate=EXCHANGE_RATES[state.settings.currency]||1;
+  const targetUSD=targetDisplay/rate;
+  const color=selectedBillColor||getNextAvailableColor();
+  if(!color){ showToast(t('toast_no_color')); return; }
+
+  let billRef=null, nameChanged=false;
+
+  if(editingBillId){
+    const bill=billById(editingBillId);
+    if(bill){
+      nameChanged=(name!==billLabel(bill));
+      bill.name=name; bill.desc=$('billDesc').value.trim(); bill.targetUSD=targetUSD; bill.color=color;
+      if(nameChanged){ bill.names={[activeLang]:name}; bill.sourceLang=activeLang; }
+      billRef=bill;
+    }
+  } else {
+    // Cek nama duplikat berdasarkan label yang sedang ditampilkan
+    if(state.bills.some(b=>billLabel(b).toLowerCase()===name.toLowerCase())){ showToast(t('toast_bill_exists')); return; }
+    const newBill={
+      id:'bill_'+Date.now().toString(36),
+      name, desc:$('billDesc').value.trim(),
+      targetUSD, color,
+      names:{[activeLang]:name}, sourceLang:activeLang,
+      createdAt:new Date().toISOString()
+    };
+    state.bills.push(newBill);
+    nameChanged=true;
+    billRef=newBill;
+  }
+  const wasEditing=!!editingBillId;
+  $('addBillOverlay').classList.remove('open');
+  editingBillId=null; selectedBillColor=null;
+  renderBillsView();
+  renderAll();
+  showToast(wasEditing?t('toast_bill_updated'):t('toast_bill_added'));
+
+  // Terjemahkan otomatis ke semua bahasa yang didukung di background
+  if(nameChanged&&billRef){
+    translateAllLangs(name,activeLang).then(map=>{
+      billRef.names=map;
+      saveData();
+      renderBillsView(); renderAll();
+    });
+  }
+});
+
+// Hitung total yang sudah dibayarkan ke sebuah tagihan (dalam display currency)
+function getBillPaid(billId){
+  let sum=0;
+  state.transactions.forEach(tx=>{
+    if(tx.type==='expense'&&tx.billId===billId) sum+=txDisplayAmount(tx);
+  });
+  return sum;
+}
+
+function renderBillsView(){
+  const listEl=$('billsList');
+  const emptyEl=$('billsEmpty');
+  if(!state.bills.length){ listEl.innerHTML=''; emptyEl.style.display=''; $('billsTotalAmt').textContent=fmt(0); $('billsPaidAmt').textContent=fmt(0); return; }
+  emptyEl.style.display='none';
+
+  let totalTarget=0, totalPaid=0;
+  state.bills.forEach(b=>{
+    totalTarget+=convertToDisplay(b.targetUSD,'USD');
+    totalPaid+=getBillPaid(b.id);
+  });
+  $('billsTotalAmt').textContent=fmt(totalTarget);
+  $('billsPaidAmt').textContent=fmt(totalPaid);
+
+  listEl.innerHTML=state.bills.map(b=>{
+    const target=convertToDisplay(b.targetUSD,'USD');
+    const paid=getBillPaid(b.id);
+    const pct=target>0?Math.min(100,(paid/target)*100):0;
+    const over=paid>target;
+    const barColor=over?'var(--danger)':(pct>=100?'#B87333':(pct>60?'#C4892A':'var(--grad-2)'));
+    // Transaksi terkait tagihan ini
+    const relatedTx=state.transactions.filter(tx=>tx.type==='expense'&&tx.billId===b.id)
+      .sort((a,aa)=>(aa.date+aa.time).localeCompare(a.date+a.time)).slice(0,3);
+    const txRows=relatedTx.map(tx=>`
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:11px;">
+        <span style="color:var(--ink-soft);">${tx.date} · ${tx.note?toTitleCase(tx.note):catLabel(catById(tx.category))}</span>
+        <span style="color:var(--danger);font-family:'IBM Plex Mono',monospace;font-weight:600;">-${fmtTx(tx)}</span>
+      </div>`).join('');
+    return `<div class="bill-card">
+      <div class="bill-header">
+        <div class="bill-icon" style="background:${b.color};">${billLabel(b).charAt(0).toUpperCase()}</div>
+        <div class="bill-info">
+          <div class="name">${billLabel(b)}</div>
+          <div class="meta">${b.desc?toTitleCase(b.desc):t('bill_default_desc')} · ${t('target_label')}: ${fmt(target)}</div>
+        </div>
+        <div style="font-size:11px;font-family:'IBM Plex Mono',monospace;font-weight:700;color:${over?'var(--danger)':'var(--grad-2)'};">${Math.round(pct)}%</div>
+      </div>
+      <div class="bill-progress-wrap"><div class="bill-progress-bar" style="width:${pct}%;background:${barColor};"></div></div>
+      <div class="bill-amounts">
+        <span>${t('paid_label')}: <span class="paid">${fmt(paid)}</span></span>
+        <span class="${over?'over':''}">${over?t('over_label')+' '+fmt(paid-target):t('remaining_label')+' '+fmt(Math.max(0,target-paid))}</span>
+      </div>
+      ${relatedTx.length?`<div style="margin-top:8px;">${txRows}</div>`:''}
+      <div class="bill-actions">
+        <button class="bill-btn" onclick="openAddExpenseForBill('${b.id}')">${t('record_payment')}</button>
+        <button class="bill-btn" onclick="openEditBill('${b.id}')">${t('edit')}</button>
+        <button class="bill-btn danger" onclick="deleteBill('${b.id}')">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// Shortcut: buka add sheet langsung dengan tagihan terpilih
+function openAddExpenseForBill(billId){
+  openAddSheet();
+  setAddType('expense');
+  renderCatPickGrid();
+  updateBillLinkRow();
+  // Langsung set tagihan
+  setTimeout(()=>{
+    const sel=$('billLinkSelect'); if(sel) sel.value=billId;
+  },50);
+}
+
+function openEditBill(billId){
+  const bill=billById(billId); if(!bill) return;
+  editingBillId=billId; selectedBillColor=bill.color;
+  $('billName').value=billLabel(bill);
+  const dispTarget=convertToDisplay(bill.targetUSD,'USD');
+  $('billTarget').value=formatAmountTyping(
+    state.settings.currency==='IDR'?Math.round(dispTarget).toString():dispTarget.toFixed(2),
+    state.settings.currency
+  );
+  $('billDesc').value=bill.desc||'';
+  $('billSheetTitle').textContent=t('edit_bill');
+  renderBillColorSwatches();
+  $('addBillOverlay').classList.add('open');
+}
+
+function deleteBill(billId){
+  if(!confirm(t('confirm_delete_bill'))) return;
+  state.bills=state.bills.filter(b=>b.id!==billId);
+  // Hapus link dari transaksi
+  state.transactions.forEach(tx=>{ if(tx.billId===billId) tx.billId=null; });
+  renderBillsView();
+  renderAll();
+  showToast(t('toast_bill_deleted'));
+}
+
+let donutFilterMonth=new Date().getMonth();
+let donutFilterYear=new Date().getFullYear();
+
+function populateDonutFilters(){
+  const monthSel=$('donutMonthFilter'); const yearSel=$('donutYearFilter');
+  if(!monthSel||!yearSel) return;
+  const monthNames=Array.from({length:12},(_,i)=>new Date(2000,i,1).toLocaleString(LOCALE_MAP[activeLang]||'id-ID',{month:'long'}));
+  monthSel.innerHTML=monthNames.map((mn,i)=>`<option value="${i}" ${i===donutFilterMonth?'selected':''}>${mn}</option>`).join('');
+  const years=[...new Set(state.transactions.map(tx=>parseLocalDate(tx.date).getFullYear()))].filter(y=>!isNaN(y)).sort((a,b)=>b-a);
+  const curYear=new Date().getFullYear();
+  if(!years.includes(curYear)) years.unshift(curYear);
+  if(!years.includes(donutFilterYear)) years.unshift(donutFilterYear);
+  yearSel.innerHTML=years.map(y=>`<option value="${y}" ${y===donutFilterYear?'selected':''}>${y}</option>`).join('');
+}
+$('donutMonthFilter')?.addEventListener('change',e=>{ donutFilterMonth=parseInt(e.target.value,10); renderDonut(); });
+$('donutYearFilter')?.addEventListener('change',e=>{ donutFilterYear=parseInt(e.target.value,10); renderDonut(); });
+
+// =============================================================================
+// HOME RENDER
+// =============================================================================
+function renderHome(){
+  let inc=0,exp=0;
+  state.transactions.forEach(tx=>{
+    const amt=txDisplayAmount(tx);
+    tx.type==='income'?inc+=amt:exp+=amt;
+  });
+  const bal=inc-exp;
+  $('homeBalance').textContent=(bal<0?'-':'')+fmt(Math.abs(bal));
+  $('homeIncome').textContent=fmt(inc);
+  $('homeExpense').textContent=fmt(exp);
+  populateDonutFilters();
+  renderBars(); renderDonut(); renderRecent(); renderBudgetCard(); renderOverBudgetBanner();
+}
+
+function renderBars(){
+  const el=$('barsChart'); el.innerHTML='';
+  const now=new Date();
+  let earliestDate=null;
+  state.transactions.forEach(tx=>{
+    const d=parseLocalDate(tx.date);
+    if(!earliestDate||d<earliestDate) earliestDate=d;
+  });
+  const sixMonthsAgo=new Date(now.getFullYear(),now.getMonth()-5,1);
+  let startDate=sixMonthsAgo;
+  if(earliestDate&&earliestDate>sixMonthsAgo) startDate=new Date(earliestDate.getFullYear(),earliestDate.getMonth(),1);
+  const months=[];
+  let cursor=new Date(startDate.getFullYear(),startDate.getMonth(),1);
+  while(cursor<=now&&months.length<6){
+    months.push({y:cursor.getFullYear(),m:cursor.getMonth(),label:cursor.toLocaleString(LOCALE_MAP[activeLang]||'en-US',{month:'short'})});
+    cursor=new Date(cursor.getFullYear(),cursor.getMonth()+1,1);
+  }
+  const sums=months.map(mo=>{
+    let inc=0,exp=0;
+    state.transactions.forEach(tx=>{
+      const td=parseLocalDate(tx.date);
+      if(td.getFullYear()===mo.y&&td.getMonth()===mo.m){
+        const amt=txDisplayAmount(tx); tx.type==='income'?inc+=amt:exp+=amt;
+      }
+    });
+    return{inc,exp,label:mo.label};
+  });
+  const max=Math.max(1,...sums.map(s=>Math.max(s.inc,s.exp)));
+  sums.forEach(s=>{
+    const col=document.createElement('div'); col.className='bar-col';
+    const inH=Math.max(2,(s.inc/max)*76); const outH=Math.max(2,(s.exp/max)*76);
+    col.innerHTML=`<div class="bar-track">
+        <div class="bar in" style="height:${inH}px"><div class="bar-val-tip">In: ${fmt(s.inc)}</div></div>
+        <div class="bar out" style="height:${outH}px"><div class="bar-val-tip">Out: ${fmt(s.exp)}</div></div>
+      </div><div class="m">${s.label}</div>`;
+    el.appendChild(col);
+  });
+}
+
+function renderDonut(){
+  const area=$('donutArea');
+  const y=donutFilterYear; const m=donutFilterMonth;
+  const monthExpenses=state.transactions.filter(tx=>{
+    if(tx.type!=='expense'||!tx.date) return false;
+    const td=parseLocalDate(tx.date);
+    return !isNaN(td.getTime())&&td.getFullYear()===y&&td.getMonth()===m;
+  });
+  if(!monthExpenses.length){ area.innerHTML=`<div class="empty-note">${t('no_expenses_month')}</div>`; return; }
+  const byCat={}; let total=0;
+  monthExpenses.forEach(tx=>{ const amt=txDisplayAmount(tx); byCat[tx.category]=(byCat[tx.category]||0)+amt; total+=amt; });
+  const entries=Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
+  let acc=0;
+  const stops=entries.map(([id,val])=>{
+    const start=(acc/total)*360; acc+=val; const end=(acc/total)*360;
+    const cat=catById(id);
+    return`${cat?cat.color:'#8B4513'} ${start}deg ${end}deg`;
+  }).join(', ');
+  const legendRows=entries.map(([id,val])=>{
+    const cat=catById(id); const pct=Math.round((val/total)*100);
+    return`<div class="legend-row"><span class="sw" style="background:${cat?cat.color:'#8B4513'}"></span>
+      <span class="name">${catLabel(cat)}</span>
+      <span class="pct">${pct}% <small style="font-size:9px;color:var(--ink-faint)">(${fmt(val)})</small></span></div>`;
+  }).join('');
+  area.innerHTML=`<div class="donut-wrap"><div class="donut" style="background:conic-gradient(${stops});"></div><div class="legend">${legendRows}</div></div>`;
+}
+
+function renderRecent(){
+  const list=[...state.transactions].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,5);
+  $('recentList').innerHTML=list.length?list.map(txRowHtml).join(''):`<div class="empty-note">${t('no_transactions')}</div>`;
+  bindDeleteButtons('recentList');
+}
+
+function txRowHtml(tx){
+  const cat=catById(tx.category); const label=catLabel(cat);
+  const dispAmt=fmtTx(tx);
+  const bill=tx.billId?billById(tx.billId):null;
+  const billBadge=bill?`<span class="bill-badge">💳 ${billLabel(bill)}</span>`:'';
+  return`<div class="tx-row">
+    <div class="tx-icon" style="background:${cat?cat.color:'#888'}">${label.charAt(0).toUpperCase()}</div>
+    <div class="tx-mid">
+      <div class="cat">${label}${billBadge}</div>
+      <div class="meta">${tx.date} · ${tx.time}${tx.note?' · '+toTitleCase(tx.note):''}</div>
+    </div>
+    <div class="tx-amt ${tx.type==='income'?'in':'out'}">${tx.type==='income'?'+':'-'}${dispAmt}</div>
+    <button class="tx-del" data-id="${tx.id}">✕</button>
+  </div>`;
+}
+function bindDeleteButtons(containerId){
+  $(containerId).querySelectorAll('.tx-del').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      state.transactions=state.transactions.filter(tx=>tx.id!==btn.dataset.id);
+      renderAll(); renderBillsView(); showToast(t('toast_deleted'));
+    });
+  });
+}
+
+// =============================================================================
+// TRANSACTIONS TAB
+// =============================================================================
+$('txSearch').addEventListener('input',e=>{ txFilter.search=e.target.value.toLowerCase(); renderTxTab(); });
+$('typeFilterChips').addEventListener('click',e=>{
+  if(e.target.classList.contains('chip')){
+    document.querySelectorAll('#typeFilterChips .chip').forEach(c=>c.classList.remove('active'));
+    e.target.classList.add('active'); txFilter.type=e.target.dataset.val; renderTxTab();
+  }
+});
+function renderCatFilterChips(){
+  const el=$('catFilterChips');
+  el.innerHTML=`<div class="chip active" data-cat="">${t('all_categories')}</div>`+
+    state.categories.map(c=>`<div class="chip" data-cat="${c.id}">${catLabel(c)}</div>`).join('');
+  el.querySelectorAll('.chip').forEach(chip=>{
+    chip.addEventListener('click',()=>{
+      el.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active'); txFilter.category=chip.dataset.cat||null; renderTxTab();
+    });
+  });
+}
+function renderTxTab(){
+  let list=[...state.transactions];
+  if(txFilter.type!=='all') list=list.filter(tx=>tx.type===txFilter.type);
+  if(txFilter.category) list=list.filter(tx=>tx.category===txFilter.category);
+  if(txFilter.search) list=list.filter(tx=>{
+    const cat=catById(tx.category);
+    return(tx.note||'').toLowerCase().includes(txFilter.search)||catLabel(cat).toLowerCase().includes(txFilter.search);
+  });
+  list.sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+  $('txFullList').innerHTML=list.length?list.map(txRowHtml).join(''):`<div class="empty-note">${t('no_match_filters')}</div>`;
+  bindDeleteButtons('txFullList');
+}
+
+// =============================================================================
+// SETTINGS — Kategori dengan palet warna unik
+// =============================================================================
+function renderCatManageList(){
+  $('catManageList').innerHTML=state.categories.map(c=>{
+    const limitUSD=c.budgetLimit||0;
+    const limitDisp=limitUSD>0?budgetLimitDisplay(limitUSD):0;
+    const formattedLimit=limitDisp>0?formatAmountTyping(limitDisp.toFixed(state.settings.currency==='IDR'?0:2),state.settings.currency):'';
+    return`<div class="cat-manage-row">
+      <span class="dot" style="background:${c.color}"></span>
+      <span class="name">${catLabel(c)}</span>
+      <input type="text" inputmode="decimal" class="cat-limit-input" data-cid="${c.id}" placeholder="${t('amount')}" value="${formattedLimit}">
+      <button class="tx-del" data-cid-del="${c.id}">✕</button>
+    </div>`;
+  }).join('');
+  $('catManageList').querySelectorAll('.cat-limit-input').forEach(inp=>{
+    inp.addEventListener('input',e=>{ e.target.value=formatAmountTyping(e.target.value,state.settings.currency); });
+    inp.addEventListener('change',()=>{
+      const cat=catById(inp.dataset.cid); if(!cat) return;
+      const displayVal=parseAmountInput(inp.value,state.settings.currency);
+      const rate=EXCHANGE_RATES[state.settings.currency]||1;
+      cat.budgetLimit=Math.max(0,displayVal)/rate;
+      renderAll(); checkBudgetAlerts();
+    });
+  });
+  $('catManageList').querySelectorAll('[data-cid-del]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      state.categories=state.categories.filter(c=>c.id!==btn.dataset.cidDel);
+      renderAll();
+    });
+  });
+}
+
+// Palet hanya tampilkan warna yang belum dipakai
+let newCatColor = null;
+function renderNewCatSwatches(){
+  const avail = getAvailableColors();
+  const wrap = $('newCatSwatches');
+  const warn = $('noColorWarning');
+  const btnAdd = $('btnAddCat');
+
+  if(avail.length===0){
+    wrap.innerHTML='';
+    warn.style.display='';
+    btnAdd.disabled=true;
+    btnAdd.style.opacity='0.5';
+    newCatColor=null;
+    return;
+  }
+  warn.style.display='none';
+  btnAdd.disabled=false;
+  btnAdd.style.opacity='';
+
+  // Pilih warna default jika belum ada atau sudah terpakai
+  if(!newCatColor||!avail.includes(newCatColor)) newCatColor=avail[0];
+
+  wrap.innerHTML=avail.map(c=>
+    `<div class="swatch${c===newCatColor?' selected':''}" style="background:${c};" data-c="${c}" title="${c}"></div>`
+  ).join('');
+  wrap.querySelectorAll('.swatch').forEach(sw=>{
+    sw.addEventListener('click',()=>{ newCatColor=sw.dataset.c; renderNewCatSwatches(); });
+  });
+}
+
+$('btnAddCat').addEventListener('click',()=>{
+  const name=$('newCatName').value.trim();
+  if(!name){ showToast(t('toast_enter_name')); return; }
+  const exists=state.categories.some(c=>{
+    if(c.key) return t('cat_'+c.key).toLowerCase()===name.toLowerCase();
+    if(c.names) return Object.values(c.names).some(n=>n.toLowerCase()===name.toLowerCase());
+    return(c.name||'').toLowerCase()===name.toLowerCase();
+  });
+  if(exists){ showToast(t('toast_exists')); return; }
+  const color=newCatColor||getNextAvailableColor();
+  if(!color){ showToast(t('toast_no_color')); return; }
+  const namesMap={}; namesMap[activeLang]=name;
+  const newCat={id:'custom_'+Date.now(),name,names:namesMap,sourceLang:activeLang,color,budgetLimit:0};
+  state.categories.push(newCat);
+  $('newCatName').value=''; newCatColor=null;
+  renderAll();
+  showToast(t('toast_cat_added'));
+
+  // Terjemahkan otomatis ke semua bahasa yang didukung di background
+  translateAllLangs(name,activeLang).then(map=>{
+    newCat.names=map;
+    saveData();
+    renderAll();
+  });
+});
+
+function syncBudgetSettingsInputs(){
+  const limitUSD=state.settings.monthlyBudgetLimit||0;
+  if(limitUSD<=0){ $('monthlyLimitInput').value=''; }
+  else{
+    const displayVal=budgetLimitDisplay(limitUSD);
+    $('monthlyLimitInput').value=formatAmountTyping(
+      state.settings.currency==='IDR'?Math.round(displayVal).toString():displayVal.toFixed(2),
+      state.settings.currency
+    );
+  }
+}
+
+// =============================================================================
+// EXPORT FILTER
+// =============================================================================
+let exportFilterMonth='', exportFilterYear='';
+let exportIncludeIncome=true, exportIncludeExpense=true;
+let exportExcludedBillIds=new Set();
+
+function renderExportTypeChips(){
+  const el=$('exportTypeChips'); if(!el) return;
+  let html=`<div class="chip${exportIncludeIncome?' active':''}" data-etype="income">${t('income')}</div>`;
+  html+=`<div class="chip${exportIncludeExpense?' active':''}" data-etype="expense">${t('expenses')}</div>`;
+  state.bills.forEach(b=>{
+    const included=!exportExcludedBillIds.has(b.id);
+    html+=`<div class="chip${included?' active':''}" data-ebill="${b.id}">🧾 ${billLabel(b)}</div>`;
+  });
+  el.innerHTML=html;
+  el.querySelectorAll('[data-etype]').forEach(chip=>{
+    chip.addEventListener('click',()=>{
+      if(chip.dataset.etype==='income') exportIncludeIncome=!exportIncludeIncome;
+      else exportIncludeExpense=!exportIncludeExpense;
+      renderExportTypeChips(); updateExportFilterSummary();
+    });
+  });
+  el.querySelectorAll('[data-ebill]').forEach(chip=>{
+    chip.addEventListener('click',()=>{
+      const id=chip.dataset.ebill;
+      if(exportExcludedBillIds.has(id)) exportExcludedBillIds.delete(id);
+      else exportExcludedBillIds.add(id);
+      renderExportTypeChips(); updateExportFilterSummary();
+    });
+  });
+}
+function populateExportFilters(){
+  const monthSel=$('exportMonthFilter'); const yearSel=$('exportYearFilter');
+  if(!monthSel||!yearSel) return;
+  const monthNames=Array.from({length:12},(_,i)=>new Date(2000,i,1).toLocaleString(LOCALE_MAP[activeLang]||'id-ID',{month:'long'}));
+  monthSel.innerHTML=`<option value="">${t('all_months')}</option>`+monthNames.map((m,i)=>`<option value="${i}" ${String(i)===exportFilterMonth?'selected':''}>${m}</option>`).join('');
+  const years=[...new Set(state.transactions.map(tx=>parseLocalDate(tx.date).getFullYear()))].filter(y=>!isNaN(y)).sort((a,b)=>b-a);
+  const curYear=new Date().getFullYear();
+  if(!years.includes(curYear)) years.unshift(curYear);
+  yearSel.innerHTML=`<option value="">${t('all_years')}</option>`+years.map(y=>`<option value="${y}" ${String(y)===exportFilterYear?'selected':''}>${y}</option>`).join('');
+  monthSel.value=exportFilterMonth; yearSel.value=exportFilterYear;
+  renderExportTypeChips();
+  updateExportFilterSummary();
+}
+function updateExportFilterSummary(){
+  const el=$('exportFilterSummary'); if(!el) return;
+  const filtered=getFilteredTx();
+  el.textContent=`${filtered.length} ${t('transactions_count')}`;
+}
+function getFilteredTx(){
+  return state.transactions.filter(tx=>{
+    const d=parseLocalDate(tx.date); if(isNaN(d.getTime())) return false;
+    if(exportFilterYear&&String(d.getFullYear())!==exportFilterYear) return false;
+    if(exportFilterMonth!==''&&String(d.getMonth())!==exportFilterMonth) return false;
+    if(tx.type==='income'){
+      if(!exportIncludeIncome) return false;
+    } else {
+      if(tx.billId){
+        if(exportExcludedBillIds.has(tx.billId)) return false;
+      } else {
+        if(!exportIncludeExpense) return false;
+      }
+    }
+    return true;
+  });
+}
+function getFilterLabel(){
+  if(!exportFilterMonth&&!exportFilterYear) return 'All Period';
+  const mName=exportFilterMonth!==''?new Date(2000,parseInt(exportFilterMonth),1).toLocaleString(LOCALE_MAP[activeLang]||'id-ID',{month:'long'}):'';
+  return[mName,exportFilterYear].filter(Boolean).join(' ');
+}
+function bindExportFilters(){
+  $('exportMonthFilter')?.addEventListener('change',e=>{exportFilterMonth=e.target.value;updateExportFilterSummary();});
+  $('exportYearFilter')?.addEventListener('change',e=>{exportFilterYear=e.target.value;updateExportFilterSummary();});
+  $('btnResetExportFilter')?.addEventListener('click',()=>{
+    exportFilterMonth=''; exportFilterYear='';
+    exportIncludeIncome=true; exportIncludeExpense=true; exportExcludedBillIds=new Set();
+    populateExportFilters();
+  });
+}
+
+// =============================================================================
+// EXCEL EXPORT
+// =============================================================================
+$('btnXlsx').addEventListener('click',async()=>{
+  const rows=[];
+  const curCode=state.settings.currency;
+  const txData=getFilteredTx();
+  const byCat={};
+  txData.forEach(tx=>{
+    const cat=catById(tx.category); const name=catLabel(cat); const k=tx.type+'_'+name; const amt=txDisplayAmount(tx);
+    if(!byCat[k]) byCat[k]={type:tx.type,typeLabel:tx.type==='income'?'Pemasukan':'Pengeluaran',category:name,amount:0};
+    byCat[k].amount+=amt;
+  });
+  const summaryRows=Object.values(byCat);
+  const thinBorder={top:{style:'thin',color:{argb:'FFB0B0B0'}},left:{style:'thin',color:{argb:'FFB0B0B0'}},bottom:{style:'thin',color:{argb:'FFB0B0B0'}},right:{style:'thin',color:{argb:'FFB0B0B0'}}};
+  const wb=new ExcelJS.Workbook(); wb.creator='YourBudget';
+  const ws=wb.addWorksheet('YourBudget');
+  ws.columns=[{header:'No',key:'no',width:6},{header:'Tipe',key:'type',width:14},{header:'Kategori',key:'category',width:22},{header:`Jumlah (${curCode})`,key:'amount',width:20}];
+  const hr=ws.getRow(1); hr.eachCell(cell=>{ cell.font={bold:true}; cell.border=thinBorder; });
+  summaryRows.forEach((r,i)=>{
+    const row=ws.addRow({no:i+1,type:r.typeLabel,category:r.category,amount:fmt(r.amount)});
+    row.eachCell(cell=>{ cell.border=thinBorder; });
+  });
+  const buffer=await wb.xlsx.writeBuffer();
+  const blob=new Blob([buffer],{type:'application/octet-stream'});
+  const url=URL.createObjectURL(blob); const a=document.createElement('a');
+  a.href=url; a.download='YourBudget-Export.xlsx'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+});
+
+// =============================================================================
+// PDF EXPORT
+// =============================================================================
+$('btnPdf').addEventListener('click',()=>{
+  $('pdfLoadingText').textContent=t('pdf_loading');
+  $('pdfLoadingOverlay').classList.add('open');
+  setTimeout(()=>{
+    try{ _generatePDF(getFilteredTx()); }
+    catch(err){ console.error('[PDF]',err); showToast(t('toast_pdf_failed')); }
+    finally{ $('pdfLoadingOverlay').classList.remove('open'); }
+  },80);
+});
+
+function _generatePDF(txList){
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+  const curCode=state.settings.currency;
+  const pageW=doc.internal.pageSize.getWidth(); const pageH=doc.internal.pageSize.getHeight();
+  const margin=14; const contentW=pageW-margin*2;
+  const now=new Date(); const filterLabel=getFilterLabel();
+  const CHOC_DARK=[74,46,27],CHOC_MID=[102,70,44],CHOC_LIGHT=[194,166,143];
+  const CHOC_BG=[249,246,240],CHOC_LINE=[239,233,222];
+  const GREEN_DARK=[26,107,74],RED_DARK=[161,26,21],WHITE=[255,255,255];
+
+  function drawFooter(){
+    const pg=doc.internal.getCurrentPageInfo().pageNumber;
+    const total=doc.internal.getNumberOfPages();
+    doc.setFontSize(7); doc.setFont('helvetica','normal'); doc.setTextColor(...CHOC_LIGHT);
+    doc.text('YourBudget | Powered by IMFOO OFFICIAL',margin,pageH-6);
+    doc.text('Hal '+pg+' dari '+total,pageW-margin,pageH-6,{align:'right'});
+    doc.setDrawColor(...CHOC_LINE); doc.setLineWidth(0.2); doc.line(margin,pageH-10,pageW-margin,pageH-10);
+  }
+
+  const txData=txList||getFilteredTx();
+
+  // Mode "khusus tagihan": aktif kalau chip Pemasukan & Pengeluaran umum dimatikan,
+  // dan minimal 1 tagihan masih dipilih untuk diekspor.
+  const includedBills=state.bills.filter(b=>!exportExcludedBillIds.has(b.id));
+  const isBillOnlyMode=(!exportIncludeIncome&&!exportIncludeExpense&&includedBills.length>0);
+
+  let curY=margin;
+  doc.setFillColor(...CHOC_DARK); doc.roundedRect(margin,curY,contentW,13,2,2,'F');
+  doc.setTextColor(...WHITE); doc.setFontSize(11); doc.setFont('helvetica','bold');
+  doc.text(isBillOnlyMode?'YourBudget — Laporan Tagihan':'YourBudget — Laporan Keuangan',margin+4,curY+9);
+  doc.setFont('helvetica','normal'); doc.setFontSize(7.5);
+  doc.text('Dibuat: '+now.toLocaleDateString('id-ID'),pageW-margin-3,curY+9,{align:'right'});
+  curY+=17;
+  doc.setTextColor(...CHOC_MID); doc.setFontSize(7.5);
+  doc.text('Mata uang: '+curCode+(filterLabel!=='All Period'?' | '+filterLabel:'')+'  |  Powered by IMFOO OFFICIAL',margin,curY);
+  doc.setDrawColor(...CHOC_LINE); doc.setLineWidth(0.2); doc.line(margin,curY+2,pageW-margin,curY+2);
+  curY+=7;
+
+  const tableStyles={fontSize:8.5,cellPadding:{top:3,bottom:3,left:4,right:4},overflow:'linebreak',lineColor:CHOC_LINE,lineWidth:0.2,textColor:[50,30,20]};
+  const headStyles={fillColor:CHOC_DARK,textColor:WHITE,fontStyle:'bold',fontSize:8.5,lineWidth:0};
+  const altRow={fillColor:CHOC_BG};
+
+  function sectionTitle(title){
+    if(curY>pageH-40){doc.addPage(); drawFooter(); curY=margin;}
+    doc.setFontSize(9); doc.setFont('helvetica','bold'); doc.setTextColor(...CHOC_DARK); doc.text(title,margin,curY);
+    doc.setFillColor(...CHOC_MID); doc.rect(margin,curY+1.5,18,1,'F');
+    doc.setDrawColor(...CHOC_LINE); doc.setLineWidth(0.2); doc.line(margin+20,curY+2,pageW-margin,curY+2);
+    curY+=7;
+  }
+
+  if(isBillOnlyMode){
+    // ===== KARTU RINGKASAN: Total Tagihan & Total Pembayaran =====
+    const totalTagihan=includedBills.reduce((sum,b)=>sum+convertToDisplay(b.targetUSD,'USD'),0);
+    const totalPaid=txData.reduce((sum,tx)=>sum+txDisplayAmount(tx),0);
+    const cards=[
+      {label:'Total Tagihan',value:fmt(totalTagihan),color:CHOC_MID},
+      {label:'Total Pembayaran',value:fmt(totalPaid),color:RED_DARK},
+    ];
+    const cardW=(contentW-3)/2,cardH=18;
+    cards.forEach((card,i)=>{
+      const cx=margin+i*(cardW+3);
+      doc.setFillColor(...CHOC_BG); doc.setDrawColor(...CHOC_LINE); doc.setLineWidth(0.3);
+      doc.roundedRect(cx,curY,cardW,cardH,2,2,'FD');
+      doc.setFontSize(7); doc.setFont('helvetica','normal'); doc.setTextColor(...CHOC_LIGHT);
+      doc.text(card.label,cx+4,curY+5.5);
+      doc.setFontSize(9); doc.setFont('helvetica','bold'); doc.setTextColor(...card.color);
+      doc.text(card.value,cx+4,curY+14);
+    });
+    curY+=cardH+8;
+
+    // ===== RINGKASAN PER TAGIHAN =====
+    sectionTitle('Ringkasan Tagihan');
+    const billRows=includedBills.map(b=>{
+      const target=convertToDisplay(b.targetUSD,'USD');
+      const paid=txData.filter(tx=>tx.billId===b.id).reduce((s,tx)=>s+txDisplayAmount(tx),0);
+      return{name:billLabel(b),target,paid,remaining:Math.max(0,target-paid)};
+    });
+    doc.autoTable({startY:curY,margin:{left:margin,right:margin,top:margin,bottom:margin+8},tableWidth:contentW,
+      head:[[{content:'Tagihan'},{content:'Target ('+curCode+')',styles:{halign:'right'}},{content:'Dibayar ('+curCode+')',styles:{halign:'right'}},{content:'Sisa ('+curCode+')',styles:{halign:'right'}}]],
+      body:billRows.length?billRows.map(r=>[{content:r.name},{content:fmt(r.target),styles:{halign:'right'}},{content:fmt(r.paid),styles:{halign:'right',textColor:GREEN_DARK,fontStyle:'bold'}},{content:fmt(r.remaining),styles:{halign:'right',textColor:r.remaining>0?RED_DARK:GREEN_DARK}}]):[[{content:'Tidak ada',colSpan:4,styles:{halign:'center'}}]],
+      styles:tableStyles,headStyles,alternateRowStyles:altRow,bodyStyles:{fillColor:WHITE},showHead:'firstPage',didDrawPage:()=>drawFooter()});
+    curY=doc.lastAutoTable.finalY+9;
+
+    // ===== RIWAYAT PEMBAYARAN =====
+    sectionTitle('Riwayat pembayaran');
+    const txSorted=[...txData].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+    doc.autoTable({startY:curY,margin:{left:margin,right:margin,top:margin,bottom:margin+8},tableWidth:contentW,
+      head:[[{content:'Tanggal'},{content:'Tagihan'},{content:'Catatan'},{content:'Jumlah ('+curCode+')',styles:{halign:'right'}}]],
+      body:txSorted.length?txSorted.map(tx=>{
+        const bill=billById(tx.billId);
+        return[{content:tx.date+'\n'+tx.time,styles:{fontSize:7.5}},{content:toTitleCase(billLabel(bill))},{content:toTitleCase(tx.note)||'—',styles:{textColor:[130,110,100]}},{content:'-'+fmtTx(tx),styles:{halign:'right',fontStyle:'bold',textColor:RED_DARK}}];
+      }):[[{content:'Tidak ada pembayaran',colSpan:4,styles:{halign:'center'}}]],
+      styles:{...tableStyles,fontSize:8},headStyles,columnStyles:{0:{cellWidth:28},1:{cellWidth:35},2:{cellWidth:'auto'},3:{cellWidth:42,halign:'right'}},
+      alternateRowStyles:altRow,bodyStyles:{fillColor:WHITE},showHead:'everyPage',didDrawPage:()=>drawFooter()});
+
+  } else {
+    // ===== MODE LAPORAN KEUANGAN NORMAL =====
+    let totalInc=0,totalExp=0;
+    txData.forEach(tx=>{ const amt=txDisplayAmount(tx); tx.type==='income'?totalInc+=amt:totalExp+=amt; });
+    const bal=totalInc-totalExp;
+    const cards=[
+      {label:'Saldo',value:fmt(Math.abs(bal)),color:bal>=0?GREEN_DARK:RED_DARK},
+      {label:'Pemasukan',value:fmt(totalInc),color:GREEN_DARK},
+      {label:'Pengeluaran',value:fmt(totalExp),color:RED_DARK},
+    ];
+    const cardW=(contentW-6)/3,cardH=18;
+    cards.forEach((card,i)=>{
+      const cx=margin+i*(cardW+3);
+      doc.setFillColor(...CHOC_BG); doc.setDrawColor(...CHOC_LINE); doc.setLineWidth(0.3);
+      doc.roundedRect(cx,curY,cardW,cardH,2,2,'FD');
+      doc.setFontSize(7); doc.setFont('helvetica','normal'); doc.setTextColor(...CHOC_LIGHT);
+      doc.text(card.label,cx+4,curY+5.5);
+      doc.setFontSize(9); doc.setFont('helvetica','bold'); doc.setTextColor(...card.color);
+      doc.text(card.value,cx+4,curY+14);
+    });
+    curY+=cardH+8;
+
+    function accumByType(type){
+      const byCat={};
+      txData.filter(tx=>tx.type===type).forEach(tx=>{
+        const cat=catById(tx.category); const name=catLabel(cat); const amt=txDisplayAmount(tx);
+        if(!byCat[name]) byCat[name]={amount:0}; byCat[name].amount+=amt;
+      });
+      return Object.entries(byCat).sort((a,b)=>b[1].amount-a[1].amount).map(([name,data])=>({name,amount:data.amount}));
+    }
+
+    sectionTitle('Pemasukan');
+    const incRows=accumByType('income');
+    doc.autoTable({startY:curY,margin:{left:margin,right:margin,top:margin,bottom:margin+8},tableWidth:contentW,
+      head:[[{content:'Kategori'},{content:'Jumlah ('+curCode+')',styles:{halign:'right'}}]],
+      body:incRows.length?incRows.map(r=>[{content:r.name},{content:fmt(r.amount),styles:{halign:'right',textColor:GREEN_DARK,fontStyle:'bold'}}]):[[{content:'Tidak ada',colSpan:2,styles:{halign:'center'}}]],
+      styles:tableStyles,headStyles,alternateRowStyles:altRow,bodyStyles:{fillColor:WHITE},showHead:'firstPage',didDrawPage:()=>drawFooter()});
+    curY=doc.lastAutoTable.finalY+9;
+
+    sectionTitle('Pengeluaran');
+    const expRows=accumByType('expense');
+    doc.autoTable({startY:curY,margin:{left:margin,right:margin,top:margin,bottom:margin+8},tableWidth:contentW,
+      head:[[{content:'Kategori'},{content:'Jumlah ('+curCode+')',styles:{halign:'right'}}]],
+      body:expRows.length?expRows.map(r=>[{content:r.name},{content:fmt(r.amount),styles:{halign:'right',textColor:RED_DARK,fontStyle:'bold'}}]):[[{content:'Tidak ada',colSpan:2,styles:{halign:'center'}}]],
+      styles:tableStyles,headStyles,alternateRowStyles:altRow,bodyStyles:{fillColor:WHITE},showHead:'firstPage',didDrawPage:()=>drawFooter()});
+    curY=doc.lastAutoTable.finalY+9;
+
+    sectionTitle('Riwayat transaksi');
+    const txSorted=[...txData].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+    doc.autoTable({startY:curY,margin:{left:margin,right:margin,top:margin,bottom:margin+8},tableWidth:contentW,
+      head:[[{content:'Tanggal'},{content:'Kategori'},{content:'Catatan'},{content:'Jumlah ('+curCode+')',styles:{halign:'right'}}]],
+      body:txSorted.length?txSorted.map(tx=>{
+        const cat=catById(tx.category); const isIn=tx.type==='income';
+        const bill=tx.billId?billById(tx.billId):null;
+        const noteText=toTitleCase(tx.note)||'—';
+        const noteWithBill=bill?(noteText+'\n(Tagihan: '+toTitleCase(billLabel(bill))+')'):noteText;
+        return[{content:tx.date+'\n'+tx.time,styles:{fontSize:7.5}},{content:catLabel(cat)},{content:noteWithBill,styles:{textColor:[130,110,100]}},{content:(isIn?'+':'-')+fmtTx(tx),styles:{halign:'right',fontStyle:'bold',textColor:isIn?GREEN_DARK:RED_DARK}}];
+      }):[[{content:'Tidak ada transaksi',colSpan:4,styles:{halign:'center'}}]],
+      styles:{...tableStyles,fontSize:8},headStyles,columnStyles:{0:{cellWidth:28},1:{cellWidth:35},2:{cellWidth:'auto'},3:{cellWidth:42,halign:'right'}},
+      alternateRowStyles:altRow,bodyStyles:{fillColor:WHITE},showHead:'everyPage',didDrawPage:()=>drawFooter()});
+  }
+
+  const totalPages=doc.internal.getNumberOfPages();
+  for(let p=1;p<=totalPages;p++){
+    doc.setPage(p); doc.setFontSize(7); doc.setFont('helvetica','normal'); doc.setTextColor(...CHOC_LIGHT);
+    doc.text('YourBudget | Powered by IMFOO OFFICIAL',margin,pageH-6);
+    doc.text('Hal '+p+' dari '+totalPages,pageW-margin,pageH-6,{align:'right'});
+    doc.setDrawColor(...CHOC_LINE); doc.setLineWidth(0.2); doc.line(margin,pageH-10,pageW-margin,pageH-10);
+  }
+  doc.save('YourBudget-'+(isBillOnlyMode?'Tagihan-':'')+getFilterLabel().replace(/\s/g,'-')+'-'+now.toISOString().slice(0,10)+'.pdf');
+}
+
+// =============================================================================
+// CONVERTER
+// =============================================================================
+const CONV_POPULAR=['USD','IDR','EUR','GBP','JPY','SGD','MYR','AUD','CNY','THB','SAR','AED','KRW','HKD','INR','CAD','CHF','NZD','BRL','TRY'];
+let convFromCur='USD', convToCur='IDR';
+function buildConvOptions(){
+  const allCodes=[...new Set([...CONV_POPULAR,...Object.keys(EXCHANGE_RATES)])].sort();
+  const mkOpts=sel=>allCodes.map(c=>`<option value="${c}" ${c===sel?'selected':''}>${currencyCountryLabel(c)}</option>`).join('');
+  $('convFromCur').innerHTML=mkOpts(convFromCur); $('convToCur').innerHTML=mkOpts(convToCur);
+}
+function initConverter(){
+  buildConvOptions(); renderQuickAmounts();
+  $('convFromCur').addEventListener('change',e=>{convFromCur=e.target.value;doConvert();renderQuickAmounts();});
+  $('convToCur').addEventListener('change',e=>{convToCur=e.target.value;doConvert();});
+  $('convInput').addEventListener('input',e=>{e.target.value=formatAmountTyping(e.target.value,convFromCur);doConvert();});
+  $('convSwapBtn').addEventListener('click',()=>{
+    [convFromCur,convToCur]=[convToCur,convFromCur];
+    $('convFromCur').value=convFromCur; $('convToCur').value=convToCur;
+    renderQuickAmounts(); doConvert();
+  });
+}
+function doConvert(){
+  const raw=parseAmountInput($('convInput').value,convFromCur);
+  if(!raw||raw<=0){$('convResultVal').textContent='—';$('convRateNote').textContent='';return;}
+  const fromRate=EXCHANGE_RATES[convFromCur]||1; const toRate=EXCHANGE_RATES[convToCur]||1;
+  const result=(raw/fromRate)*toRate;
+  const symTo=CUR_SYMBOL[convToCur]||convToCur+' ';
+  const bigTo=(convToCur==='IDR'||convToCur==='JPY'||convToCur==='VND'||convToCur==='KRW');
+  $('convResultVal').textContent=bigTo?symTo+Math.round(result).toLocaleString():symTo+result.toFixed(2);
+  const rate1=toRate/fromRate;
+  const rate1Str=bigTo?symTo+Math.round(rate1).toLocaleString():symTo+rate1.toFixed(4);
+  $('convRateNote').textContent=`1 ${convFromCur} = ${rate1Str}`;
+  const liveNote=$('convLiveNote');
+  if(liveNote&&lastRatesUpdate) liveNote.textContent='✓ Kurs live — '+lastRatesUpdate.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+}
+function renderQuickAmounts(){
+  const quickMap={IDR:[10000,50000,100000,500000,1000000,5000000],JPY:[100,500,1000,5000,10000],KRW:[1000,5000,10000,50000],default:[1,5,10,50,100,500]};
+  const amounts=quickMap[convFromCur]||quickMap.default;
+  const sym=CUR_SYMBOL[convFromCur]||convFromCur+' ';
+  const big=(convFromCur==='IDR'||convFromCur==='JPY'||convFromCur==='VND'||convFromCur==='KRW');
+  $('convQuickAmounts').innerHTML=amounts.map(a=>`<div class="conv-quick" data-amt="${a}">${big?sym+a.toLocaleString():sym+a}</div>`).join('');
+  $('convQuickAmounts').querySelectorAll('.conv-quick').forEach(btn=>{
+    btn.addEventListener('click',()=>{ $('convInput').value=formatAmountTyping(String(btn.dataset.amt),convFromCur); doConvert(); });
+  });
+}
+
+// =============================================================================
+// APP LOCK (PIN)
+// =============================================================================
+const LOCK_KEY='yourbudget_lock_v1';
+let lockState={enabled:false,method:'pin',pinHash:'',pinLength:4};
+async function sha256(str){
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function saveLockState(){ try{localStorage.setItem(LOCK_KEY,JSON.stringify(lockState));}catch(e){} }
+function loadLockState(){
+  try{ const raw=localStorage.getItem(LOCK_KEY); if(raw) lockState={...lockState,...JSON.parse(raw)}; }catch(e){}
+}
+
+let pinBuffer='', pinMode='unlock', pinSetFirst='', pinWrongAttempts=0;
+
+function showPinLock(mode='unlock'){
+  pinMode=mode; pinBuffer=''; pinSetFirst='';
+  if(mode==='unlock') pinWrongAttempts=0;
+  const screen=$('pinLockScreen'); if(!screen) return;
+  screen.style.display='flex';
+  const titles={unlock:t('pin_enter_title'),set:t('pin_set_title'),confirm:t('pin_confirm_title')};
+  $('pinLockTitle').textContent=titles[mode]||titles.unlock;
+  $('pinLockSub').textContent=mode==='unlock'?t('pin_enter_sub'):mode==='set'?t('pin_set_sub'):t('pin_confirm_sub');
+  $('pinErrorMsg').textContent=''; updatePinDots();
+}
+function hidePinLock(){ const s=$('pinLockScreen'); if(s) s.style.display='none'; pinBuffer=''; }
+function updatePinDots(){
+  const dotsEl=$('pinDots'); if(!dotsEl) return;
+  const len=pinMode==='unlock'?(lockState.pinLength||4):Math.max(4,pinBuffer.length||4);
+  if(dotsEl.children.length!==len) dotsEl.innerHTML=Array(len).fill('<div class="pin-dot"></div>').join('');
+  Array.from(dotsEl.children).forEach((dot,i)=>{ dot.classList.toggle('filled',i<pinBuffer.length); dot.classList.remove('error'); });
+}
+function pinDotError(){
+  const dotsEl=$('pinDots'); if(!dotsEl) return;
+  Array.from(dotsEl.children).forEach(d=>{d.classList.remove('filled');d.classList.add('error');});
+  setTimeout(()=>Array.from(dotsEl.children).forEach(d=>d.classList.remove('error')),600);
+}
+async function handlePinKey(key){
+  if(key==='del'){pinBuffer=pinBuffer.slice(0,-1);updatePinDots();return;}
+  if(key==='ok'){if(pinBuffer.length>=4) await submitPin(); else $('pinErrorMsg').textContent=t('pin_min_digits');return;}
+  if(pinBuffer.length>=6) return;
+  pinBuffer+=key; updatePinDots(); $('pinErrorMsg').textContent='';
+  // Auto-submit: saat unlock, begitu panjang PIN sesuai, langsung verifikasi tanpa perlu tekan ✓
+  if(pinMode==='unlock'&&pinBuffer.length===(lockState.pinLength||4)){
+    await submitPin();
+  } else if((pinMode==='set'||pinMode==='confirm')&&pinBuffer.length===6){
+    // Saat set/confirm, auto-submit juga ketika mencapai maksimum 6 digit
+    await submitPin();
+  }
+}
+async function submitPin(){
+  const hash=await sha256(pinBuffer);
+  if(pinMode==='unlock'){
+    if(hash===lockState.pinHash){pinWrongAttempts=0;hidePinLock();}
+    else{
+      pinWrongAttempts++;
+      const rem=3-pinWrongAttempts;
+      pinDotError(); pinBuffer='';
+      if(pinWrongAttempts>=3){ $('pinErrorMsg').textContent=t('pin_too_many'); }
+      else $('pinErrorMsg').textContent=tf('pin_wrong',{n:rem});
+    }
+  } else if(pinMode==='set'){
+    pinSetFirst=pinBuffer; pinBuffer=''; pinMode='confirm';
+    $('pinLockTitle').textContent=t('pin_confirm_title'); $('pinLockSub').textContent=t('pin_confirm_sub');
+    $('pinErrorMsg').textContent=''; updatePinDots();
+  } else if(pinMode==='confirm'){
+    if(hash===await sha256(pinSetFirst)){
+      lockState.pinHash=hash; lockState.pinLength=pinSetFirst.length; lockState.method='pin'; lockState.enabled=true;
+      saveLockState(); hidePinLock(); renderLockSettings(); showToast(t('toast_pin_set'));
+    } else {
+      pinDotError(); $('pinErrorMsg').textContent=t('pin_mismatch');
+      pinBuffer=''; pinMode='set'; pinSetFirst='';
+      setTimeout(()=>{ $('pinLockTitle').textContent=t('pin_set_title'); $('pinErrorMsg').textContent=''; },1000);
+    }
+  }
+}
+function buildPinLockHTML(){
+  if($('pinLockScreen')) return;
+  const el=document.createElement('div'); el.id='pinLockScreen';
+  el.style.cssText='position:fixed;inset:0;z-index:200;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;padding:30px 24px;';
+  el.innerHTML=`<div class="pin-lock-logo">YB</div>
+    <div class="pin-lock-title" id="pinLockTitle">${t('pin_enter_title')}</div>
+    <div class="pin-lock-sub" id="pinLockSub">${t('pin_enter_sub')}</div>
+    <div class="pin-dots" id="pinDots"></div>
+    <div class="pin-numpad">
+      ${[1,2,3,4,5,6,7,8,9].map(n=>`<div class="pin-key" data-k="${n}">${n}</div>`).join('')}
+      <div class="pin-key del" data-k="del">⌫</div>
+      <div class="pin-key" data-k="0">0</div>
+      <div class="pin-key" data-k="ok" style="background:linear-gradient(135deg,var(--grad-1),var(--grad-2));color:#F9F6F0;border-color:var(--grad-2);">✓</div>
+    </div>
+    <div class="pin-error-msg" id="pinErrorMsg"></div>`;
+  document.body.appendChild(el);
+  el.querySelectorAll('.pin-key[data-k]').forEach(key=>{
+    key.addEventListener('click',()=>handlePinKey(key.dataset.k));
+  });
+}
+function renderLockSettings(){
+  const sw=$('lockSwitch'); if(!sw) return;
+  sw.classList.toggle('on',lockState.enabled);
+  const area=$('lockMethodArea'); if(area) area.style.display=lockState.enabled?'':'none';
+  const note=$('lockStatusNote');
+ 
+}
+function bindLockSettings(){
+  const sw=$('lockSwitch'); if(!sw) return;
+  sw.addEventListener('click',()=>{
+    if(lockState.enabled){ lockState.enabled=false; lockState.pinHash=''; saveLockState(); renderLockSettings(); showToast(t('toast_lock_disabled')); }
+    else{ buildPinLockHTML(); showPinLock('set'); }
+  });
+  $('lockOptPin')?.addEventListener('click',()=>{ buildPinLockHTML(); showPinLock('set'); });
+  $('btnRemoveLock')?.addEventListener('click',()=>{
+    lockState.enabled=false; lockState.pinHash=''; saveLockState(); renderLockSettings(); showToast(t('toast_lock_removed'));
+  });
+}
+function checkAppLockOnStart(){
+  loadLockState(); if(!lockState.enabled) return;
+  buildPinLockHTML(); showPinLock('unlock');
+}
+
+// =============================================================================
+// RENDER ALL
+// =============================================================================
+function renderAll(){
+  renderHome(); renderCatFilterChips(); renderTxTab();
+  renderCatManageList(); renderNewCatSwatches(); syncBudgetSettingsInputs();
+  renderLockSettings(); populateExportFilters();
+  saveData();
+}
+
+// =============================================================================
+// INIT
+// =============================================================================
+(function init(){
+  loadData();
+  checkBudgetAlerts();
+  bindLockSettings();
+  bindExportFilters();
+  initConverter();
+  restoreLastView();
+  checkAppLockOnStart();
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
+  }
+})();
+</script>
+</body>
+</html>
