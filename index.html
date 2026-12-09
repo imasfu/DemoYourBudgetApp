@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>YourBudget — DEMO Preview</title>
-<link rel="manifest" href="manifest.json">
+<title>YourBudget Demo</title>
 <meta name="theme-color" content="#66462C">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -12,9 +11,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="YourBudget">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
+    --num-font: 'Manrope', sans-serif;
     --bg: #F9F6F0; --card: #FFFFFF; --ink: #1C0E07; --ink-soft: #5C4033;
     --ink-faint: #A68A78; --line: #EFE9DE; --grad-1: #ecd2c1; --grad-2: #66462C;
     --gold: #C2A68F; --gold-soft: #F2EBE1; --primary-tint: #F5EDE1;
@@ -47,11 +48,11 @@
   .balance-card { background: linear-gradient(135deg, var(--grad-1), var(--grad-2)); border-radius: 18px; padding: 20px 20px 18px; color: #F9F6F0; margin: 6px 0 14px; position: relative; overflow: hidden; box-shadow: 0 6px 16px rgba(44,26,17,0.25); }
   .balance-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gold); opacity: 0.5; }
   .balance-card .lbl { font-size: 12px; opacity: 0.8; letter-spacing: 0.5px; color: #E6DCCE; text-transform: uppercase; font-weight: 500; }
-  .balance-card .amt { font-family: 'IBM Plex Mono', monospace; font-size: 26px; font-weight: 600; margin: 4px 0 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .balance-card .amt { font-family:var(--num-font); font-size: 26px; font-weight: 600; margin: 4px 0 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .mini-row { display: flex; gap: 10px; }
   .mini { flex: 1; background: rgba(255,255,255,0.08); border: 1px solid rgba(249,246,240,0.15); border-radius: 12px; padding: 9px 12px; }
   .mini .t { font-size: 11px; opacity: 0.8; }
-  .mini .v { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini .v { font-family:var(--num-font); font-size: 13px; font-weight: 600; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
   .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
@@ -63,10 +64,10 @@
   .bar-track { width: 100%; height: 76px; display: flex; align-items: flex-end; justify-content: center; gap: 2px; }
   .bar { width: 45%; border-radius: 3px 3px 0 0; min-height: 2px; position: relative; }
   .bar.in { background: linear-gradient(180deg, var(--grad-2), var(--grad-1)); }
-  .bar.out { background: var(--danger); }
-  .bar-val-tip { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-family: 'IBM Plex Mono', monospace; font-size: 8px; font-weight: 600; white-space: nowrap; margin-bottom: 2px; display: none; background: var(--ink); color: var(--bg); padding: 1px 3px; border-radius: 3px; z-index: 5; }
+  .bar.out { background: var(--bar-out, var(--danger)); }
+  .bar-val-tip { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-family:var(--num-font); font-size: 8px; font-weight: 600; white-space: nowrap; margin-bottom: 2px; display: none; background: var(--ink); color: var(--bg); padding: 1px 3px; border-radius: 3px; z-index: 5; }
   .bar-col:hover .bar-val-tip { display: block; }
-  .bar-labels-inline { font-size: 7px; font-family: 'IBM Plex Mono', monospace; text-align: center; color: var(--ink-soft); line-height: 1; margin-bottom: 1px; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar-labels-inline { font-size: 7px; font-family:var(--num-font); text-align: center; color: var(--ink-soft); line-height: 1; margin-bottom: 1px; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .bar-col .m { font-size: 9px; color: var(--ink-faint); font-weight: 500; margin-top: 2px; }
 
   .donut-wrap { display: flex; align-items: center; gap: 16px; }
@@ -75,7 +76,7 @@
   .legend-row { display: flex; align-items: center; gap: 7px; font-size: 12px; }
   .legend-row .sw { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
   .legend-row .name { flex: 1; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .legend-row .pct { color: var(--ink-faint); font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-align: right; }
+  .legend-row .pct { color: var(--ink-faint); font-family:var(--num-font); font-size: 11px; text-align: right; }
   .empty-note { text-align: center; color: var(--ink-faint); font-size: 12px; padding: 14px 0; }
 
   .tx-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
@@ -84,7 +85,7 @@
   .tx-mid { flex: 1; min-width: 0; }
   .tx-mid .cat { font-size: 13px; font-weight: 500; }
   .tx-mid .meta { font-size: 11px; color: var(--ink-faint); }
-  .tx-amt { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .tx-amt { font-family:var(--num-font); font-size: 13px; font-weight: 600; white-space: nowrap; }
   .tx-amt.in { color: var(--grad-2); }
   .tx-amt.out { color: var(--danger); }
   .tx-del { background: none; border: none; color: var(--ink-faint); font-size: 14px; cursor: pointer; padding: 0 0 0 4px; }
@@ -120,7 +121,7 @@
   .fab span { display: block; transform: translateY(-1px); }
 
   .bottomnav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 460px; background: var(--card); border-top: 1px solid var(--line); display: flex; z-index: 15; padding: 8px 0 max(8px, env(safe-area-inset-bottom)); }
-  .navbtn { flex: 1; text-align: center; background: none; border: none; cursor: pointer; color: var(--ink-faint); font-size: 10px; padding: 4px 0; }
+  .navbtn { flex: 1; text-align: center; background: none; border: none; cursor: pointer; color: var(--ink-faint); font-size: 12px; padding: 10px 0; }
   .navbtn .ic { font-size: 18px; display: block; margin-bottom: 2px; }
   .navbtn.active { color: var(--grad-2); font-weight: 600; }
 
@@ -156,7 +157,7 @@
   .budget-progress-wrap { width:100%; height:10px; border-radius:6px; background:var(--line); overflow:hidden; margin-top:8px; }
   .budget-progress-bar { height:100%; border-radius:6px; transition: width .3s ease, background .3s ease; }
   .budget-status-row { display:flex; justify-content:space-between; align-items:baseline; margin-top:6px; font-size:11px; color:var(--ink-faint); }
-  .budget-status-row .pct { font-family:'IBM Plex Mono', monospace; font-weight:600; }
+  .budget-status-row .pct { font-family:var(--num-font); font-weight:600; }
   .budget-status-row .pct.over { color:var(--danger); }
   .cat-limit-input { width:90px; flex-shrink:0; padding:5px 6px; font-size:11px; text-align:right; }
   .over-banner { background: var(--danger-tint); border: 1px solid var(--danger); color: var(--danger); border-radius: 12px; padding: 10px 12px; font-size: 12px; margin-bottom: 14px; display:flex; align-items:center; gap:8px; font-weight:600; }
@@ -167,7 +168,7 @@
   .alert-box h3 { margin: 0 0 8px; font-size: 16px; color: var(--danger); }
   .alert-box ul { text-align:left; list-style:none; margin: 10px 0; padding: 0; font-size: 12px; max-height: 200px; overflow-y:auto; }
   .alert-box li { padding: 7px 0; border-bottom: 1px solid var(--line); display:flex; justify-content:space-between; gap:8px; }
-  .alert-box li .over-amt { color: var(--danger); font-weight:700; font-family:'IBM Plex Mono', monospace; white-space:nowrap; }
+  .alert-box li .over-amt { color: var(--danger); font-weight:700; font-family:var(--num-font); white-space:nowrap; }
 
   .pdf-loading-overlay { position:fixed; inset:0; background:rgba(28,14,7,0.6); z-index:100; display:none; align-items:center; justify-content:center; backdrop-filter:blur(3px); }
   .pdf-loading-overlay.open { display:flex; }
@@ -182,15 +183,17 @@
   .conv-row { display: flex; gap: 10px; align-items: flex-end; margin-bottom: 4px; }
   .conv-field { flex: 1; }
   .conv-field label { font-size: 11px; opacity: 0.75; display: block; margin-bottom: 5px; }
-  .conv-input { width: 100%; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); border-radius: 12px; padding: 11px 12px; font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 600; color: #F9F6F0; outline: none; }
+  .conv-input { width: 100%; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); border-radius: 12px; padding: 11px 12px; font-family:var(--num-font); font-size: 18px; font-weight: 600; color: #F9F6F0; outline: none; }
   .conv-input::placeholder { opacity: 0.5; color: #F9F6F0; }
-  .conv-select { width: 100%; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 8px 10px; font-size: 13px; font-weight: 600; color: #F9F6F0; -webkit-appearance: none; appearance: none; text-align: center; }
+  .conv-select { width: 100%; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 8px 10px; font-size: 11.5px; font-weight: 600; color: #F9F6F0; -webkit-appearance: none; appearance: none; text-align: left; text-overflow: ellipsis; }
   .conv-select option { background: var(--grad-2); color: #F9F6F0; }
+  .conv-card label, .conv-field label { color:#FFFFFF !important; opacity:1 !important; }
+  .conv-select, .conv-select option { color:#FFFFFF; }
   .conv-swap-btn { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: #F9F6F0; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.3s; margin-bottom: 2px; }
   .conv-swap-btn:active { transform: rotate(180deg); }
   .conv-result-box { background: rgba(255,255,255,0.1); border-radius: 12px; padding: 14px 16px; margin-top: 10px; }
   .conv-result-label { font-size: 11px; opacity: 0.75; margin-bottom: 4px; }
-  .conv-result-val { font-family: 'IBM Plex Mono', monospace; font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
+  .conv-result-val { font-family:var(--num-font); font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
   .conv-rate-note { font-size: 11px; opacity: 0.65; margin-top: 6px; }
   .conv-quick-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
   .conv-quick { flex-shrink: 0; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 5px 12px; font-size: 12px; color: #F9F6F0; cursor: pointer; }
@@ -205,8 +208,8 @@
   .bill-progress-wrap { width: 100%; height: 8px; border-radius: 5px; background: var(--line); overflow: hidden; margin-bottom: 6px; }
   .bill-progress-bar { height: 100%; border-radius: 5px; transition: width 0.3s; }
   .bill-amounts { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-faint); }
-  .bill-amounts .paid { font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: var(--grad-2); }
-  .bill-amounts .total { font-family: 'IBM Plex Mono', monospace; }
+  .bill-amounts .paid { font-family:var(--num-font); font-weight: 600; color: var(--grad-2); }
+  .bill-amounts .total { font-family:var(--num-font); }
   .bill-amounts .over { color: var(--danger); font-weight: 600; }
   .bill-actions { display: flex; gap: 6px; margin-top: 10px; }
   .bill-btn { flex: 1; padding: 7px 0; border-radius: 9px; border: 1px solid var(--line); background: var(--card); font-size: 12px; font-weight: 600; color: var(--ink-soft); cursor: pointer; text-align: center; }
@@ -237,16 +240,29 @@
   .rates-grid { display: flex; flex-direction: column; gap: 0; max-height: 55vh; overflow-y: auto; }
   .rate-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
   .rate-row:last-child { border-bottom: none; }
-  .rate-row .code { font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: var(--grad-2); width: 50px; }
+  .rate-row .code { font-family:var(--num-font); font-weight: 600; color: var(--grad-2); width: 50px; }
   .rate-row .name { flex: 1; color: var(--ink-soft); font-size: 11px; padding: 0 8px; }
-  .rate-row .val { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--ink); }
+  .rate-row .val { font-family:var(--num-font); font-size: 13px; font-weight: 600; color: var(--ink); }
+  /* NAV MELAYANG */
+  #app{padding-bottom:108px;}
+  .bottomnav{bottom:max(14px,env(safe-area-inset-bottom));width:calc(100% - 32px);max-width:428px;padding:6px;gap:2px;border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 28px rgba(44,26,17,0.16),0 2px 6px rgba(44,26,17,0.08);}
+  body.dark .bottomnav{box-shadow:0 10px 28px rgba(0,0,0,0.55);}
+  .navbtn{border-radius:16px;padding:11px 0;font-size:11.5px;font-weight:500;transition:background .2s,color .2s;}
+  .navbtn.active{background:var(--gold-soft);color:var(--ink);font-weight:600;}
+  .fab{bottom:96px;}
+  .toast{bottom:116px;}
+  /* ANGKA & DARK MODE */
+  .amt,.mini .v,.tx-amt,.conv-input,.conv-result-val,.bill-amounts .paid,.bill-amounts .total,.rate-row .val,.budget-status-row .pct{font-variant-numeric:tabular-nums;letter-spacing:-0.01em;}
+  body.dark .tx-amt.in,body.dark .bill-amounts .paid,body.dark .card-head .link,body.dark .type-btn.on-in{color:var(--ink);}
+  .pie-info{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;min-height:30px;margin:4px 0 10px;text-align:center;color:var(--ink);}
+  .pie-info .sw{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+  #donutArea .legend-row{cursor:pointer;padding:3px 0;}
+  #donutArea .legend-row.sel{font-weight:700;}
 </style>
 </head>
 <body>
 <div id="app">
-  <a href="https://imasfu.gumroad.com/l/YourBudgetApp?wanted=true" target="_blank" style="display:block;text-decoration:none;background:linear-gradient(135deg,#66462C,#ecd2c1);color:#F9F6F0;text-align:center;padding:10px 12px;font-size:12px;font-weight:600;letter-spacing:0.2px;">
-    This is a DEMO version (sample data) — Tap to buy the full version →
-  </a>  <h2 class="sr-only">YourBudget</h2>
+  <h2 class="sr-only">YourBudget — Chocolate Edition</h2>
 
   <div class="topbar">
     <div class="brand"><div class="mark">YB</div><span>YourBudget</span></div>
@@ -289,6 +305,7 @@
         <select id="donutMonthFilter" style="font-size:12px;padding:7px 8px;flex:1;"></select>
         <select id="donutYearFilter" style="font-size:12px;padding:7px 8px;width:90px;flex-shrink:0;"></select>
       </div>
+      <div class="chip-row" id="donutTypeChips" style="margin-bottom:12px;"><div class="chip" data-dt="income" data-i18n="income">Income</div><div class="chip active" data-dt="expense" data-i18n="expenses">Expenses</div></div>
       <div id="donutArea"></div>
     </div>
     <div class="card">
@@ -319,7 +336,7 @@
       <div class="card">
         <div class="card-head">
           <h3 data-i18n="bills_title">Tagihan</h3>
-          <span class="link" id="addBillBtn" data-i18n="add_bill">+ Tambah</span>
+          <span id="addBillBtn" style="display:none"></span>
         </div>
         <div id="billsSummaryRow" style="display:flex;gap:8px;margin-bottom:4px;">
           <div class="mini" style="background:var(--primary-tint);border-color:var(--grad-1);">
@@ -332,6 +349,11 @@
           </div>
         </div>
       </div>
+      <div class="chip-row" id="billsFilterChips" style="margin-bottom:10px;"><div class="chip active" data-bf="all" data-i18n="all">All</div><div class="chip" data-bf="bill" data-i18n="type_bill">Bill</div><div class="chip" data-bf="saving" data-i18n="type_saving">Savings</div></div>
+      <div class="card" id="savingsSummaryCard" style="display:none;"><div style="display:flex;gap:8px;">
+        <div class="mini" style="background:var(--primary-tint);border-color:var(--grad-1);"><div class="t" style="color:var(--ink);" data-i18n="saving_total">Savings target</div><div class="v" id="savTotalAmt" style="color:var(--ink);">0</div></div>
+        <div class="mini" style="background:var(--primary-tint);border-color:var(--grad-1);"><div class="t" style="color:var(--ink);" data-i18n="saving_saved">Saved</div><div class="v" id="savPaidAmt" style="color:var(--ink);">0</div></div>
+      </div></div>
       <div id="billsList"></div>
       <div id="billsEmpty" class="empty-note" style="display:none;padding:28px 0;" data-i18n-html="bills_empty_html">Belum ada tagihan.<br>Tap <b>+ Tambah</b> untuk mulai.</div>
     </div>
@@ -359,6 +381,13 @@
       <button class="btn" id="btnXlsx" data-i18n="export_xlsx">Export as Excel</button>
       <button class="btn primary" id="btnPdf" data-i18n="export_pdf">Export as PDF</button>
     </div>
+    <div class="card">
+      <div class="card-head"><h3 data-i18n="backup_title">Backup &amp; restore</h3></div>
+      <div style="font-size:11px;color:var(--ink-soft);margin-bottom:10px;" data-i18n="backup_desc"></div>
+      <button class="btn primary" id="btnBackup" data-i18n="backup_btn">Back up data</button>
+      <button class="btn" id="btnRestore" data-i18n="restore_btn">Restore data</button>
+      <input type="file" id="restoreFile" accept=".json,application/json" class="sr-only">
+    </div>
     <div class="watermark">Powered by IMFOO OFFICIAL</div>
   </div>
 
@@ -374,7 +403,7 @@
         <div class="conv-field"><label data-i18n="to">Ke</label><select class="conv-select" id="convToCur"></select></div>
       </div>
       <div style="margin-top:12px;">
-        <label style="font-size:11px;opacity:0.75;display:block;margin-bottom:5px;" data-i18n="enter_amount">Masukkan nominal</label>
+        <label style="font-size:11px;color:#FFFFFF;opacity:1;display:block;margin-bottom:5px;" data-i18n="enter_amount">Masukkan nominal</label>
         <input type="text" inputmode="decimal" class="conv-input" id="convInput" placeholder="0">
       </div>
       <div class="conv-result-box" id="convResultBox">
@@ -407,7 +436,7 @@
       <div class="card-head"><h3 data-i18n="preferences">Preferences</h3></div>
       <div class="settings-row">
         <span data-i18n="currency">Currency</span>
-        <select id="currencySelect" style="max-width:120px;">
+        <select id="currencySelect" style="max-width:210px;font-size:12px;">
           <option value="USD">USD $</option><option value="IDR">IDR Rp</option>
           <option value="EUR">EUR €</option><option value="GBP">GBP £</option>
           <option value="JPY">JPY ¥</option><option value="SGD">SGD S$</option>
@@ -420,6 +449,11 @@
         <span id="langDisplay" style="color:var(--ink-soft);font-size:12px;">Auto</span>
       </div>
       <div class="settings-row"><span data-i18n="dark_mode">Dark mode</span><div class="switch" id="darkSwitch"><div class="knob"></div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3 data-i18n="theme_title">Color theme</h3></div>
+      <div class="swatch-row" id="themeFamilies" style="gap:10px;margin-bottom:12px;"></div>
+      <div class="chip-row" id="themeShades"></div>
     </div>
 
     <div class="card">
@@ -443,6 +477,8 @@
         <input type="text" id="newCatName" placeholder="mis. Langganan" data-i18n-placeholder="new_category_placeholder">
       </div>
       <!-- Palet: hanya tampil warna yang belum dipakai -->
+      <div style="font-size:11px;color:var(--ink-soft);margin-bottom:6px;font-weight:500;" data-i18n="palette_title">Palet warna kategori</div>
+      <div class="swatch-row" id="paletteFamilies" style="gap:10px;margin-bottom:12px;"></div>
       <div style="font-size:11px;color:var(--ink-soft);margin-bottom:6px;font-weight:500;" data-i18n="choose_color_available">Pilih warna (tersedia):</div>
       <div class="swatch-row" id="newCatSwatches"></div>
       <div id="noColorWarning" style="font-size:11px;color:var(--danger);display:none;margin-bottom:8px;" data-i18n="no_color_available">Semua warna sudah terpakai. Hapus kategori dulu untuk membebaskan warna.</div>
@@ -456,11 +492,11 @@
 
 
   <div class="bottomnav">
-    <button class="navbtn active" data-view="home"><span class="ic">⌂</span><span data-i18n="nav_home">Home</span></button>
-    <button class="navbtn" data-view="tx"><span class="ic">≡</span><span data-i18n="nav_tx">Transaksi</span></button>
-    <button class="navbtn" data-view="bills"><span class="ic">🧾</span><span data-i18n="nav_bills">Tagihan</span></button>
-    <button class="navbtn" data-view="reports"><span class="ic">⇩</span><span data-i18n="nav_reports">Laporan</span></button>
-    <button class="navbtn" data-view="settings"><span class="ic">⚙</span><span data-i18n="nav_settings">Setelan</span></button>
+    <button class="navbtn active" data-view="home"><span data-i18n="nav_home">Home</span></button>
+    <button class="navbtn" data-view="tx"><span data-i18n="nav_tx">Transaksi</span></button>
+    <button class="navbtn" data-view="bills"><span data-i18n="nav_bills">Tagihan</span></button>
+    <button class="navbtn" data-view="reports"><span data-i18n="nav_reports">Laporan</span></button>
+    <button class="navbtn" data-view="settings"><span data-i18n="nav_settings">Setelan</span></button>
   </div>
 </div>
 
@@ -478,7 +514,7 @@
     <div id="billLinkRow" style="display:none;margin-bottom:10px;">
       <label data-i18n="link_to_bill_optional">Masukkan ke tagihan (opsional)</label>
       <select id="billLinkSelect">
-        <option value="" data-i18n="no_bill_link">— Tidak ke tagihan —</option>
+        <option value="" data-i18n="no_bill_link">Tagihan</option>
       </select>
     </div>
     <div class="field-row">
@@ -494,6 +530,11 @@
 <div class="sheet-overlay" id="addBillOverlay">
   <div class="sheet">
     <div class="sheet-head"><h3 id="billSheetTitle" data-i18n="add_bill_sheet">Tambah Tagihan</h3><button class="close" id="closeBillSheet">✕</button></div>
+    <div class="type-toggle"><div class="type-btn on-out" id="billTypeBill" data-i18n="type_bill">Bill</div><div class="type-btn" id="billTypeSaving" data-i18n="type_saving">Savings</div></div>
+    <div id="savingOpts" style="display:none;margin-bottom:12px;">
+      <div class="settings-row"><span data-i18n="saving_include">Include in total balance</span><div class="switch on" id="savingIncludeSwitch"><div class="knob"></div></div></div>
+      <div style="font-size:11px;color:var(--ink-faint);" data-i18n="saving_include_hint"></div>
+    </div>
     <div class="field">
       <label data-i18n="bill_name">Nama tagihan</label>
       <input type="text" id="billName" placeholder="mis. Akulaku, Cicilan Motor…" data-i18n-placeholder="bill_name_placeholder">
@@ -511,6 +552,30 @@
       <div class="swatch-row" id="billColorSwatches"></div>
     </div>
     <button class="btn primary" id="btnSaveBill" data-i18n="save_bill">Simpan Tagihan</button>
+  </div>
+</div>
+
+<!-- EDIT DANA TERKUMPUL -->
+<div class="sheet-overlay" id="adjOverlay">
+  <div class="sheet">
+    <div class="sheet-head"><h3 id="adjTitle"></h3><button class="close" id="closeAdjSheet">✕</button></div>
+    <div id="adjCurrent" style="font-size:12px;color:var(--ink-soft);margin-bottom:10px;"></div>
+    <div class="type-toggle"><div class="type-btn" id="adjModeSub"></div><div class="type-btn" id="adjModeSet"></div></div>
+    <div class="field">
+      <label id="adjLabel"></label>
+      <input type="text" inputmode="decimal" id="adjAmount" placeholder="0">
+    </div>
+    <div class="field">
+      <label id="adjNoteLabel"></label>
+      <input type="text" id="adjNote">
+    </div>
+    <div id="adjRecordBox">
+      <div class="settings-row"><span id="adjRecordLabel"></span><div class="switch on" id="adjRecordSwitch"><div class="knob"></div></div></div>
+      <div class="field" id="adjCatField"><label id="adjCatLabel"></label><select id="adjCat" style="width:100%;"></select></div>
+      <div id="adjHint" style="font-size:11px;color:var(--ink-faint);margin-bottom:10px;"></div>
+    </div>
+    <div id="adjPreview" style="font-size:12px;color:var(--ink-soft);margin-bottom:12px;"></div>
+    <button class="btn primary" id="btnSaveAdj"></button>
   </div>
 </div>
 
@@ -534,11 +599,22 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 
+<script>
+// Library ekspor dimuat hanya saat dibutuhkan (mempercepat buka aplikasi)
+function loadScript(src){ return new Promise(function(res,rej){ var s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=function(){ rej(new Error('load '+src)); }; document.head.appendChild(s); }); }
+var _exportLibsP=null;
+function loadExportLibs(){
+  if(_exportLibsP) return _exportLibsP;
+  var B='https://cdnjs.cloudflare.com/ajax/libs/';
+  _exportLibsP=(async function(){
+    if(!window.ExcelJS) await loadScript(B+'exceljs/4.4.0/exceljs.min.js');
+    if(!window.jspdf) await loadScript(B+'jspdf/2.5.1/jspdf.umd.min.js');
+    if(!(window.jspdf&&window.jspdf.jsPDF.API.autoTable)) await loadScript(B+'jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js');
+  })().catch(function(e){ _exportLibsP=null; throw e; });
+  return _exportLibsP;
+}
+</script>
 <script>
 // =============================================================================
 // PALETTE — 50 warna spektrum coklat hangat. 1 kategori = 1 warna unik.
@@ -699,7 +775,7 @@ function txDisplayAmount(tx) {
 }
 
 function fmt(displayAmt) {
-  const sym = CUR_SYMBOL[state.settings.currency]||state.settings.currency+' ';
+  let sym = CUR_SYMBOL[state.settings.currency]||state.settings.currency+' '; if(PDF_MODE&&/[^\x00-\xFF\u20AC]/.test(sym)) sym=state.settings.currency+' ';
   const val = Math.abs(displayAmt);
   const locale = CURRENCY_LOCALE_MAP[state.settings.currency]||'en-US';
   if(state.settings.currency==='IDR'||state.settings.currency==='JPY')
@@ -1007,6 +1083,16 @@ const I18N = {
   },
 };
 
+const EXK=['pdf_bills_report','pdf_total_payment','pdf_bill_summary','pdf_payment_history','pdf_none','pdf_no_payments','pdf_no_tx','note_short','all_periods','no_income_month','backup_title','backup_desc','backup_btn','restore_btn','backup_done','restore_confirm','restore_invalid','bills_empty_html'];
+const EXV={
+en:["Bills Report","Total Payments","Bills Summary","Payment history","None","No payments","No transactions","Note","All Period","No income recorded this month.","Backup & restore","Save all your data to a file, then restore it on another device to keep everything the same.","Back up data","Restore data","Backup file saved","Restoring will replace ALL data on this device with the backup. Continue?","Invalid backup file","No bills yet.<br>Tap the <b>+</b> button to start."],
+id:["Laporan Tagihan","Total Pembayaran","Ringkasan Tagihan","Riwayat pembayaran","Tidak ada","Tidak ada pembayaran","Tidak ada transaksi","Catatan","Semua Periode","Belum ada pemasukan bulan ini.","Cadangkan & pulihkan","Simpan semua data ke sebuah file, lalu pulihkan di perangkat lain agar datanya sama persis.","Cadangkan data","Pulihkan data","File cadangan tersimpan","Memulihkan akan MENGGANTI semua data di perangkat ini dengan data cadangan. Lanjutkan?","File cadangan tidak valid","Belum ada tagihan.<br>Ketuk tombol <b>+</b> untuk mulai."],
+de:["Rechnungsbericht","Gesamtzahlungen","Rechnungsübersicht","Zahlungsverlauf","Keine","Keine Zahlungen","Keine Transaktionen","Notiz","Gesamter Zeitraum","Diesen Monat keine Einnahmen erfasst.","Sichern & wiederherstellen","Speichere alle Daten in einer Datei und stelle sie auf einem anderen Gerät wieder her.","Daten sichern","Daten wiederherstellen","Sicherungsdatei gespeichert","Beim Wiederherstellen werden ALLE Daten auf diesem Gerät durch die Sicherung ersetzt. Fortfahren?","Ungültige Sicherungsdatei","Noch keine Rechnungen.<br>Tippe auf <b>+</b>, um zu starten."],
+fr:["Rapport des factures","Total des paiements","Résumé des factures","Historique des paiements","Aucun","Aucun paiement","Aucune transaction","Note","Toute la période","Aucun revenu enregistré ce mois-ci.","Sauvegarde et restauration","Enregistrez toutes vos données dans un fichier, puis restaurez-le sur un autre appareil.","Sauvegarder les données","Restaurer les données","Fichier de sauvegarde enregistré","La restauration REMPLACERA toutes les données de cet appareil par la sauvegarde. Continuer ?","Fichier de sauvegarde invalide","Aucune facture pour l'instant.<br>Appuyez sur le bouton <b>+</b> pour commencer."],
+ru:["Отчёт по счетам","Всего платежей","Сводка по счетам","История платежей","Нет","Нет платежей","Нет транзакций","Заметка","За всё время","В этом месяце доходов нет.","Резервная копия","Сохраните все данные в файл и восстановите на другом устройстве.","Создать копию","Восстановить данные","Файл копии сохранён","Восстановление ЗАМЕНИТ все данные на этом устройстве. Продолжить?","Неверный файл копии","Пока нет счетов.<br>Нажмите кнопку <b>+</b>, чтобы начать."],
+ar:["تقرير الفواتير","إجمالي المدفوعات","ملخص الفواتير","سجل المدفوعات","لا يوجد","لا توجد مدفوعات","لا توجد معاملات","ملاحظة","كل الفترات","لا يوجد دخل مسجل هذا الشهر.","النسخ الاحتياطي والاستعادة","احفظ كل بياناتك في ملف ثم استعدها على جهاز آخر.","نسخ البيانات احتياطيًا","استعادة البيانات","تم حفظ ملف النسخة الاحتياطية","ستؤدي الاستعادة إلى استبدال كل البيانات على هذا الجهاز. هل تريد المتابعة؟","ملف نسخة احتياطية غير صالح","لا توجد فواتير بعد.<br>اضغط على زر <b>+</b> للبدء."]
+};
+Object.keys(EXV).forEach(function(l){ EXV[l].forEach(function(v,i){ I18N[l][EXK[i]]=v; }); });
 const DEFAULT_CATS = [
   {id:'salary',    key:'salary',     color:PALETTE[0],  budgetLimit:0},
   {id:'groceries', key:'groceries',  color:PALETTE[1],  budgetLimit:0},
@@ -1022,32 +1108,11 @@ const DEFAULT_CATS = [
 // bills: [{id, name, desc, targetAmount, targetCurrency, color, createdAt}]
 // targetAmount disimpan dalam USD (base)
 // =============================================================================
-function demoDates(){
-  const d=new Date(); const y=d.getFullYear(); const m=d.getMonth();
-  const pad=n=>String(n).padStart(2,'0');
-  return{
-    thisM:(dd)=>`${y}-${pad(m+1)}-${pad(dd)}`,
-    lastM:(dd)=>{ const dt=new Date(y,m-1,dd); return `${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dd)}`; },
-  };
-}
-const _dd=demoDates();
 let state = {
-  transactions: [
-    {id:'demo1',type:'income',amount:8500000,amountCurrency:'IDR',category:'salary',note:'Gaji bulanan',date:_dd.thisM(1),time:'09:00',billId:null},
-    {id:'demo2',type:'expense',amount:1200000,amountCurrency:'IDR',category:'groceries',note:'Belanja mingguan',date:_dd.thisM(3),time:'17:30',billId:null},
-    {id:'demo3',type:'expense',amount:2500000,amountCurrency:'IDR',category:'rent',note:'Sewa kos',date:_dd.thisM(5),time:'08:00',billId:null},
-    {id:'demo4',type:'expense',amount:350000,amountCurrency:'IDR',category:'transport',note:'Bensin & parkir',date:_dd.thisM(7),time:'12:15',billId:null},
-    {id:'demo5',type:'expense',amount:150000,amountCurrency:'IDR',category:'entertainment',note:'Nonton bioskop',date:_dd.thisM(9),time:'19:45',billId:null},
-    {id:'demo6',type:'expense',amount:500000,amountCurrency:'IDR',category:'utilities',note:'Listrik & internet',date:_dd.thisM(10),time:'10:00',billId:null},
-    {id:'demo7',type:'expense',amount:750000,amountCurrency:'IDR',category:'other',note:'Cicilan motor bulan ini',date:_dd.thisM(12),time:'14:20',billId:'demobill1'},
-    {id:'demo8',type:'income',amount:8500000,amountCurrency:'IDR',category:'salary',note:'Gaji bulan lalu',date:_dd.lastM(1),time:'09:00',billId:null},
-    {id:'demo9',type:'expense',amount:1100000,amountCurrency:'IDR',category:'groceries',note:'Belanja bulan lalu',date:_dd.lastM(4),time:'16:00',billId:null},
-  ],
+  transactions: [],
   categories: JSON.parse(JSON.stringify(DEFAULT_CATS)),
-  bills: [
-    {id:'demobill1',name:'Cicilan Motor',desc:'Cicilan 12 bulan',targetUSD:1200,color:PALETTE[7],names:{id:'Cicilan Motor',en:'Motorbike Installment'},sourceLang:'id',createdAt:new Date().toISOString()},
-  ],
-  settings: {currency:'IDR', darkMode:false, language:'auto', monthlyBudgetLimit:5000000/16847, notifyEnabled:false},
+  bills: [],  // ← FITUR TAGIHAN
+  settings: {currency:'IDR', darkMode:false, language:'auto', monthlyBudgetLimit:0, notifyEnabled:false},
   budgetAlerts: {monthKey:'', totalNotified:false, catNotified:{}}
 };
 
@@ -1175,16 +1240,16 @@ function applyLanguage(){
 // =============================================================================
 // STORAGE
 // =============================================================================
-const STORAGE_KEY='yourbudget_state_v3';
+const STORAGE_KEY='yourbudget_state_v3_demo';
 function saveData(){
-  try{ localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); } catch(e){}
+  if(window.__restoring) return; try{ localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); } catch(e){}
 }
 function loadData(){
   let saved=null;
   try{ const raw=localStorage.getItem(STORAGE_KEY); if(raw) saved=JSON.parse(raw); } catch(e){}
   // migrate from v2
   if(!saved){
-    try{ const raw=localStorage.getItem('yourbudget_state_v2'); if(raw) saved=JSON.parse(raw); } catch(e){}
+    try{ const raw=localStorage.getItem('yourbudget_state_v2_demo'); if(raw) saved=JSON.parse(raw); } catch(e){}
   }
   if(saved&&Array.isArray(saved.transactions)&&Array.isArray(saved.categories)){
     state=saved;
@@ -1198,7 +1263,7 @@ function loadData(){
     });
     state.categories.forEach(c=>{
       if(typeof c.budgetLimit!=='number') c.budgetLimit=0;
-      if(!c.key){ const dm=DEFAULT_CATS.find(d=>d.id===c.id); if(dm) c.key=dm.key; }
+      if(!c.key&&!c.renamed){ const dm=DEFAULT_CATS.find(d=>d.id===c.id); if(dm) c.key=dm.key; }
     });
     if(!state.budgetAlerts) state.budgetAlerts={monthKey:'',totalNotified:false,catNotified:{}};
     // Fix duplicate colors
@@ -1272,13 +1337,13 @@ document.querySelectorAll('.navbtn').forEach(btn=>{
   btn.addEventListener('click',()=>switchView(btn.dataset.view));
 });
 $('seeAllLink').addEventListener('click',()=>switchView('tx'));
-const LAST_VIEW_KEY='yourbudget_lastview_v1';
+const LAST_VIEW_KEY='yourbudget_lastview_v1_demo';
 function saveLastView(name){ try{ localStorage.setItem(LAST_VIEW_KEY,name); }catch(e){} }
 function switchView(name){
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   $('view-'+name).classList.add('active');
   document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
-  if(name==='bills') renderBillsView();
+  if(name==='bills') renderBillsView(); updateFab(name);
   saveLastView(name);
 }
 function restoreLastView(){
@@ -1315,14 +1380,14 @@ function currentMonthKey(){ const d=new Date(); return d.getFullYear()+'-'+d.get
 function getMonthExpenseDisplay(catId){
   const d=new Date(); const y=d.getFullYear(); const m=d.getMonth(); let sum=0;
   state.transactions.forEach(tx=>{
-    if(tx.type!=='expense') return;
+    if(tx.type!=='expense'||isSavingKept(tx)) return;
     if(catId&&tx.category!==catId) return;
     const td=parseLocalDate(tx.date);
     if(td.getFullYear()===y&&td.getMonth()===m) sum+=txDisplayAmount(tx);
   });
   return sum;
 }
-function budgetLimitDisplay(limitInUSD){ return convertToDisplay(limitInUSD,'USD'); }
+function budgetLimitDisplay(v){ const s=state.settings; if(s.monthlyLimitAmount>0&&s.monthlyLimitCurrency&&v===s.monthlyBudgetLimit) return convertToDisplay(s.monthlyLimitAmount,s.monthlyLimitCurrency); return convertToDisplay(v,'USD'); }
 
 function ensureBudgetAlertsFresh(){
   const mk=currentMonthKey();
@@ -1383,7 +1448,7 @@ $('monthlyLimitInput').addEventListener('input',e=>{ e.target.value=formatAmount
 $('monthlyLimitInput').addEventListener('change',()=>{
   const displayVal=parseAmountInput($('monthlyLimitInput').value,state.settings.currency);
   const rate=EXCHANGE_RATES[state.settings.currency]||1;
-  state.settings.monthlyBudgetLimit=Math.max(0,displayVal)/rate;
+  state.settings.monthlyBudgetLimit=Math.max(0,displayVal)/rate; state.settings.monthlyLimitAmount=Math.max(0,displayVal); state.settings.monthlyLimitCurrency=state.settings.currency;
   renderAll();
 });
 document.addEventListener('click',e=>{ if(e.target&&e.target.id==='budgetSettingsLink') switchView('settings'); });
@@ -1391,7 +1456,7 @@ document.addEventListener('click',e=>{ if(e.target&&e.target.id==='budgetSetting
 // =============================================================================
 // ADD TRANSACTION
 // =============================================================================
-$('fabAdd').addEventListener('click',openAddSheet);
+$('fabAdd').addEventListener('click',()=>{ if(currentView==='bills') $('addBillBtn').click(); else openAddSheet(); });
 $('closeSheet').addEventListener('click',closeAddSheet);
 
 function openAddSheet(){
@@ -1527,7 +1592,7 @@ $('btnSaveBill').addEventListener('click',()=>{
     const bill=billById(editingBillId);
     if(bill){
       nameChanged=(name!==billLabel(bill));
-      bill.name=name; bill.desc=$('billDesc').value.trim(); bill.targetUSD=targetUSD; bill.color=color;
+      bill.name=name; bill.desc=$('billDesc').value.trim(); bill.targetUSD=targetUSD; bill.targetAmount=targetDisplay; bill.targetCurrency=state.settings.currency; bill.color=color;
       if(nameChanged){ bill.names={[activeLang]:name}; bill.sourceLang=activeLang; }
       billRef=bill;
     }
@@ -1537,7 +1602,7 @@ $('btnSaveBill').addEventListener('click',()=>{
     const newBill={
       id:'bill_'+Date.now().toString(36),
       name, desc:$('billDesc').value.trim(),
-      targetUSD, color,
+      targetUSD, targetAmount:targetDisplay, targetCurrency:state.settings.currency, color,
       names:{[activeLang]:name}, sourceLang:activeLang,
       createdAt:new Date().toISOString()
     };
@@ -1579,14 +1644,14 @@ function renderBillsView(){
 
   let totalTarget=0, totalPaid=0;
   state.bills.forEach(b=>{
-    totalTarget+=convertToDisplay(b.targetUSD,'USD');
+    totalTarget+=billTarget(b);
     totalPaid+=getBillPaid(b.id);
   });
   $('billsTotalAmt').textContent=fmt(totalTarget);
   $('billsPaidAmt').textContent=fmt(totalPaid);
 
   listEl.innerHTML=state.bills.map(b=>{
-    const target=convertToDisplay(b.targetUSD,'USD');
+    const target=billTarget(b);
     const paid=getBillPaid(b.id);
     const pct=target>0?Math.min(100,(paid/target)*100):0;
     const over=paid>target;
@@ -1597,7 +1662,7 @@ function renderBillsView(){
     const txRows=relatedTx.map(tx=>`
       <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:11px;">
         <span style="color:var(--ink-soft);">${tx.date} · ${tx.note?toTitleCase(tx.note):catLabel(catById(tx.category))}</span>
-        <span style="color:var(--danger);font-family:'IBM Plex Mono',monospace;font-weight:600;">-${fmtTx(tx)}</span>
+        <span style="color:var(--danger);font-family:var(--num-font);font-weight:600;">-${fmtTx(tx)}</span>
       </div>`).join('');
     return `<div class="bill-card">
       <div class="bill-header">
@@ -1606,7 +1671,7 @@ function renderBillsView(){
           <div class="name">${billLabel(b)}</div>
           <div class="meta">${b.desc?toTitleCase(b.desc):t('bill_default_desc')} · ${t('target_label')}: ${fmt(target)}</div>
         </div>
-        <div style="font-size:11px;font-family:'IBM Plex Mono',monospace;font-weight:700;color:${over?'var(--danger)':'var(--grad-2)'};">${Math.round(pct)}%</div>
+        <div style="font-size:11px;font-family:var(--num-font);font-weight:700;color:${over?'var(--danger)':'var(--grad-2)'};">${Math.round(pct)}%</div>
       </div>
       <div class="bill-progress-wrap"><div class="bill-progress-bar" style="width:${pct}%;background:${barColor};"></div></div>
       <div class="bill-amounts">
@@ -1639,7 +1704,7 @@ function openEditBill(billId){
   const bill=billById(billId); if(!bill) return;
   editingBillId=billId; selectedBillColor=bill.color;
   $('billName').value=billLabel(bill);
-  const dispTarget=convertToDisplay(bill.targetUSD,'USD');
+  const dispTarget=billTarget(bill);
   $('billTarget').value=formatAmountTyping(
     state.settings.currency==='IDR'?Math.round(dispTarget).toString():dispTarget.toFixed(2),
     state.settings.currency
@@ -1686,7 +1751,7 @@ function renderHome(){
     const amt=txDisplayAmount(tx);
     tx.type==='income'?inc+=amt:exp+=amt;
   });
-  const bal=inc-exp;
+  exp-=includedSavingsDeposits(); const bal=inc-exp;
   $('homeBalance').textContent=(bal<0?'-':'')+fmt(Math.abs(bal));
   $('homeIncome').textContent=fmt(inc);
   $('homeExpense').textContent=fmt(exp);
@@ -1716,7 +1781,7 @@ function renderBars(){
     state.transactions.forEach(tx=>{
       const td=parseLocalDate(tx.date);
       if(td.getFullYear()===mo.y&&td.getMonth()===mo.m){
-        const amt=txDisplayAmount(tx); tx.type==='income'?inc+=amt:exp+=amt;
+        if(isSavingKept(tx)) return; const amt=txDisplayAmount(tx); tx.type==='income'?inc+=amt:exp+=amt;
       }
     });
     return{inc,exp,label:mo.label};
@@ -1733,31 +1798,53 @@ function renderBars(){
   });
 }
 
+var donutSel=-1, donutItems=[], donutTotal=0, donutGeo=null;
 function renderDonut(){
-  const area=$('donutArea');
-  const y=donutFilterYear; const m=donutFilterMonth;
-  const monthExpenses=state.transactions.filter(tx=>{
-    if(tx.type!=='expense'||!tx.date) return false;
-    const td=parseLocalDate(tx.date);
-    return !isNaN(td.getTime())&&td.getFullYear()===y&&td.getMonth()===m;
+  var area=$('donutArea'), y=donutFilterYear, m=donutFilterMonth;
+  var list=state.transactions.filter(function(tx){
+    if(tx.type!==donutType||!tx.date) return false;
+    var td=parseLocalDate(tx.date);
+    return !isNaN(td.getTime())&&td.getFullYear()===y&&td.getMonth()===m&&!isSavingKept(tx);
   });
-  if(!monthExpenses.length){ area.innerHTML=`<div class="empty-note">${t('no_expenses_month')}</div>`; return; }
-  const byCat={}; let total=0;
-  monthExpenses.forEach(tx=>{ const amt=txDisplayAmount(tx); byCat[tx.category]=(byCat[tx.category]||0)+amt; total+=amt; });
-  const entries=Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
-  let acc=0;
-  const stops=entries.map(([id,val])=>{
-    const start=(acc/total)*360; acc+=val; const end=(acc/total)*360;
-    const cat=catById(id);
-    return`${cat?cat.color:'#8B4513'} ${start}deg ${end}deg`;
-  }).join(', ');
-  const legendRows=entries.map(([id,val])=>{
-    const cat=catById(id); const pct=Math.round((val/total)*100);
-    return`<div class="legend-row"><span class="sw" style="background:${cat?cat.color:'#8B4513'}"></span>
-      <span class="name">${catLabel(cat)}</span>
-      <span class="pct">${pct}% <small style="font-size:9px;color:var(--ink-faint)">(${fmt(val)})</small></span></div>`;
+  if(!list.length){ donutItems=[]; donutSel=-1; area.innerHTML='<div class="empty-note">'+t(donutType==='income'?'no_income_month':'no_expenses_month')+'</div>'; return; }
+  var byCat={}, total=0;
+  list.forEach(function(tx){ var amt=txDisplayAmount(tx); byCat[tx.category]=(byCat[tx.category]||0)+amt; total+=amt; });
+  donutTotal=total;
+  donutItems=Object.entries(byCat).sort(function(p,q){ return q[1]-p[1]; }).map(function(en){
+    var cat=catById(en[0]); return {label:catLabel(cat),value:en[1],color:cat?cat.color:'#8B4513'};
+  });
+  if(donutSel>=donutItems.length) donutSel=-1;
+  var rows=donutItems.map(function(e,i){
+    return '<div class="legend-row" data-i="'+i+'"><span class="sw" style="background:'+e.color+'"></span><span class="name">'+e.label+'</span><span class="pct">'+Math.round(e.value/total*100)+'% <small style="font-size:9px;color:var(--ink-faint)">('+fmt(e.value)+')</small></span></div>';
   }).join('');
-  area.innerHTML=`<div class="donut-wrap"><div class="donut" style="background:conic-gradient(${stops});"></div><div class="legend">${legendRows}</div></div>`;
+  area.innerHTML='<canvas id="donutCv" style="width:100%;height:210px;display:block;cursor:pointer;touch-action:manipulation;"></canvas><div class="pie-info" id="donutInfo"></div><div class="legend">'+rows+'</div>';
+  drawDonutCanvas(); updateDonutInfo();
+  var cv=$('donutCv');
+  cv.addEventListener('click',function(ev){
+    var r=cv.getBoundingClientRect(), k=donutGeo.W/r.width;
+    var i=pie3DHit(donutGeo,donutItems,(ev.clientX-r.left)*k,(ev.clientY-r.top)*k);
+    donutSel=(i===donutSel)?-1:i; drawDonutCanvas(); updateDonutInfo();
+  });
+  area.querySelectorAll('.legend-row').forEach(function(r){
+    r.addEventListener('click',function(){ var i=+r.dataset.i; donutSel=(i===donutSel)?-1:i; drawDonutCanvas(); updateDonutInfo(); });
+  });
+}
+function drawDonutCanvas(){
+  var cv=$('donutCv'); if(!cv) return;
+  var W=cv.clientWidth||340, H=210, dpr=window.devicePixelRatio||1;
+  cv.width=W*dpr; cv.height=H*dpr;
+  var ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+  var rx=Math.min(W/2-26,118), ry=rx*0.52, depth=Math.round(rx*0.2);
+  donutGeo={W:W,H:H,cx:W/2,cy:H/2-depth/2,rx:rx,ry:ry,depth:depth,pop:12,sel:donutSel,
+    sep:(getComputedStyle(document.body).getPropertyValue('--card')||'#fff').trim()||'#fff'};
+  pie3D(ctx,donutItems,donutGeo);
+}
+function updateDonutInfo(){
+  var el=$('donutInfo'); if(!el) return;
+  var e=donutItems[donutSel];
+  el.innerHTML=e?'<span class="sw" style="background:'+e.color+'"></span><b>'+e.label+'</b> · '+(Math.round(e.value/donutTotal*1000)/10)+'% · '+fmt(e.value)
+               :'<span style="color:var(--ink-faint)">'+t('pie_hint')+'</span>';
+  document.querySelectorAll('#donutArea .legend-row').forEach(function(r){ r.classList.toggle('sel',+r.dataset.i===donutSel); });
 }
 
 function renderRecent(){
@@ -1830,7 +1917,7 @@ function renderTxTab(){
 function renderCatManageList(){
   $('catManageList').innerHTML=state.categories.map(c=>{
     const limitUSD=c.budgetLimit||0;
-    const limitDisp=limitUSD>0?budgetLimitDisplay(limitUSD):0;
+    const limitDisp=limitUSD>0?catLimitDisp(c):0;
     const formattedLimit=limitDisp>0?formatAmountTyping(limitDisp.toFixed(state.settings.currency==='IDR'?0:2),state.settings.currency):'';
     return`<div class="cat-manage-row">
       <span class="dot" style="background:${c.color}"></span>
@@ -1845,7 +1932,7 @@ function renderCatManageList(){
       const cat=catById(inp.dataset.cid); if(!cat) return;
       const displayVal=parseAmountInput(inp.value,state.settings.currency);
       const rate=EXCHANGE_RATES[state.settings.currency]||1;
-      cat.budgetLimit=Math.max(0,displayVal)/rate;
+      cat.budgetLimit=Math.max(0,displayVal)/rate; cat.limitAmount=Math.max(0,displayVal); cat.limitCurrency=state.settings.currency;
       renderAll(); checkBudgetAlerts();
     });
   });
@@ -1994,7 +2081,7 @@ function getFilteredTx(){
   });
 }
 function getFilterLabel(){
-  if(!exportFilterMonth&&!exportFilterYear) return 'All Period';
+  if(!exportFilterMonth&&!exportFilterYear) return t('all_periods');
   const mName=exportFilterMonth!==''?new Date(2000,parseInt(exportFilterMonth),1).toLocaleString(LOCALE_MAP[activeLang]||'id-ID',{month:'long'}):'';
   return[mName,exportFilterYear].filter(Boolean).join(' ');
 }
@@ -2011,21 +2098,21 @@ function bindExportFilters(){
 // =============================================================================
 // EXCEL EXPORT
 // =============================================================================
-$('btnXlsx').addEventListener('click',async()=>{
+$('btnXlsx').addEventListener('click',async()=>{ try{ await loadExportLibs(); await exportXlsxPro(); }catch(err){ console.error(err); showToast(t('toast_pdf_failed')); } return;
   const rows=[];
   const curCode=state.settings.currency;
   const txData=getFilteredTx();
   const byCat={};
   txData.forEach(tx=>{
     const cat=catById(tx.category); const name=catLabel(cat); const k=tx.type+'_'+name; const amt=txDisplayAmount(tx);
-    if(!byCat[k]) byCat[k]={type:tx.type,typeLabel:tx.type==='income'?'Pemasukan':'Pengeluaran',category:name,amount:0};
+    if(!byCat[k]) byCat[k]={type:tx.type,typeLabel:tx.type==='income'?t('income'):t('expenses'),category:name,amount:0};
     byCat[k].amount+=amt;
   });
   const summaryRows=Object.values(byCat);
   const thinBorder={top:{style:'thin',color:{argb:'FFB0B0B0'}},left:{style:'thin',color:{argb:'FFB0B0B0'}},bottom:{style:'thin',color:{argb:'FFB0B0B0'}},right:{style:'thin',color:{argb:'FFB0B0B0'}}};
   const wb=new ExcelJS.Workbook(); wb.creator='YourBudget';
   const ws=wb.addWorksheet('YourBudget');
-  ws.columns=[{header:'No',key:'no',width:6},{header:'Tipe',key:'type',width:14},{header:'Kategori',key:'category',width:22},{header:`Jumlah (${curCode})`,key:'amount',width:20}];
+  ws.columns=[{header:t('xlsx_no'),key:'no',width:6},{header:t('xlsx_type'),key:'type',width:14},{header:t('category'),key:'category',width:22},{header:`${t('amount')} (${curCode})`,key:'amount',width:20}];
   const hr=ws.getRow(1); hr.eachCell(cell=>{ cell.font={bold:true}; cell.border=thinBorder; });
   summaryRows.forEach((r,i)=>{
     const row=ws.addRow({no:i+1,type:r.typeLabel,category:r.category,amount:fmt(r.amount)});
@@ -2043,10 +2130,10 @@ $('btnXlsx').addEventListener('click',async()=>{
 $('btnPdf').addEventListener('click',()=>{
   $('pdfLoadingText').textContent=t('pdf_loading');
   $('pdfLoadingOverlay').classList.add('open');
-  setTimeout(()=>{
-    try{ _generatePDF(getFilteredTx()); }
+  setTimeout(async()=>{
+    try{ await loadExportLibs(); if(activeLang==='ru'||activeLang==='ar') activeLang='en'; PDF_MODE=true; _generatePDF(getFilteredTx()); }
     catch(err){ console.error('[PDF]',err); showToast(t('toast_pdf_failed')); }
-    finally{ $('pdfLoadingOverlay').classList.remove('open'); }
+    finally{ PDF_MODE=false; resolveActiveLang(); $('pdfLoadingOverlay').classList.remove('open'); }
   },80);
 });
 
@@ -2066,7 +2153,7 @@ function _generatePDF(txList){
     const total=doc.internal.getNumberOfPages();
     doc.setFontSize(7); doc.setFont('helvetica','normal'); doc.setTextColor(...CHOC_LIGHT);
     doc.text('YourBudget | Powered by IMFOO OFFICIAL',margin,pageH-6);
-    doc.text('Hal '+pg+' dari '+total,pageW-margin,pageH-6,{align:'right'});
+    doc.text(t('pdf_page')+' '+pg+' '+t('pdf_of')+' '+total,pageW-margin,pageH-6,{align:'right'});
     doc.setDrawColor(...CHOC_LINE); doc.setLineWidth(0.2); doc.line(margin,pageH-10,pageW-margin,pageH-10);
   }
 
@@ -2080,12 +2167,12 @@ function _generatePDF(txList){
   let curY=margin;
   doc.setFillColor(...CHOC_DARK); doc.roundedRect(margin,curY,contentW,13,2,2,'F');
   doc.setTextColor(...WHITE); doc.setFontSize(11); doc.setFont('helvetica','bold');
-  doc.text(isBillOnlyMode?'YourBudget — Laporan Tagihan':'YourBudget — Laporan Keuangan',margin+4,curY+9);
+  doc.text('YourBudget — '+(isBillOnlyMode?t('pdf_bills_report'):t('pdf_report_title')),margin+4,curY+9);
   doc.setFont('helvetica','normal'); doc.setFontSize(7.5);
-  doc.text('Dibuat: '+now.toLocaleDateString('id-ID'),pageW-margin-3,curY+9,{align:'right'});
+  doc.text(t('pdf_generated')+': '+now.toLocaleDateString(LOCALE_MAP[activeLang]||'en-US'),pageW-margin-3,curY+9,{align:'right'});
   curY+=17;
   doc.setTextColor(...CHOC_MID); doc.setFontSize(7.5);
-  doc.text('Mata uang: '+curCode+(filterLabel!=='All Period'?' | '+filterLabel:'')+'  |  Powered by IMFOO OFFICIAL',margin,curY);
+  doc.text(t('currency')+': '+curCode+(filterLabel!==t('all_periods')?' | '+filterLabel:'')+'  |  Powered by IMFOO OFFICIAL',margin,curY);
   doc.setDrawColor(...CHOC_LINE); doc.setLineWidth(0.2); doc.line(margin,curY+2,pageW-margin,curY+2);
   curY+=7;
 
@@ -2103,11 +2190,11 @@ function _generatePDF(txList){
 
   if(isBillOnlyMode){
     // ===== KARTU RINGKASAN: Total Tagihan & Total Pembayaran =====
-    const totalTagihan=includedBills.reduce((sum,b)=>sum+convertToDisplay(b.targetUSD,'USD'),0);
-    const totalPaid=txData.reduce((sum,tx)=>sum+txDisplayAmount(tx),0);
+    const totalTagihan=includedBills.reduce((sum,b)=>sum+billTarget(b),0);
+    const totalPaid=includedBills.reduce((sum,b)=>sum+Math.max(0,txData.filter(tx=>tx.billId===b.id).reduce((s,tx)=>s+txDisplayAmount(tx),0)+adjSum(b,true)),0);
     const cards=[
-      {label:'Total Tagihan',value:fmt(totalTagihan),color:CHOC_MID},
-      {label:'Total Pembayaran',value:fmt(totalPaid),color:RED_DARK},
+      {label:t('total_bills'),value:fmt(totalTagihan),color:CHOC_MID},
+      {label:t('pdf_total_payment'),value:fmt(totalPaid),color:RED_DARK},
     ];
     const cardW=(contentW-3)/2,cardH=18;
     cards.forEach((card,i)=>{
@@ -2122,39 +2209,39 @@ function _generatePDF(txList){
     curY+=cardH+8;
 
     // ===== RINGKASAN PER TAGIHAN =====
-    sectionTitle('Ringkasan Tagihan');
+    curY=pdfBillCharts(doc,includedBills,txData,margin,contentW,pageH,curY,drawFooter); sectionTitle(t('pdf_bill_summary'));
     const billRows=includedBills.map(b=>{
-      const target=convertToDisplay(b.targetUSD,'USD');
-      const paid=txData.filter(tx=>tx.billId===b.id).reduce((s,tx)=>s+txDisplayAmount(tx),0);
+      const target=billTarget(b);
+      const paid=Math.max(0,txData.filter(tx=>tx.billId===b.id).reduce((s,tx)=>s+txDisplayAmount(tx),0)+adjSum(b,true));
       return{name:billLabel(b),target,paid,remaining:Math.max(0,target-paid)};
     });
     doc.autoTable({startY:curY,margin:{left:margin,right:margin,top:margin,bottom:margin+8},tableWidth:contentW,
-      head:[[{content:'Tagihan'},{content:'Target ('+curCode+')',styles:{halign:'right'}},{content:'Dibayar ('+curCode+')',styles:{halign:'right'}},{content:'Sisa ('+curCode+')',styles:{halign:'right'}}]],
-      body:billRows.length?billRows.map(r=>[{content:r.name},{content:fmt(r.target),styles:{halign:'right'}},{content:fmt(r.paid),styles:{halign:'right',textColor:GREEN_DARK,fontStyle:'bold'}},{content:fmt(r.remaining),styles:{halign:'right',textColor:r.remaining>0?RED_DARK:GREEN_DARK}}]):[[{content:'Tidak ada',colSpan:4,styles:{halign:'center'}}]],
+      head:[[{content:t('bills_title')},{content:t('target_label')+' ('+curCode+')',styles:{halign:'right'}},{content:t('paid_label')+' ('+curCode+')',styles:{halign:'right'}},{content:t('remaining_label')+' ('+curCode+')',styles:{halign:'right'}}]],
+      body:billRows.length?billRows.map(r=>[{content:r.name},{content:fmt(r.target),styles:{halign:'right'}},{content:fmt(r.paid),styles:{halign:'right',textColor:GREEN_DARK,fontStyle:'bold'}},{content:fmt(r.remaining),styles:{halign:'right',textColor:r.remaining>0?RED_DARK:GREEN_DARK}}]):[[{content:t('pdf_none'),colSpan:4,styles:{halign:'center'}}]],
       styles:tableStyles,headStyles,alternateRowStyles:altRow,bodyStyles:{fillColor:WHITE},showHead:'firstPage',didDrawPage:()=>drawFooter()});
     curY=doc.lastAutoTable.finalY+9;
 
     // ===== RIWAYAT PEMBAYARAN =====
-    sectionTitle('Riwayat pembayaran');
+    sectionTitle(t('pdf_payment_history'));
     const txSorted=[...txData].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
     doc.autoTable({startY:curY,margin:{left:margin,right:margin,top:margin,bottom:margin+8},tableWidth:contentW,
-      head:[[{content:'Tanggal'},{content:'Tagihan'},{content:'Catatan'},{content:'Jumlah ('+curCode+')',styles:{halign:'right'}}]],
+      head:[[{content:t('date')},{content:t('bills_title')},{content:t('note_short')},{content:t('amount')+' ('+curCode+')',styles:{halign:'right'}}]],
       body:txSorted.length?txSorted.map(tx=>{
         const bill=billById(tx.billId);
         return[{content:tx.date+'\n'+tx.time,styles:{fontSize:7.5}},{content:toTitleCase(billLabel(bill))},{content:toTitleCase(tx.note)||'—',styles:{textColor:[130,110,100]}},{content:'-'+fmtTx(tx),styles:{halign:'right',fontStyle:'bold',textColor:RED_DARK}}];
-      }):[[{content:'Tidak ada pembayaran',colSpan:4,styles:{halign:'center'}}]],
+      }):[[{content:t('pdf_no_payments'),colSpan:4,styles:{halign:'center'}}]],
       styles:{...tableStyles,fontSize:8},headStyles,columnStyles:{0:{cellWidth:28},1:{cellWidth:35},2:{cellWidth:'auto'},3:{cellWidth:42,halign:'right'}},
       alternateRowStyles:altRow,bodyStyles:{fillColor:WHITE},showHead:'everyPage',didDrawPage:()=>drawFooter()});
 
   } else {
     // ===== MODE LAPORAN KEUANGAN NORMAL =====
     let totalInc=0,totalExp=0;
-    txData.forEach(tx=>{ const amt=txDisplayAmount(tx); tx.type==='income'?totalInc+=amt:totalExp+=amt; });
+    txData.forEach(tx=>{ if(tx.noBalance) return; const amt=txDisplayAmount(tx); tx.type==='income'?totalInc+=amt:totalExp+=amt; });
     const bal=totalInc-totalExp;
     const cards=[
-      {label:'Saldo',value:fmt(Math.abs(bal)),color:bal>=0?GREEN_DARK:RED_DARK},
-      {label:'Pemasukan',value:fmt(totalInc),color:GREEN_DARK},
-      {label:'Pengeluaran',value:fmt(totalExp),color:RED_DARK},
+      {label:t('total_balance'),value:fmt(Math.abs(bal)),color:bal>=0?GREEN_DARK:RED_DARK},
+      {label:t('income'),value:fmt(totalInc),color:GREEN_DARK},
+      {label:t('expenses'),value:fmt(totalExp),color:RED_DARK},
     ];
     const cardW=(contentW-6)/3,cardH=18;
     cards.forEach((card,i)=>{
@@ -2177,33 +2264,33 @@ function _generatePDF(txList){
       return Object.entries(byCat).sort((a,b)=>b[1].amount-a[1].amount).map(([name,data])=>({name,amount:data.amount}));
     }
 
-    sectionTitle('Pemasukan');
+    curY=pdfNormalCharts(doc,txData,margin,contentW,pageH,curY,drawFooter); sectionTitle(t('pdf_income_breakdown'));
     const incRows=accumByType('income');
     doc.autoTable({startY:curY,margin:{left:margin,right:margin,top:margin,bottom:margin+8},tableWidth:contentW,
-      head:[[{content:'Kategori'},{content:'Jumlah ('+curCode+')',styles:{halign:'right'}}]],
-      body:incRows.length?incRows.map(r=>[{content:r.name},{content:fmt(r.amount),styles:{halign:'right',textColor:GREEN_DARK,fontStyle:'bold'}}]):[[{content:'Tidak ada',colSpan:2,styles:{halign:'center'}}]],
+      head:[[{content:t('category')},{content:t('amount')+' ('+curCode+')',styles:{halign:'right'}}]],
+      body:incRows.length?incRows.map(r=>[{content:r.name},{content:fmt(r.amount),styles:{halign:'right',textColor:GREEN_DARK,fontStyle:'bold'}}]):[[{content:t('pdf_none'),colSpan:2,styles:{halign:'center'}}]],
       styles:tableStyles,headStyles,alternateRowStyles:altRow,bodyStyles:{fillColor:WHITE},showHead:'firstPage',didDrawPage:()=>drawFooter()});
     curY=doc.lastAutoTable.finalY+9;
 
-    sectionTitle('Pengeluaran');
+    sectionTitle(t('pdf_category_breakdown'));
     const expRows=accumByType('expense');
     doc.autoTable({startY:curY,margin:{left:margin,right:margin,top:margin,bottom:margin+8},tableWidth:contentW,
-      head:[[{content:'Kategori'},{content:'Jumlah ('+curCode+')',styles:{halign:'right'}}]],
-      body:expRows.length?expRows.map(r=>[{content:r.name},{content:fmt(r.amount),styles:{halign:'right',textColor:RED_DARK,fontStyle:'bold'}}]):[[{content:'Tidak ada',colSpan:2,styles:{halign:'center'}}]],
+      head:[[{content:t('category')},{content:t('amount')+' ('+curCode+')',styles:{halign:'right'}}]],
+      body:expRows.length?expRows.map(r=>[{content:r.name},{content:fmt(r.amount),styles:{halign:'right',textColor:RED_DARK,fontStyle:'bold'}}]):[[{content:t('pdf_none'),colSpan:2,styles:{halign:'center'}}]],
       styles:tableStyles,headStyles,alternateRowStyles:altRow,bodyStyles:{fillColor:WHITE},showHead:'firstPage',didDrawPage:()=>drawFooter()});
     curY=doc.lastAutoTable.finalY+9;
 
-    sectionTitle('Riwayat transaksi');
+    sectionTitle(t('pdf_transactions'));
     const txSorted=[...txData].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
     doc.autoTable({startY:curY,margin:{left:margin,right:margin,top:margin,bottom:margin+8},tableWidth:contentW,
-      head:[[{content:'Tanggal'},{content:'Kategori'},{content:'Catatan'},{content:'Jumlah ('+curCode+')',styles:{halign:'right'}}]],
+      head:[[{content:t('date')},{content:t('category')},{content:t('note_short')},{content:t('amount')+' ('+curCode+')',styles:{halign:'right'}}]],
       body:txSorted.length?txSorted.map(tx=>{
         const cat=catById(tx.category); const isIn=tx.type==='income';
         const bill=tx.billId?billById(tx.billId):null;
         const noteText=toTitleCase(tx.note)||'—';
-        const noteWithBill=bill?(noteText+'\n(Tagihan: '+toTitleCase(billLabel(bill))+')'):noteText;
+        const noteWithBill=bill?(noteText+'\n('+t('bills_title')+': '+toTitleCase(billLabel(bill))+')'):noteText;
         return[{content:tx.date+'\n'+tx.time,styles:{fontSize:7.5}},{content:catLabel(cat)},{content:noteWithBill,styles:{textColor:[130,110,100]}},{content:(isIn?'+':'-')+fmtTx(tx),styles:{halign:'right',fontStyle:'bold',textColor:isIn?GREEN_DARK:RED_DARK}}];
-      }):[[{content:'Tidak ada transaksi',colSpan:4,styles:{halign:'center'}}]],
+      }):[[{content:t('pdf_no_tx'),colSpan:4,styles:{halign:'center'}}]],
       styles:{...tableStyles,fontSize:8},headStyles,columnStyles:{0:{cellWidth:28},1:{cellWidth:35},2:{cellWidth:'auto'},3:{cellWidth:42,halign:'right'}},
       alternateRowStyles:altRow,bodyStyles:{fillColor:WHITE},showHead:'everyPage',didDrawPage:()=>drawFooter()});
   }
@@ -2212,7 +2299,7 @@ function _generatePDF(txList){
   for(let p=1;p<=totalPages;p++){
     doc.setPage(p); doc.setFontSize(7); doc.setFont('helvetica','normal'); doc.setTextColor(...CHOC_LIGHT);
     doc.text('YourBudget | Powered by IMFOO OFFICIAL',margin,pageH-6);
-    doc.text('Hal '+p+' dari '+totalPages,pageW-margin,pageH-6,{align:'right'});
+    doc.text(t('pdf_page')+' '+p+' '+t('pdf_of')+' '+totalPages,pageW-margin,pageH-6,{align:'right'});
     doc.setDrawColor(...CHOC_LINE); doc.setLineWidth(0.2); doc.line(margin,pageH-10,pageW-margin,pageH-10);
   }
   doc.save('YourBudget-'+(isBillOnlyMode?'Tagihan-':'')+getFilterLabel().replace(/\s/g,'-')+'-'+now.toISOString().slice(0,10)+'.pdf');
@@ -2223,8 +2310,8 @@ function _generatePDF(txList){
 // =============================================================================
 const CONV_POPULAR=['USD','IDR','EUR','GBP','JPY','SGD','MYR','AUD','CNY','THB','SAR','AED','KRW','HKD','INR','CAD','CHF','NZD','BRL','TRY'];
 let convFromCur='USD', convToCur='IDR';
-function buildConvOptions(){
-  const allCodes=[...new Set([...CONV_POPULAR,...Object.keys(EXCHANGE_RATES)])].sort();
+function buildConvOptions(){ buildCurrencySelect();
+  const allCodes=[...new Set([...CONV_POPULAR,...Object.keys(EXCHANGE_RATES)])].sort(function(a,b){return currencyCountryName(a).localeCompare(currencyCountryName(b),activeLang);});
   const mkOpts=sel=>allCodes.map(c=>`<option value="${c}" ${c===sel?'selected':''}>${currencyCountryLabel(c)}</option>`).join('');
   $('convFromCur').innerHTML=mkOpts(convFromCur); $('convToCur').innerHTML=mkOpts(convToCur);
 }
@@ -2267,7 +2354,7 @@ function renderQuickAmounts(){
 // =============================================================================
 // APP LOCK (PIN)
 // =============================================================================
-const LOCK_KEY='yourbudget_lock_v1';
+const LOCK_KEY='yourbudget_lock_v1_demo';
 let lockState={enabled:false,method:'pin',pinHash:'',pinLength:4};
 async function sha256(str){
   const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));
@@ -2397,17 +2484,786 @@ function renderAll(){
 // =============================================================================
 // INIT
 // =============================================================================
+let PDF_MODE=false, currentView='home', donutType='expense';
+function billTarget(b){ return (b.targetCurrency&&b.targetAmount>0)?convertToDisplay(b.targetAmount,b.targetCurrency):convertToDisplay(b.targetUSD,'USD'); }
+function catLimitDisp(c){ return (c.limitCurrency&&c.limitAmount>0)?convertToDisplay(c.limitAmount,c.limitCurrency):convertToDisplay(c.budgetLimit||0,'USD'); }
+function updateFab(name){ currentView=name; var f=$('fabAdd'); if(f) f.style.display=(name==='home'||name==='bills')?'flex':'none'; }
+document.querySelectorAll('#donutTypeChips .chip').forEach(function(ch){
+  ch.addEventListener('click',function(){
+    donutType=ch.dataset.dt;
+    document.querySelectorAll('#donutTypeChips .chip').forEach(function(c){ c.classList.toggle('active',c===ch); });
+    renderDonut();
+  });
+});
+$('btnBackup').addEventListener('click',function(){
+  var data={app:'YourBudget',version:1,exportedAt:new Date().toISOString(),state:state};
+  var blob=new Blob([JSON.stringify(data)],{type:'application/json'});
+  var url=URL.createObjectURL(blob); var a=document.createElement('a');
+  a.href=url; a.download='YourBudget-Backup-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  showToast(t('backup_done'));
+});
+$('btnRestore').addEventListener('click',function(){ $('restoreFile').click(); });
+$('restoreFile').addEventListener('change',function(e){
+  var file=e.target.files[0]; if(!file) return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    try{
+      var d=JSON.parse(rd.result); var s=(d&&d.app==='YourBudget')?d.state:null;
+      if(!s||!Array.isArray(s.transactions)||!Array.isArray(s.categories)) throw new Error('bad');
+      if(!confirm(t('restore_confirm'))) return;
+      window.__restoring=true;
+      localStorage.setItem(STORAGE_KEY,JSON.stringify(s));
+      location.reload();
+    }catch(err){ window.__restoring=false; showToast(t('restore_invalid')); }
+  };
+  rd.readAsText(file); e.target.value='';
+});
+function currencyCountryName(code){ var e=CURRENCY_COUNTRY[code]; return e?(activeLang==='id'?e[1]:e[0]):code; }
+function currencyCountryLabel(code){
+  var sym=CUR_SYMBOL[code]; var symPart=sym?' ('+sym.trim()+')':'';
+  var e=CURRENCY_COUNTRY[code];
+  return e?(currencyCountryName(code)+'  —  '+code+symPart):(code+symPart);
+}
+function buildCurrencySelect(){
+  var s=$('currencySelect'); if(!s) return;
+  var cur=state.settings.currency;
+  var codes=['USD','IDR','EUR','GBP','JPY','SGD','MYR','AUD','CNY','THB'].sort(function(a,b){return currencyCountryName(a).localeCompare(currencyCountryName(b),activeLang);});
+  s.innerHTML=codes.map(function(c){ return '<option value="'+c+'">'+currencyCountryLabel(c)+'</option>'; }).join('');
+  s.value=cur;
+}
+var RN={en:'Category renamed',id:'Nama kategori diubah',ru:'Категория переименована',de:'Kategorie umbenannt',fr:'Catégorie renommée',ar:'تمت إعادة تسمية الفئة'};
+Object.keys(RN).forEach(function(l){ I18N[l].toast_cat_renamed=RN[l]; });
+function renderCatManageList(){
+  var esc=function(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); };
+  var el=$('catManageList');
+  el.innerHTML=state.categories.map(function(c){
+    return '<div class="cat-manage-row"><span class="dot" style="background:'+c.color+'"></span><input type="text" class="cat-name-input" data-cid="'+c.id+'" value="'+esc(catLabel(c))+'" style="flex:1;min-width:0;padding:6px 8px;font-size:13px;"><button class="tx-del" data-cid-del="'+c.id+'">✕</button></div>';
+  }).join('');
+  el.querySelectorAll('.cat-name-input').forEach(function(inp){
+    inp.addEventListener('change',function(){
+      var cat=catById(inp.dataset.cid); if(!cat) return;
+      var name=inp.value.trim();
+      if(!name){ showToast(t('toast_enter_name')); renderCatManageList(); return; }
+      if(name===catLabel(cat)) return;
+      var dup=state.categories.some(function(o){ return o.id!==cat.id&&catLabel(o).toLowerCase()===name.toLowerCase(); });
+      if(dup){ showToast(t('toast_exists')); renderCatManageList(); return; }
+      delete cat.key; cat.renamed=true; cat.name=name;
+      var nm={}; nm[activeLang]=name; cat.names=nm; cat.sourceLang=activeLang;
+      renderAll(); showToast(t('toast_cat_renamed'));
+      translateAllLangs(name,activeLang).then(function(map){ cat.names=map; saveData(); renderAll(); });
+    });
+  });
+  el.querySelectorAll('[data-cid-del]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      state.categories=state.categories.filter(function(c){ return c.id!==btn.dataset.cidDel; });
+      renderAll();
+    });
+  });
+}
+var SK=['nav_bills','bills_title','bills_empty_html','type_bill','type_saving','saving_include','saving_include_hint','saving_name','saving_target','add_saving_sheet','saving_default_desc','saving_total','saving_saved','saved_label','record_deposit','saving_incl','saving_excl','link_to_bill_optional'];
+var SV={
+en:["Plans","Bills & Savings","Nothing here yet.<br>Tap the <b>+</b> button to add a bill or savings.","Bill","Savings","Include in total balance","On: deposits still count in your total balance. Off: deposits are subtracted from it.","Savings name","Savings target","Add Savings","Savings","Savings target","Saved","Saved","+ Deposit","In balance","Outside balance","Add to a bill or savings (optional)"],
+id:["Rencana","Tagihan & Tabungan","Belum ada data.<br>Ketuk tombol <b>+</b> untuk menambah tagihan atau tabungan.","Tagihan","Tabungan","Masukkan ke saldo total","Aktif: setoran tetap dihitung di saldo total. Nonaktif: setoran mengurangi saldo total.","Nama tabungan","Target tabungan","Tambah Tabungan","Tabungan","Target Tabungan","Terkumpul","Terkumpul","+ Setor","Masuk saldo","Di luar saldo","Masukkan ke tagihan / tabungan (opsional)"],
+de:["Planung","Rechnungen & Sparen","Noch nichts vorhanden.<br>Tippe auf <b>+</b>, um eine Rechnung oder ein Sparziel hinzuzufügen.","Rechnung","Sparen","In Gesamtsaldo einbeziehen","An: Einzahlungen zählen weiter zum Gesamtsaldo. Aus: Sie werden davon abgezogen.","Name des Sparziels","Sparziel","Sparziel hinzufügen","Sparen","Sparziel gesamt","Gespart","Gespart","+ Einzahlen","Im Saldo","Außerhalb des Saldos","Rechnung oder Sparziel zuordnen (optional)"],
+fr:["Plans","Factures et épargne","Rien pour l'instant.<br>Appuyez sur <b>+</b> pour ajouter une facture ou une épargne.","Facture","Épargne","Inclure dans le solde total","Activé : les versements restent comptés dans le solde total. Désactivé : ils sont déduits.","Nom de l'épargne","Objectif d'épargne","Ajouter une épargne","Épargne","Objectif d'épargne","Épargné","Épargné","+ Verser","Dans le solde","Hors solde","Associer à une facture ou une épargne (facultatif)"],
+ru:["Планы","Счета и накопления","Пока пусто.<br>Нажмите <b>+</b>, чтобы добавить счёт или накопления.","Счёт","Накопления","Учитывать в общем балансе","Вкл: взносы остаются в общем балансе. Выкл: взносы вычитаются из него.","Название накопления","Цель накопления","Добавить накопление","Накопления","Цель накоплений","Накоплено","Накоплено","+ Внести","В балансе","Вне баланса","Привязать к счёту или накоплению (необязательно)"],
+ar:["الخطط","الفواتير والمدخرات","لا شيء بعد.<br>اضغط على <b>+</b> لإضافة فاتورة أو مدخرات.","فاتورة","مدخرات","تضمين في الرصيد الإجمالي","مفعّل: تبقى الإيداعات ضمن الرصيد الإجمالي. معطّل: تُخصم منه.","اسم المدخرات","هدف المدخرات","إضافة مدخرات","مدخرات","إجمالي أهداف المدخرات","المدّخر","المدّخر","+ إيداع","ضمن الرصيد","خارج الرصيد","ربط بفاتورة أو مدخرات (اختياري)"]
+};
+Object.keys(SV).forEach(function(l){ SV[l].forEach(function(v,i){ I18N[l][SK[i]]=v; }); });
+
+var billFormType='bill', savingInclude=true, billsFilter='all', lastEditId=null;
+function billType(b){ return b.type||'bill'; }
+function tgtOf(b){ return (typeof billTarget==='function')?billTarget(b):convertToDisplay(b.targetUSD,'USD'); }
+function isSavingKept(tx){
+  if(tx.type!=='expense'||!tx.billId) return false;
+  var b=billById(tx.billId);
+  return !!b&&billType(b)==='saving'&&b.includeInBalance!==false;
+}
+function includedSavingsDeposits(){
+  var s=0; state.transactions.forEach(function(tx){ if(isSavingKept(tx)) s+=txDisplayAmount(tx); }); return s;
+}
+function setSavingInclude(v){ savingInclude=!!v; $('savingIncludeSwitch').classList.toggle('on',savingInclude); }
+function setBillFormType(tp){
+  billFormType=tp; var sv=(tp==='saving');
+  $('billTypeBill').className='type-btn'+(sv?'':' on-out');
+  $('billTypeSaving').className='type-btn'+(sv?' on-in':'');
+  $('savingOpts').style.display=sv?'':'none';
+  var lb=$('addBillOverlay').querySelectorAll('.field > label');
+  if(lb[0]){ lb[0].dataset.i18n=sv?'saving_name':'bill_name'; lb[0].textContent=t(lb[0].dataset.i18n); }
+  if(lb[1]){ lb[1].dataset.i18n=sv?'saving_target':'bill_target'; lb[1].textContent=t(lb[1].dataset.i18n); }
+  if(!editingBillId){ var h=$('billSheetTitle'); h.dataset.i18n=sv?'add_saving_sheet':'add_bill_sheet'; h.textContent=t(h.dataset.i18n); }
+}
+$('billTypeBill').addEventListener('click',function(){ setBillFormType('bill'); });
+$('billTypeSaving').addEventListener('click',function(){ setBillFormType('saving'); });
+$('savingIncludeSwitch').addEventListener('click',function(){ setSavingInclude(!savingInclude); });
+$('addBillBtn').addEventListener('click',function(){ lastEditId=null; setBillFormType(billsFilter==='saving'?'saving':'bill'); setSavingInclude(true); });
+$('btnSaveBill').addEventListener('click',function(){
+  var eid=lastEditId, ty=billFormType, inc=savingInclude;
+  setTimeout(function(){
+    var b=null;
+    if(eid) b=billById(eid);
+    else { var last=state.bills[state.bills.length-1]; if(last&&!last.type&&last.createdAt&&(Date.now()-new Date(last.createdAt).getTime())<3000) b=last; }
+    if(!b) return;
+    b.type=ty; b.includeInBalance=(ty==='saving')?inc:true;
+    saveData(); renderBillsView(); renderAll();
+  },0);
+});
+var _oeb=openEditBill;
+openEditBill=function(id){
+  lastEditId=id; _oeb(id);
+  var b=billById(id); if(b){ setBillFormType(billType(b)); setSavingInclude(b.includeInBalance!==false); }
+};
+var _ubl=updateBillLinkRow;
+updateBillLinkRow=function(){
+  _ubl();
+  document.querySelectorAll('#billLinkSelect option[value]').forEach(function(o){
+    if(!o.value) return; var b=billById(o.value);
+    if(b&&billType(b)==='saving') o.textContent=o.textContent+' ('+t('type_saving')+')';
+  });
+};
+document.querySelectorAll('#billsFilterChips .chip').forEach(function(ch){
+  ch.addEventListener('click',function(){ billsFilter=ch.dataset.bf; renderBillsView(); });
+});
+function renderBillsView(){
+  var listEl=$('billsList'), emptyEl=$('billsEmpty');
+  document.querySelectorAll('#billsFilterChips .chip').forEach(function(c){ c.classList.toggle('active',c.dataset.bf===billsFilter); });
+  var bills=state.bills.filter(function(b){ return billType(b)==='bill'; });
+  var sav=state.bills.filter(function(b){ return billType(b)==='saving'; });
+  var sum=function(arr,fn){ return arr.reduce(function(s,b){ return s+fn(b); },0); };
+  $('billsTotalAmt').textContent=fmt(sum(bills,tgtOf));
+  $('billsPaidAmt').textContent=fmt(sum(bills,function(b){ return getBillPaid(b.id); }));
+  $('billsSummaryRow').style.display=(billsFilter==='saving')?'none':'flex';
+  $('savingsSummaryCard').style.display=(sav.length&&billsFilter!=='bill')?'':'none';
+  $('savTotalAmt').textContent=fmt(sum(sav,tgtOf));
+  $('savPaidAmt').textContent=fmt(sum(sav,function(b){ return getBillPaid(b.id); }));
+  var items=state.bills.filter(function(b){ return billsFilter==='all'||billType(b)===billsFilter; });
+  if(!items.length){ listEl.innerHTML=''; emptyEl.style.display=''; return; }
+  emptyEl.style.display='none';
+  listEl.innerHTML=items.map(function(b){
+    var isSav=(billType(b)==='saving');
+    var target=tgtOf(b), paid=getBillPaid(b.id);
+    var pct=target>0?Math.min(100,(paid/target)*100):0, over=paid>target, dang=over&&!isSav;
+    var barColor=dang?'var(--danger)':(pct>=100?'#B87333':(pct>60?'#C4892A':'var(--grad-2)'));
+    var rel=state.transactions.filter(function(tx){ return tx.type==='expense'&&tx.billId===b.id; })
+      .sort(function(a,z){ return (z.date+z.time).localeCompare(a.date+a.time); }).slice(0,3);
+    var rows=rel.map(function(tx){
+      return '<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:11px;"><span style="color:var(--ink-soft);">'+tx.date+' · '+(tx.note?toTitleCase(tx.note):catLabel(catById(tx.category)))+'</span><span style="color:'+(isSav?'var(--ink)':'var(--danger)')+';font-family:var(--num-font);font-weight:600;">'+(isSav?'+':'-')+fmtTx(tx)+'</span></div>';
+    }).join('');
+    var badge=isSav?' <span class="bill-badge">'+t(b.includeInBalance===false?'saving_excl':'saving_incl')+'</span>':'';
+    var meta=(b.desc?toTitleCase(b.desc):t(isSav?'saving_default_desc':'bill_default_desc'))+' · '+t('target_label')+': '+fmt(target);
+    return '<div class="bill-card"><div class="bill-header"><div class="bill-icon" style="background:'+b.color+';">'+billLabel(b).charAt(0).toUpperCase()+'</div><div class="bill-info"><div class="name">'+billLabel(b)+badge+'</div><div class="meta">'+meta+'</div></div><div style="font-size:11px;font-family:var(--num-font);font-weight:700;color:'+(dang?'var(--danger)':'var(--grad-2)')+';">'+Math.round(pct)+'%</div></div>'
+      +'<div class="bill-progress-wrap"><div class="bill-progress-bar" style="width:'+pct+'%;background:'+barColor+';"></div></div>'
+      +'<div class="bill-amounts"><span>'+t(isSav?'saved_label':'paid_label')+': <span class="paid">'+fmt(paid)+'</span></span><span class="'+(dang?'over':'')+'">'+(over?t('over_label')+' '+fmt(paid-target):t('remaining_label')+' '+fmt(Math.max(0,target-paid)))+'</span></div>'
+      +(rel.length?'<div style="margin-top:8px;">'+rows+'</div>':'')
+      +adjRows(b)
+      +'<div class="bill-actions"><button class="bill-btn" onclick="openAddExpenseForBill(\''+b.id+'\')">'+t(isSav?'record_deposit':'record_payment')+'</button><button class="bill-btn" onclick="openAdjust(\''+b.id+'\')">'+t('adj_btn')+'</button><button class="bill-btn" onclick="openEditBill(\''+b.id+'\')">'+t('edit')+'</button><button class="bill-btn danger" onclick="deleteBill(\''+b.id+'\')">✕</button></div></div>';
+  }).join('');
+}
+var TT={en:'Color theme',id:'Tema warna',de:'Farbthema',fr:'Thème de couleur',ru:'Цветовая тема',ar:'لون التطبيق'};
+Object.keys(TT).forEach(function(l){ I18N[l].theme_title=TT[l]; });
+var THEMES=[
+ {id:'brown',h:26,s:40,ns:22,L:[20,29,40],n:['Brown','Coklat','Braun','Marron','Коричневый','بني']},
+ {id:'black',h:0,s:0,ns:0,L:[4,12,28],n:['Black','Hitam','Schwarz','Noir','Чёрный','أسود']},
+ {id:'grey',h:215,s:8,ns:5,L:[24,38,52],n:['Grey','Abu-abu','Grau','Gris','Серый','رمادي']},
+ {id:'blue',h:212,s:34,ns:10,L:[24,36,48],n:['Blue','Biru','Blau','Bleu','Синий','أزرق']},
+ {id:'red',h:352,s:34,ns:9,L:[28,38,50],n:['Red','Merah','Rot','Rouge','Красный','أحمر']},
+ {id:'green',h:150,s:24,ns:8,L:[22,32,42],n:['Green','Hijau','Grün','Vert','Зелёный','أخضر']},
+ {id:'purple',h:268,s:24,ns:8,L:[28,38,50],n:['Purple','Ungu','Lila','Violet','Фиолетовый','بنفسجي']},
+ {id:'orange',h:28,s:48,ns:10,L:[34,44,54],n:['Orange','Oranye','Orange','Orange','Оранжевый','برتقالي']},
+ {id:'pink',h:340,s:34,ns:9,L:[40,52,64],n:['Pink','Pink','Rosa','Rose','Розовый','وردي']},
+ {id:'teal',h:178,s:32,ns:9,L:[22,32,42],n:['Teal','Tosca','Türkis','Turquoise','Бирюзовый','فيروزي']}
+];
+var SHADE_W=[['Deep','Standard','Light'],['Pekat','Normal','Muda'],['Dunkel','Standard','Hell'],['Foncé','Standard','Clair'],['Тёмный','Стандарт','Светлый'],['داكن','عادي','فاتح']];
+function hsl(h,s,l){ return 'hsl('+h+','+Math.round(s)+'%,'+Math.round(l)+'%)'; }
+function curTheme(){
+  var fid=state.settings.themeFamily||'brown';
+  var si=(state.settings.themeShade==null)?1:state.settings.themeShade;
+  var fam=THEMES.filter(function(f){ return f.id===fid; })[0]||THEMES[0];
+  return {fam:fam,si:si};
+}
+function applyTheme(){
+  var ct=curTheme(), fam=ct.fam, L=fam.L[ct.si]||fam.L[1];
+  var h=fam.h, s=fam.s, ns=fam.ns, css='';
+  var isDefault=(fam.id==='brown'&&ct.si===1);
+  var g2=hsl(h,s,L);
+  if(!isDefault){
+    css+=':root{--bar-out:'+((L<=20)?hsl(h,s,58):hsl(h,s,Math.max(10,L-16)))+';--bg:'+hsl(h,ns,97)+';--ink:'+hsl(h,ns?ns+8:0,8)+';--ink-soft:'+hsl(h,ns,28)+';--ink-faint:'+hsl(h,ns*0.6,52)+';--line:'+hsl(h,ns,91)+';--grad-1:'+hsl(h,s*0.85,Math.min(L+18,72))+';--grad-2:'+g2+';--gold:'+hsl(h,s*0.4,66)+';--gold-soft:'+hsl(h,ns,94)+';--primary-tint:'+hsl(h,ns+4,94)+';}';
+    css+='body{background:'+hsl(h,ns,88)+';}';
+  }
+  var dsat=(fam.id==='brown')?0:s*0.75;
+  var d2=Math.max(24,Math.min(60,24+L*0.75)), d1=Math.max(10,d2-16);
+  css+='body.dark{--bar-out:'+hsl(h,dsat,Math.min(78,d2+26))+';--bg:#0E0E10;--card:#1A1A1D;--ink:#F4F4F5;--ink-soft:#B4B4BB;--ink-faint:#7C7C84;--line:#2B2B30;--gold:#8E8E96;--gold-soft:#25252A;--primary-tint:#202024;--danger:#BDBDC4;--danger-tint:#232327;--shadow:0 4px 18px rgba(0,0,0,0.5);--grad-1:'+hsl(h,dsat,d1)+';--grad-2:'+hsl(h,dsat,d2)+';}';
+  css+='body.dark{background:#08080A;}';
+  var el=document.getElementById('themeStyle');
+  if(!el){ el=document.createElement('style'); el.id='themeStyle'; document.head.appendChild(el); }
+  el.textContent=css;
+  var m=document.querySelector('meta[name="theme-color"]');
+  if(m) m.setAttribute('content',state.settings.darkMode?'#0E0E10':(isDefault?'#66462C':g2));
+}
+function renderThemePicker(){
+  var fw=document.getElementById('themeFamilies'), sw=document.getElementById('themeShades'); if(!fw||!sw) return;
+  var li=Math.max(0,['en','id','de','fr','ru','ar'].indexOf(activeLang));
+  var ct=curTheme(), fam=ct.fam;
+  fw.innerHTML=THEMES.map(function(f){
+    var col=(f.id==='brown')?'#66462C':hsl(f.h,f.s,f.L[1]);
+    return '<div class="swatch'+(f.id===fam.id?' selected':'')+'" data-fid="'+f.id+'" title="'+f.n[li]+'" style="background:'+col+';width:28px;height:28px;"></div>';
+  }).join('');
+  sw.innerHTML=[0,1,2].map(function(i){
+    var col=(fam.id==='brown'&&i===1)?'#66462C':hsl(fam.h,fam.s,fam.L[i]);
+    var w=SHADE_W[li][i], nm=fam.n[li];
+    var lab=(i===1)?nm:(li===0?(w+' '+nm):(li===1?(nm+' '+w.toLowerCase()):(nm+' '+w)));
+    return '<div class="chip'+(i===ct.si?' active':'')+'" data-si="'+i+'"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:'+col+';margin-right:6px;"></span>'+lab+'</div>';
+  }).join('');
+  fw.querySelectorAll('.swatch').forEach(function(x){
+    x.addEventListener('click',function(){ state.settings.themeFamily=x.dataset.fid; state.settings.themeShade=1; saveData(); applyTheme(); renderThemePicker(); });
+  });
+  sw.querySelectorAll('.chip').forEach(function(x){
+    x.addEventListener('click',function(){ state.settings.themeShade=parseInt(x.dataset.si,10); saveData(); applyTheme(); renderThemePicker(); });
+  });
+}
+var _adm=applyDarkMode;
+applyDarkMode=function(){ _adm(); applyTheme(); };
+var _ra=renderAll;
+renderAll=function(){ _ra(); renderThemePicker(); };
+/* ===== iPhone: tombol koma di keypad dianggap titik desimal untuk mata uang berformat 1,000.00 ===== */
+document.addEventListener('input',function(e){ window.__lk=(e&&e.data)?e.data:null; },true);
+var _fat=formatAmountTyping;
+formatAmountTyping=function(raw,cur){
+  var k=window.__lk; window.__lk=null;
+  var sep=getCurrencySep(cur);
+  if(k===','&&sep.thousand===','){ var s=String(raw), i=s.lastIndexOf(','); if(i>=0) raw=s.slice(0,i)+'.'+s.slice(i+1); }
+  return _fat(raw,cur);
+};
+
+/* ===== Palet kategori: 50 warna per keluarga ===== */
+var PT={en:'Category color palette',id:'Palet warna kategori',de:'Farbpalette der Kategorien',fr:'Palette de couleurs des catégories',ru:'Палитра категорий',ar:'لوحة ألوان الفئات'};
+Object.keys(PT).forEach(function(l){ I18N[l].palette_title=PT[l]; });
+function hslHex(h,s,l){ s/=100; l/=100; var a=s*Math.min(l,1-l); var f=function(n){ var k=(n+h/30)%12; var c=l-a*Math.max(Math.min(k-3,9-k,1),-1); return Math.round(255*c).toString(16).padStart(2,'0'); }; return '#'+f(0)+f(8)+f(4); }
+function genPal(h,s,l0,l1){ var o=[]; for(var i=0;i<50;i++){ var L=l0+i*((l1-l0)/49); var hh=(h+((i%5)-2)*3+360)%360; var ss=s===0?0:Math.max(10,Math.min(100,s+((i%3)-1)*8)); o.push(hslHex(hh,ss,L)); } return o; }
+var PAL_DEF=[{id:'brown',n:['Brown','Coklat']},{id:'red',n:['Red','Merah'],h:0,s:70},{id:'green',n:['Green','Hijau'],h:130,s:50},{id:'blue',n:['Blue','Biru'],h:215,s:70},{id:'yellow',n:['Yellow','Kuning'],h:48,s:92},{id:'black',n:['Black','Hitam'],h:0,s:0,l0:6,l1:80},{id:'purple',n:['Purple','Ungu'],h:275,s:50},{id:'orange',n:['Orange','Oranye'],h:25,s:88},{id:'pink',n:['Pink','Pink'],h:330,s:70},{id:'teal',n:['Teal','Tosca'],h:175,s:55}];
+var PAL_SW={brown:'#7A5238',red:'#9C5A5E',green:'#5F7D6A',blue:'#5C7390',yellow:'#BFA76A',black:'#2E2A28',purple:'#7B6A8E',orange:'#B47D52',pink:'#B2808F',teal:'#5E8584'};
+var PALS={};
+PAL_DEF.forEach(function(f){ PALS[f.id]=(f.id==='brown')?PALETTE:genPal(f.h,f.s,f.l0||18,f.l1||82); });
+function activePalette(){ return PALS[state.settings.palette]||PALS.brown; }
+function getAvailableColors(){ var used=getUsedColors(); return activePalette().filter(function(c){ return !used.has(c); }); }
+function setPalette(fid){
+  var oldP=activePalette(), newP=PALS[fid];
+  var map=function(c){ var i=oldP.indexOf(c); if(i<0){ for(var k in PALS){ i=PALS[k].indexOf(c); if(i>=0) break; } } return i>=0?newP[i]:null; };
+  state.settings.palette=fid;
+  var used=new Set();
+  state.categories.concat(state.bills).forEach(function(o){
+    var n=map(o.color);
+    if(!n||used.has(n)){ n=newP.filter(function(c){ return !used.has(c); })[0]; }
+    o.color=n; used.add(n);
+  });
+  saveData(); renderAll(); renderBillsView();
+}
+function renderPalettePicker(){
+  var el=document.getElementById('paletteFamilies'); if(!el) return;
+  var cur=state.settings.palette||'brown', id=(activeLang==='id')?1:0;
+  el.innerHTML=PAL_DEF.map(function(f){
+    return '<div class="swatch'+(f.id===cur?' selected':'')+'" data-pal="'+f.id+'" title="'+f.n[id]+'" style="background:'+PAL_SW[f.id]+';width:28px;height:28px;"></div>';
+  }).join('');
+  el.querySelectorAll('.swatch').forEach(function(x){ x.addEventListener('click',function(){ setPalette(x.dataset.pal); }); });
+}
+var _ra2=renderAll;
+renderAll=function(){ _ra2(); renderPalettePicker(); };
+
+/* ===== Data & diagram untuk PDF/Excel ===== */
+var CHF='Manrope, Inter, Arial, sans-serif';
+function exportAgg(list){
+  var by={income:{},expense:{}}, tot={income:0,expense:0}, months={};
+  list.forEach(function(tx){
+    if(tx.noBalance) return;
+    var amt=txDisplayAmount(tx), cat=catById(tx.category), name=catLabel(cat);
+    var o=by[tx.type][name]||(by[tx.type][name]={label:name,value:0,color:cat?cat.color:'#8B4513'});
+    o.value+=amt; tot[tx.type]+=amt;
+    var d=parseLocalDate(tx.date), k=d.getFullYear()*100+d.getMonth();
+    var m=months[k]||(months[k]={k:k,y:d.getFullYear(),m:d.getMonth(),inc:0,exp:0});
+    if(tx.type==='income') m.inc+=amt; else m.exp+=amt;
+  });
+  var desc=function(a,b){ return b.value-a.value; };
+  return {income:Object.values(by.income).sort(desc),expense:Object.values(by.expense).sort(desc),tot:tot,months:Object.values(months).sort(function(a,b){ return a.k-b.k; }).slice(-12)};
+}
+function mkCv(w,h){ var c=document.createElement('canvas'); c.width=w*2; c.height=h*2; var x=c.getContext('2d'); x.scale(2,2); x.fillStyle='#FFFFFF'; x.fillRect(0,0,w,h); return {c:c,x:x}; }
+function chartDonut(list,title){
+  var W=640,H=380,o=mkCv(W,H),x=o.x;
+  x.fillStyle='#4A2E1B'; x.font='700 22px '+CHF; x.fillText(title,24,38);
+  var tot=list.reduce(function(s,e){ return s+e.value; },0);
+  if(!tot){ x.fillStyle='#A68A78'; x.font='500 18px '+CHF; x.fillText('—',24,90); return o.c.toDataURL('image/png'); }
+  var items=list.slice(0,7);
+  if(list.length>7){ items.push({label:'…',value:list.slice(7).reduce(function(s,e){ return s+e.value; },0),color:'#BBBBBB'}); }
+  var cx=170,cy=222,R=125,r=72,a0=-Math.PI/2;
+  items.forEach(function(e){
+    var a1=a0+(e.value/tot)*Math.PI*2;
+    x.beginPath(); x.arc(cx,cy,R,a0,a1); x.arc(cx,cy,r,a1,a0,true); x.closePath();
+    x.fillStyle=e.color; x.fill(); x.strokeStyle='#FFFFFF'; x.lineWidth=2; x.stroke(); a0=a1;
+  });
+  x.fillStyle='#1C0E07'; x.textAlign='center'; x.font='700 17px '+CHF; x.fillText(fmtShort(tot),cx,cy+6); x.textAlign='left';
+  items.forEach(function(e,i){
+    var y=84+i*36;
+    x.fillStyle=e.color; x.fillRect(330,y-12,16,16);
+    x.fillStyle='#1C0E07'; x.font='500 16px '+CHF; x.fillText(e.label.length>16?e.label.slice(0,15)+'…':e.label,356,y+1);
+    x.fillStyle='#8C7361'; x.textAlign='right'; x.fillText(Math.round(e.value/tot*100)+'%',616,y+1); x.textAlign='left';
+  });
+  return o.c.toDataURL('image/png');
+}
+function chartBars(months,title){
+  var W=900,H=340,o=mkCv(W,H),x=o.x;
+  x.fillStyle='#4A2E1B'; x.font='700 22px '+CHF; x.fillText(title,24,38);
+  x.fillStyle='#1A6B4A'; x.fillRect(560,24,14,14); x.fillStyle='#1C0E07'; x.font='500 15px '+CHF; x.fillText(t('income'),580,36);
+  x.fillStyle='#A11A15'; x.fillRect(710,24,14,14); x.fillStyle='#1C0E07'; x.fillText(t('expenses'),730,36);
+  var L=74,T=64,B=H-44,Rr=W-24, max=Math.max.apply(null,[1].concat(months.map(function(m){ return Math.max(m.inc,m.exp); })));
+  for(var i=0;i<=4;i++){
+    var y=B-(B-T)*i/4; x.strokeStyle='#EFE9DE'; x.lineWidth=1; x.beginPath(); x.moveTo(L,y); x.lineTo(Rr,y); x.stroke();
+    x.fillStyle='#8C7361'; x.font='500 13px '+CHF; x.textAlign='right'; x.fillText(fmtShort(max*i/4),L-8,y+4);
+  }
+  x.textAlign='center';
+  var gw=(Rr-L)/months.length, bw=Math.min(34,gw/3);
+  months.forEach(function(m,i){
+    var cx=L+gw*i+gw/2, h1=(B-T)*m.inc/max, h2=(B-T)*m.exp/max;
+    x.fillStyle='#1A6B4A'; x.fillRect(cx-bw-2,B-h1,bw,h1);
+    x.fillStyle='#A11A15'; x.fillRect(cx+2,B-h2,bw,h2);
+    x.fillStyle='#5C4033'; x.font='500 14px '+CHF;
+    x.fillText(new Date(m.y,m.m,1).toLocaleString(LOCALE_MAP[activeLang]||'en-US',{month:'short',year:'2-digit'}),cx,B+24);
+  });
+  return o.c.toDataURL('image/png');
+}
+function chartBillBars(rows,title){
+  var W=900,H=80+rows.length*46,o=mkCv(W,H),x=o.x;
+  x.fillStyle='#4A2E1B'; x.font='700 22px '+CHF; x.fillText(title,24,38);
+  rows.forEach(function(b,i){
+    var y=70+i*46, pct=b.target>0?Math.min(1,b.paid/b.target):0;
+    x.fillStyle='#1C0E07'; x.font='600 16px '+CHF; x.textAlign='left';
+    x.fillText(b.label.length>22?b.label.slice(0,21)+'…':b.label,24,y+16);
+    x.fillStyle='#EFE9DE'; x.fillRect(250,y,540,22);
+    x.fillStyle=b.color; x.fillRect(250,y,540*pct,22);
+    x.fillStyle='#5C4033'; x.font='700 15px '+CHF; x.textAlign='right'; x.fillText(Math.round(pct*100)+'%',880,y+17);
+  });
+  return {url:o.c.toDataURL('image/png'),w:W,h:H};
+}
+function pdfNormalCharts(doc,list,margin,contentW,pageH,curY,drawFooter){
+  if(!list.length) return curY;
+  var a=exportAgg(list), cw=contentW, ch=cw*520/900;
+  if(curY+ch+10>pageH-16){ doc.addPage(); drawFooter(); curY=margin; }
+  doc.addImage(chartPie3D(a,t('pdf_balance_pie')),'PNG',margin,curY,cw,ch);
+  curY+=ch+6;
+  if(a.months.length>1){
+    var bh=contentW*340/900;
+    if(curY+bh+10>pageH-16){ doc.addPage(); drawFooter(); curY=margin; }
+    doc.addImage(chartBars(a.months,t('income')+' / '+t('expenses')),'PNG',margin,curY,contentW,bh);
+    curY+=bh+6;
+  }
+  return curY+3;
+}
+function pdfBillCharts(doc,bills,list,margin,contentW,pageH,curY,drawFooter){
+  if(!bills.length) return curY;
+  var rows=bills.map(function(b){
+    return {label:billLabel(b),color:b.color,target:(typeof tgtOf==='function')?tgtOf(b):convertToDisplay(b.targetUSD,'USD'),paid:Math.max(0,list.filter(function(tx){ return tx.billId===b.id; }).reduce(function(s,tx){ return s+txDisplayAmount(tx); },0)+adjSum(b,true))};
+  });
+  var o=chartBillBars(rows,t('bills_title')), ih=contentW*o.h/o.w;
+  if(curY+ih+10>pageH-16){ doc.addPage(); drawFooter(); curY=margin; }
+  doc.addImage(o.url,'PNG',margin,curY,contentW,ih);
+  return curY+ih+6;
+}
+
+/* ===== Excel profesional ===== */
+async function exportXlsxPro(){
+  var txData=getFilteredTx(), a=exportAgg(txData), cur=state.settings.currency;
+  var sym=(CUR_SYMBOL[cur]||cur+' ').trim(), dec=(cur==='IDR'||cur==='JPY')?0:2;
+  var NF='"'+sym+' "#,##0'+(dec?'.00':'');
+  var DARK='FF4A2E1B', GREEN='FF1A6B4A', RED='FFA11A15', BAND='FFF9F6F0', LN='FFD9CFC4', WHITE='FFFFFFFF';
+  var thin={style:'thin',color:{argb:LN}}, bd={top:thin,left:thin,bottom:thin,right:thin};
+  var fillOf=function(c){ return {type:'pattern',pattern:'solid',fgColor:{argb:c}}; };
+  var head=function(row){ row.eachCell(function(c){ c.font={bold:true,color:{argb:WHITE},size:11}; c.fill=fillOf(DARK); c.border=bd; c.alignment={vertical:'middle',horizontal:'center'}; }); row.height=22; };
+  var wb=new ExcelJS.Workbook(); wb.creator='YourBudget'; wb.created=new Date();
+
+  /* --- Sheet 1: Ringkasan --- */
+  var ws=wb.addWorksheet(t('pdf_summary'),{views:[{showGridLines:false}]});
+  ws.columns=[{width:6},{width:16},{width:26},{width:20},{width:12},{width:3}];
+  ws.mergeCells('A1:E1');
+  var c1=ws.getCell('A1'); c1.value='YourBudget — '+t('pdf_report_title'); c1.font={bold:true,size:16,color:{argb:WHITE}}; c1.fill=fillOf(DARK); c1.alignment={vertical:'middle',horizontal:'left',indent:1}; ws.getRow(1).height=32;
+  ws.mergeCells('A2:E2');
+  var c2=ws.getCell('A2'); c2.value=t('currency')+': '+cur+'   |   '+getFilterLabel()+'   |   '+t('pdf_generated')+': '+new Date().toLocaleDateString(LOCALE_MAP[activeLang]||'en-US'); c2.font={italic:true,size:10,color:{argb:'FF8C7361'}};
+  var bal=a.tot.income-a.tot.expense;
+  var kpi=[['B',t('total_balance'),bal,bal>=0?GREEN:RED],['C',t('income'),a.tot.income,GREEN],['D',t('expenses'),a.tot.expense,RED]];
+  kpi.forEach(function(k){
+    var l=ws.getCell(k[0]+'4'), v=ws.getCell(k[0]+'5');
+    l.value=k[1]; l.font={size:10,color:{argb:'FF8C7361'},bold:true}; l.fill=fillOf(BAND); l.border=bd; l.alignment={horizontal:'center'};
+    v.value=k[2]; v.numFmt=NF; v.font={size:14,bold:true,color:{argb:k[3]}}; v.fill=fillOf(BAND); v.border=bd; v.alignment={horizontal:'center',vertical:'middle'};
+  });
+  ws.getRow(5).height=26;
+  var hr=ws.getRow(7); hr.values=[t('xlsx_no'),t('xlsx_type'),t('category'),t('amount')+' ('+cur+')','%']; head(hr);
+  var rowN=8, n=0;
+  var addGroup=function(list,type,color,total){
+    list.forEach(function(e){
+      n++; var row=ws.getRow(rowN++);
+      row.values=[n,type,e.label,e.value,total>0?e.value/total:0];
+      row.eachCell(function(c){ c.border=bd; });
+      row.getCell(1).alignment={horizontal:'center'};
+      row.getCell(2).font={bold:true,color:{argb:color}};
+      row.getCell(4).numFmt=NF; row.getCell(4).font={bold:true,color:{argb:color}};
+      row.getCell(5).numFmt='0.0%'; row.getCell(5).alignment={horizontal:'center'};
+      if(n%2===0) row.eachCell(function(c){ c.fill=fillOf(BAND); });
+    });
+    var tr=ws.getRow(rowN++); tr.values=['',type,'Total',total,''];
+    tr.eachCell(function(c){ c.font={bold:true,color:{argb:color}}; c.border={top:{style:'medium',color:{argb:color}},bottom:thin,left:thin,right:thin}; });
+    tr.getCell(4).numFmt=NF;
+  };
+  addGroup(a.income,t('income'),GREEN,a.tot.income);
+  addGroup(a.expense,t('expenses'),RED,a.tot.expense);
+  var imgs=[[chartPie3D(a,t('pdf_balance_pie')),520,300]];
+  if(a.months.length>1) imgs.push([chartBars(a.months,t('income')+' / '+t('expenses')),520,197]);
+  var rowAt=3;
+  imgs.forEach(function(im){
+    var id=wb.addImage({base64:im[0],extension:'png'});
+    ws.addImage(id,{tl:{col:6,row:rowAt},ext:{width:im[1],height:im[2]}});
+    rowAt+=Math.ceil(im[2]/20)+1;
+  });
+
+  /* --- Sheet 2: Transaksi --- */
+  var w2=wb.addWorksheet(t('pdf_transactions'),{views:[{state:'frozen',ySplit:1,showGridLines:false}]});
+  w2.columns=[{width:6},{width:12},{width:8},{width:14},{width:22},{width:32},{width:24},{width:20}];
+  var h2=w2.getRow(1); h2.values=[t('xlsx_no'),t('date'),t('time'),t('xlsx_type'),t('category'),t('note_short'),t('bills_title'),t('amount')+' ('+cur+')']; head(h2);
+  var sorted=txData.slice().sort(function(p,q){ return (q.date+q.time).localeCompare(p.date+p.time); });
+  sorted.forEach(function(tx,i){
+    var isIn=tx.type==='income', col=isIn?GREEN:RED, bill=tx.billId?billById(tx.billId):null;
+    var row=w2.addRow([i+1,tx.date,tx.time,tx.noBalance?t('adj_used'):(isIn?t('income'):t('expenses')),catLabel(catById(tx.category)),tx.note?toTitleCase(tx.note):'',bill?billLabel(bill):'',txDisplayAmount(tx)]);
+    row.eachCell(function(c){ c.border=bd; if(i%2===1) c.fill=fillOf(BAND); });
+    row.getCell(1).alignment={horizontal:'center'}; row.getCell(2).alignment={horizontal:'center'}; row.getCell(3).alignment={horizontal:'center'};
+    row.getCell(4).font={bold:true,color:{argb:col}};
+    row.getCell(8).numFmt=NF; row.getCell(8).font={bold:true,color:{argb:col}};
+  });
+  var last=sorted.length+1;
+  if(sorted.length){
+    w2.autoFilter='A1:H'+last;
+    var inc=w2.getRow(last+2), exp=w2.getRow(last+3), net=w2.getRow(last+4);
+    inc.getCell(7).value=t('income'); inc.getCell(8).value={formula:'SUMIF(D2:D'+last+',"'+t('income')+'",H2:H'+last+')',result:a.tot.income};
+    exp.getCell(7).value=t('expenses'); exp.getCell(8).value={formula:'SUMIF(D2:D'+last+',"'+t('expenses')+'",H2:H'+last+')',result:a.tot.expense};
+    net.getCell(7).value=t('total_balance'); net.getCell(8).value={formula:'H'+(last+2)+'-H'+(last+3),result:bal};
+    [[inc,GREEN],[exp,RED],[net,bal>=0?GREEN:RED]].forEach(function(p){
+      p[0].getCell(7).font={bold:true}; p[0].getCell(7).alignment={horizontal:'right'};
+      p[0].getCell(8).numFmt=NF; p[0].getCell(8).font={bold:true,color:{argb:p[1]}}; p[0].getCell(8).border=bd;
+    });
+  }
+
+  /* --- Sheet 3: Tagihan & Tabungan --- */
+  if(state.bills.length){
+    var w3=wb.addWorksheet(t('bills_title'),{views:[{showGridLines:false}]});
+    w3.columns=[{width:26},{width:14},{width:20},{width:20},{width:20},{width:12}];
+    var h3=w3.getRow(1); h3.values=[t('bills_title'),t('xlsx_type'),t('target_label'),t('paid_label'),t('remaining_label'),'%']; head(h3);
+    state.bills.forEach(function(b,i){
+      var tg=(typeof tgtOf==='function')?tgtOf(b):convertToDisplay(b.targetUSD,'USD'), pd=getBillPaid(b.id), isSav=((b.type||'bill')==='saving');
+      var row=w3.addRow([billLabel(b),isSav?t('type_saving'):t('type_bill'),tg,pd,Math.max(0,tg-pd),tg>0?Math.min(1,pd/tg):0]);
+      row.eachCell(function(c){ c.border=bd; if(i%2===1) c.fill=fillOf(BAND); });
+      row.getCell(3).numFmt=NF; row.getCell(4).numFmt=NF; row.getCell(5).numFmt=NF; row.getCell(6).numFmt='0%'; row.getCell(6).alignment={horizontal:'center'};
+      row.getCell(4).font={bold:true,color:{argb:GREEN}};
+      row.getCell(5).font={bold:true,color:{argb:(tg-pd>0&&!isSav)?RED:GREEN}};
+    });
+  }
+
+  var buffer=await wb.xlsx.writeBuffer();
+  var blob=new Blob([buffer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  var url=URL.createObjectURL(blob), el=document.createElement('a');
+  el.href=url; el.download='YourBudget-Export.xlsx'; document.body.appendChild(el); el.click(); el.remove(); URL.revokeObjectURL(url);
+}
+
+/* ===== Pie 3D ===== */
+var PH={en:'Tap a slice for details',id:'Ketuk potongan untuk melihat detail',ru:'Нажмите на сектор',de:'Tippe auf ein Stück',fr:'Touchez une part',ar:'اضغط على القطعة'};
+var RB={en:'Remaining balance',id:'Sisa saldo',ru:'Остаток',de:'Restsaldo',fr:'Solde restant',ar:'الرصيد المتبقي'};
+var PB={en:'Total balance & expenses',id:'Total saldo & pengeluaran',ru:'Баланс и расходы',de:'Saldo & Ausgaben',fr:'Solde et dépenses',ar:'الرصيد والمصروفات'};
+Object.keys(PH).forEach(function(l){ I18N[l].pie_hint=PH[l]; I18N[l].remaining_balance=RB[l]; I18N[l].pdf_balance_pie=PB[l]; });
+function shadeHex(hex,f){
+  var h=String(hex).replace('#',''); if(h.length===3) h=h.split('').map(function(c){ return c+c; }).join('');
+  var r=parseInt(h.substr(0,2),16),g=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16);
+  var tg=f<0?0:255,p=Math.abs(f),m=function(v){ return Math.round((tg-v)*p+v); };
+  return 'rgb('+m(r)+','+m(g)+','+m(b)+')';
+}
+function pie3D(ctx,items,o){
+  var cx=o.cx,cy=o.cy,rx=o.rx,ry=o.ry,h=o.depth,sel=(o.sel==null?-1:o.sel),TAU=Math.PI*2;
+  var tot=items.reduce(function(s,e){ return s+e.value; },0); if(!tot) return;
+  var sl=[],a=-Math.PI/2;
+  items.forEach(function(e){ var sp=e.value/tot*TAU; sl.push({a0:a,a1:a+sp,mid:a+sp/2}); a+=sp; });
+  ctx.save(); ctx.shadowColor='rgba(0,0,0,0.28)'; ctx.shadowBlur=16; ctx.shadowOffsetY=6; ctx.fillStyle='rgba(0,0,0,0.2)';
+  ctx.beginPath(); ctx.ellipse(cx,cy+h,rx,ry,0,0,TAU); ctx.fill(); ctx.restore();
+  function one(i){
+    var e=items[i],s=sl[i],ox=0,oy=0;
+    if(s.a1-s.a0<=0) return;
+    if(i===sel&&o.pop){ ox=Math.cos(s.mid)*o.pop; oy=Math.sin(s.mid)*o.pop*ry/rx; }
+    var X=cx+ox,Y=cy+oy,side=shadeHex(e.color,-0.38);
+    for(var k=-1;k<=1;k++){
+      var st=Math.max(s.a0+k*TAU,0),en=Math.min(s.a1+k*TAU,Math.PI);
+      if(en-st>0.0001){
+        ctx.beginPath(); ctx.ellipse(X,Y,rx,ry,0,st,en);
+        ctx.lineTo(X+rx*Math.cos(en),Y+h+ry*Math.sin(en));
+        ctx.ellipse(X,Y+h,rx,ry,0,en,st,true); ctx.closePath();
+        ctx.fillStyle=side; ctx.fill(); ctx.strokeStyle=side; ctx.lineWidth=1; ctx.stroke();
+      }
+    }
+    var g=ctx.createLinearGradient(X-rx,Y-ry,X+rx,Y+ry);
+    g.addColorStop(0,shadeHex(e.color,0.3)); g.addColorStop(1,e.color);
+    ctx.beginPath(); ctx.moveTo(X,Y); ctx.ellipse(X,Y,rx,ry,0,s.a0,s.a1); ctx.closePath();
+    ctx.fillStyle=g; ctx.fill(); ctx.strokeStyle=o.sep||'#fff'; ctx.lineWidth=2; ctx.lineJoin='round'; ctx.stroke();
+  }
+  for(var i=0;i<items.length;i++) if(i!==sel) one(i);
+  if(sel>=0) one(sel);
+  if(!o.labels) return;
+  var L=[];
+  items.forEach(function(e,i){
+    var s=sl[i]; if(s.a1-s.a0<0.015) return;
+    var c=Math.cos(s.mid),sn=Math.sin(s.mid), pc=e.value/tot*100;
+    var nm=e.label.length>18?e.label.slice(0,17)+'…':e.label;
+    L.push({right:c>=0,color:e.color,ex:cx+rx*c*0.92,ey:cy+ry*sn*0.92+(sn>0?h*0.5:0),x:cx+(rx+24)*c,y:cy+(ry+20)*sn+(sn>0?h:0),
+      text:(pc<1?'<1':Math.round(pc))+'% '+nm});
+  });
+  [true,false].forEach(function(side){
+    var arr=L.filter(function(l){ return l.right===side; }).sort(function(p,q){ return p.y-q.y; });
+    for(var j=1;j<arr.length;j++) if(arr[j].y-arr[j-1].y<o.lineH) arr[j].y=arr[j-1].y+o.lineH;
+    if(arr.length){ var ov=arr[arr.length-1].y-(o.H-16); if(ov>0) arr.forEach(function(l){ l.y-=ov; }); }
+    arr.forEach(function(l){
+      var d=side?1:-1;
+      ctx.strokeStyle=l.color; ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(l.ex,l.ey); ctx.lineTo(l.x,l.y); ctx.lineTo(l.x+d*12,l.y); ctx.stroke();
+      ctx.fillStyle=o.ink||'#1C0E07'; ctx.font=o.font; ctx.textAlign=side?'left':'right'; ctx.textBaseline='middle';
+      ctx.fillText(l.text,l.x+d*17,l.y);
+    });
+  });
+  ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+}
+function pie3DHit(o,items,mx,my){
+  var dx=(mx-o.cx)/o.rx, dy=(my-o.cy)/o.ry, TAU=Math.PI*2;
+  if(dx*dx+dy*dy>1) return -1;
+  var tot=items.reduce(function(s,e){ return s+e.value; },0), rel=(Math.atan2(dy,dx)+Math.PI/2+TAU*2)%TAU, acc=0;
+  for(var i=0;i<items.length;i++){ acc+=items[i].value/tot*TAU; if(rel<acc) return i; }
+  return -1;
+}
+function chartPie3D(a,title){
+  var W=900,H=520,o=mkCv(W,H),x=o.x, inc=a.tot.income, exp=a.tot.expense, whole=Math.max(inc,exp);
+  x.fillStyle='#4A2E1B'; x.font='700 24px '+CHF; x.fillText(title,28,42);
+  if(!whole){ x.fillStyle='#A68A78'; x.font='500 18px '+CHF; x.fillText('—',28,90); return o.c.toDataURL('image/png'); }
+  x.fillStyle='#8C7361'; x.font='500 15px '+CHF;
+  x.fillText(t('income')+' (100%): '+fmt(inc)+'   |   '+t('expenses')+': '+fmt(exp)+'   |   '+t('remaining_balance')+': '+fmt(Math.max(0,inc-exp)),28,68);
+  var items=a.expense.slice(0,8).map(function(e){ return {label:e.label,value:e.value,color:e.color}; });
+  if(a.expense.length>8) items.push({label:t('cat_other'),value:a.expense.slice(8).reduce(function(s,e){ return s+e.value; },0),color:'#BBBBBB'});
+  if(inc>exp) items.push({label:t('remaining_balance'),value:inc-exp,color:'#1A6B4A'});
+  pie3D(x,items,{cx:W/2,cy:262,rx:200,ry:100,depth:46,pop:0,sel:-1,labels:true,H:H,lineH:25,font:'600 16px '+CHF,ink:'#1C0E07',sep:'#FFFFFF'});
+  return o.c.toDataURL('image/png');
+}
+/* ===== Edit / kurangi dana terkumpul ===== */
+var AK=['adj_btn','adj_title','adj_sub','adj_set','adj_sub_label','adj_set_label','adj_note','adj_save','adj_now','adj_after','adj_too_much','adj_invalid','adj_used','adj_fix','adj_confirm_del'];
+var AV={
+en:['Adjust','Adjust amount','Reduce','Set to','Amount used','New collected amount','Note (optional)','Save','Currently','After saving','Amount exceeds what is collected','Enter a valid amount','Used','Correction','Delete this change?'],
+id:['Ubah Dana','Ubah Dana Terkumpul','Kurangi','Ubah jadi','Jumlah yang terpakai','Dana terkumpul sekarang jadi','Catatan (opsional)','Simpan','Saat ini','Setelah disimpan','Jumlah melebihi dana terkumpul','Masukkan jumlah yang benar','Terpakai','Koreksi','Hapus perubahan ini?']
+};
+Object.keys(I18N).forEach(function(l){ AK.forEach(function(k,i){ I18N[l][k]=(AV[l]||AV.en)[i]; }); });
+
+var BK=['adj_record','adj_cat','adj_hint_in','adj_hint_out','adj_from'];
+var BV={
+en:['Record in Transactions','Category','Recorded as an expense and deducted from your total balance.','Recorded in history only. The balance was already deducted when you deposited, so it is not deducted twice.','From'],
+id:['Catat di Transaksi','Kategori','Tercatat sebagai pengeluaran dan mengurangi saldo total.','Tercatat di riwayat saja. Saldo sudah terpotong waktu setor, jadi tidak dipotong dua kali.','Dari']
+};
+Object.keys(I18N).forEach(function(l){ BK.forEach(function(k,i){ I18N[l][k]=(BV[l]||BV.en)[i]; }); });
+
+var adjId=null, adjMode='sub', adjRecord=true;
+function adjTx(a){ return state.transactions.filter(function(x){ return x.id===a.txId; })[0]; }
+function adjLive(b){ return ((b&&b.adjustments)||[]).filter(function(a){ return !a.txId||!!adjTx(a); }); }
+function adjValue(a){ var x=a.txId&&adjTx(a); return x?-txDisplayAmount(x):convertToDisplay(a.amount,a.currency); }
+function setAdjRecord(v){
+  adjRecord=!!v; $('adjRecordSwitch').classList.toggle('on',adjRecord);
+  $('adjCatField').style.display=adjRecord?'':'none'; $('adjHint').style.display=adjRecord?'':'none';
+}
+$('adjRecordSwitch').addEventListener('click',function(){ setAdjRecord(!adjRecord); });
+/* Uang dari tabungan "di luar saldo" / tagihan sudah terhitung saat setor: jangan dihitung lagi */
+var _isk=isSavingKept;
+isSavingKept=function(tx){ return !!tx.noBalance||_isk(tx); };
+var _trh=txRowHtml;
+txRowHtml=function(tx){
+  var html=_trh(tx), b=tx.fromBill&&billById(tx.fromBill);
+  return b?html.replace('<div class="meta">','<div class="meta">'+t('adj_from')+' '+adjEsc(billLabel(b))+' · '):html;
+};
+function adjSum(b,usePeriod){
+  return adjLive(b).reduce(function(s,a){
+    if(usePeriod){
+      var d=parseLocalDate(a.date);
+      if(exportFilterYear&&String(d.getFullYear())!==exportFilterYear) return s;
+      if(exportFilterMonth!==''&&String(d.getMonth())!==exportFilterMonth) return s;
+    }
+    return s+adjValue(a);
+  },0);
+}
+getBillPaid=function(id){
+  var sum=0;
+  state.transactions.forEach(function(tx){ if(tx.type==='expense'&&tx.billId===id) sum+=txDisplayAmount(tx); });
+  return Math.max(0,sum+adjSum(billById(id)));
+};
+function adjEsc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+function adjRows(b){
+  var list=adjLive(b).slice(-3).reverse();
+  if(!list.length) return '';
+  return '<div style="margin-top:4px;">'+list.map(function(a){
+    var v=adjValue(a);
+    return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:11px;"><span style="color:var(--ink-soft);flex:1;">'+a.date+' · '+adjEsc(a.note||t(v<0?'adj_used':'adj_fix'))+'</span><span style="color:'+(v<0?'var(--danger)':'var(--ink)')+';font-family:var(--num-font);font-weight:600;">'+(v<0?'-':'+')+fmt(Math.abs(v))+'</span><button class="tx-del" onclick="deleteAdjust(\''+b.id+'\',\''+a.id+'\')">✕</button></div>';
+  }).join('')+'</div>';
+}
+function adjNewValue(){
+  var raw=$('adjAmount').value.trim(); if(!raw) return null;
+  var n=parseAmountInput(raw,state.settings.currency);
+  if(isNaN(n)||n<0||(adjMode==='sub'&&n===0)) return null;
+  return adjMode==='sub'?getBillPaid(adjId)-n:n;
+}
+function adjPreview(){
+  var v=adjNewValue();
+  $('adjPreview').textContent=v===null?'':(v<-0.005?t('adj_too_much'):t('adj_after')+': '+fmt(Math.max(0,v)));
+}
+function setAdjMode(m){
+  adjMode=m;
+  $('adjModeSub').className='type-btn'+(m==='sub'?' on-out':'');
+  $('adjModeSet').className='type-btn'+(m==='set'?' on-in':'');
+  $('adjLabel').textContent=t(m==='sub'?'adj_sub_label':'adj_set_label');
+  $('adjAmount').value=''; adjPreview();
+  $('adjRecordBox').style.display=(m==='sub')?'':'none';
+}
+function openAdjust(id){
+  var b=billById(id); if(!b) return;
+  adjId=id;
+  $('adjTitle').textContent=t('adj_title');
+  $('adjCurrent').textContent=billLabel(b)+' · '+t('adj_now')+': '+fmt(getBillPaid(id));
+  $('adjModeSub').textContent=t('adj_sub'); $('adjModeSet').textContent=t('adj_set');
+  $('adjNoteLabel').textContent=t('adj_note'); $('btnSaveAdj').textContent=t('adj_save');
+  $('adjNote').value=''; setAdjMode('sub');
+  $('adjRecordLabel').textContent=t('adj_record'); $('adjCatLabel').textContent=t('adj_cat');
+  $('adjCat').innerHTML=state.categories.map(function(c){ return '<option value="'+c.id+'">'+adjEsc(catLabel(c))+'</option>'; }).join('');
+  $('adjHint').textContent=t((billType(b)==='saving'&&b.includeInBalance!==false)?'adj_hint_in':'adj_hint_out');
+  var other=state.categories.filter(function(c){ return c.key==='other'; })[0]; if(other) $('adjCat').value=other.id;
+  setAdjRecord(true);
+  $('adjOverlay').classList.add('open');
+}
+function deleteAdjust(billId,adjIdDel){
+  var b=billById(billId); if(!b||!confirm(t('adj_confirm_del'))) return;
+  var old=(b.adjustments||[]).filter(function(a){ return a.id===adjIdDel; })[0];
+  if(old&&old.txId) state.transactions=state.transactions.filter(function(x){ return x.id!==old.txId; });
+  b.adjustments=(b.adjustments||[]).filter(function(a){ return a.id!==adjIdDel; });
+  saveData(); renderBillsView(); renderAll();
+}
+$('closeAdjSheet').addEventListener('click',function(){ $('adjOverlay').classList.remove('open'); });
+$('adjModeSub').addEventListener('click',function(){ setAdjMode('sub'); });
+$('adjModeSet').addEventListener('click',function(){ setAdjMode('set'); });
+$('adjAmount').addEventListener('input',function(e){ e.target.value=formatAmountTyping(e.target.value,state.settings.currency); adjPreview(); });
+$('btnSaveAdj').addEventListener('click',function(){
+  var b=billById(adjId); if(!b) return;
+  var v=adjNewValue();
+  if(v===null){ showToast(t('adj_invalid')); return; }
+  if(v<-0.005){ showToast(t('adj_too_much')); return; }
+  var diff=Math.max(0,v)-getBillPaid(adjId);
+  if(Math.abs(diff)>0.004){
+    var d=new Date(), p=function(n){ return String(n).padStart(2,'0'); };
+    var adj={id:'adj_'+Date.now().toString(36),amount:diff,currency:state.settings.currency,note:$('adjNote').value.trim(),date:localDateStr(d)};
+    var recorded=adjMode==='sub'&&adjRecord&&!!$('adjCat').value;
+    if(recorded){
+      var tx={id:Date.now().toString(36),type:'expense',amount:-diff,amountCurrency:state.settings.currency,category:$('adjCat').value,note:adj.note,date:adj.date,time:p(d.getHours())+':'+p(d.getMinutes()),billId:null,fromBill:b.id};
+      if(!(billType(b)==='saving'&&b.includeInBalance!==false)) tx.noBalance=true;
+      state.transactions.push(tx); adj.txId=tx.id;
+    }
+    (b.adjustments=b.adjustments||[]).push(adj);
+    saveData(); renderBillsView(); renderAll();
+    if(recorded) checkBudgetAlerts();
+  }
+  $('adjOverlay').classList.remove('open');
+  showToast(t('toast_saved'));
+});
+
+/* ===== Contoh data demo ===== */
+function seedDemo(){
+  var now=new Date();
+  var day=function(monthsAgo,d){
+    var x=new Date(now.getFullYear(),now.getMonth()-monthsAgo,1);
+    x.setDate(monthsAgo===0?Math.min(d,now.getDate()):d); return localDateStr(x);
+  };
+  var cat=function(key){ return (state.categories.filter(function(c){ return c.key===key; })[0]||state.categories[0]).id; };
+  var n=0, add=function(type,amount,key,note,date,billId){
+    state.transactions.push({id:'demo'+(n++),type:type,amount:amount,amountCurrency:'IDR',category:cat(key),note:note,date:date,time:'09:00',billId:billId||null});
+  };
+  state.settings.currency='IDR';
+  var plan=function(id,type,name,desc,target){
+    var color=getAvailableColors()[0];
+    state.bills.push({id:id,type:type,includeInBalance:type==='saving'?false:true,name:name,desc:desc,targetAmount:target,targetCurrency:'IDR',targetUSD:target/(EXCHANGE_RATES.IDR||16000),color:color,names:{id:name,en:name},sourceLang:'id',createdAt:new Date(0).toISOString()});
+  };
+  plan('demo_sav','saving','Dana Darurat','Nabung tiap bulan',2000000);
+  plan('demo_bill','bill','Cicilan Motor','Cicilan bulanan',900000);
+  [2,1,0].forEach(function(m){
+    add('income',3500000,'salary','Gaji bulanan',day(m,1));
+    add('expense',850000,'rent','Sewa kos',day(m,2));
+    add('expense',420000+m*35000,'groceries','Belanja harian',day(m,3));
+    add('expense',200000+m*20000,'transport','Bensin',day(m,5));
+    add('expense',150000,'utilities','Listrik dan internet',day(m,6));
+  });
+  add('expense',250000,'other','Setor tabungan',day(1,10),'demo_sav');
+  add('expense',250000,'other','Setor tabungan',day(0,4),'demo_sav');
+  add('expense',300000,'utilities','Bayar cicilan',day(0,7),'demo_bill');
+}
+
 (function init(){
+  var fresh=false; try{ fresh=!localStorage.getItem(STORAGE_KEY); }catch(e){ fresh=true; }
   loadData();
+  if(fresh){ seedDemo(); syncBudgetSettingsInputs(); buildCurrencySelect(); renderAll(); }
   checkBudgetAlerts();
   bindLockSettings();
   bindExportFilters();
   initConverter();
   restoreLastView();
   checkAppLockOnStart();
-  if('serviceWorker' in navigator){
-    window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
+})();
+</script>
+<style>
+  #demoBar{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:25;display:flex;align-items:center;gap:10px;white-space:nowrap;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:999px;padding:6px 6px 6px 14px;font-size:12px;font-weight:600;color:var(--ink);}
+  #demoBar a,#demoBox a{background:var(--grad-2);color:#fff;text-decoration:none;border-radius:999px;font-weight:700;}
+  #demoBar a{padding:7px 14px;}
+  #demoOverlay{position:fixed;inset:0;z-index:150;display:none;align-items:center;justify-content:center;background:rgba(28,14,7,0.55);padding:24px;}
+  #demoBox{background:var(--bg);color:var(--ink);border-radius:18px;padding:22px;max-width:320px;width:100%;text-align:center;}
+  #demoBox h3{margin:0 0 8px;font-size:16px;} #demoBox p{font-size:13px;color:var(--ink-soft);margin:0 0 16px;line-height:1.5;}
+  #demoBox a{display:block;padding:11px 0;font-size:13px;} #demoBox button{margin-top:10px;background:none;border:none;color:var(--ink-faint);font-size:12px;cursor:pointer;}
+  body{padding-bottom:50px;}
+</style>
+<div id="demoBar"><span>Versi Demo</span><a href="https://lynk.id/imfoo/lz4n224wd1vy/checkout" target="_blank" rel="noopener">Beli Versi Penuh</a></div>
+<div id="demoOverlay"><div id="demoBox">
+  <h3>Batas versi demo</h3><p id="demoMsg"></p>
+  <a href="https://lynk.id/imfoo/lz4n224wd1vy/checkout" target="_blank" rel="noopener">Beli Versi Penuh</a>
+  <button type="button" id="demoClose">Nanti saja</button>
+</div></div>
+<script>
+(function(){
+  var KEY='yourbudget_demo_used', used={};
+  try{ used=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){}
+  function mark(k){ used[k]=1; try{ localStorage.setItem(KEY,JSON.stringify(used)); }catch(e){} }
+  var box=document.getElementById('demoOverlay');
+  document.getElementById('demoClose').addEventListener('click',function(){ box.style.display='none'; });
+  function show(label){
+    document.getElementById('demoMsg').textContent=label+' hanya bisa dicoba 1x di versi demo.';
+    box.style.display='flex';
   }
+  /* [kunci, label, penanda berhasil (null = langsung terhitung)] */
+  function feature(el){
+    if(el.closest('#btnSaveTx')) return ['tx','Tambah transaksi',function(){ return state.transactions.length; }];
+    if(el.closest('#btnSaveBill')){
+      if(editingBillId) return ['edit','Edit tagihan/tabungan',function(){ return document.getElementById('addBillOverlay').classList.contains('open'); }];
+      return ['plan','Tambah tagihan/tabungan',function(){ return state.bills.length; }];
+    }
+    if(el.closest('#btnSaveAdj')) return ['adj','Ubah Dana',function(){ return document.getElementById('adjOverlay').classList.contains('open'); }];
+    if(el.closest('#btnAddCat')) return ['cat','Tambah kategori',function(){ return state.categories.length; }];
+    if(el.closest('#btnPdf,#btnXlsx')) return ['export','Ekspor laporan',null];
+    if(el.closest('#btnBackup')) return ['backup','Backup data',null];
+    if(el.closest('#btnRestore')) return ['restore','Restore data',false];
+    return null;
+  }
+  /* restore baru terhitung kalau data benar-benar dipulihkan */
+  window.addEventListener('beforeunload',function(){ if(window.__restoring) mark('restore'); });
+  window.addEventListener('click',function(e){
+    var f=e.target.closest&&feature(e.target);
+    if(!f) return;
+    if(used[f[0]]){ e.preventDefault(); e.stopImmediatePropagation(); show(f[1]); return; }
+    if(f[2]===null) mark(f[0]);
+    else if(f[2]){ var before=f[2](); setTimeout(function(){ if(f[2]()!==before) mark(f[0]); },0); }
+  },true);
 })();
 </script>
 </body>
